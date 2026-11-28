@@ -38,6 +38,7 @@ export function Hand({ children }: { children?: React.ReactNode }) {
         m.emissiveMap = glow;
         m.emissive = new THREE.Color('#ffffff');
         m.emissiveIntensity = 2.2; // bright enough to catch the bloom pass
+        addWristNeon(m);
         m.needsUpdate = true;
         o.castShadow = false;
         o.receiveShadow = false;
@@ -55,6 +56,10 @@ export function Hand({ children }: { children?: React.ReactNode }) {
     if (loaded) intro.current = stillMode ? 1 : Math.min(1, intro.current + dt / 1.6);
     const e = 1 - Math.pow(1 - intro.current, 3);
     const t = state.clock.elapsedTime;
+    model.traverse((o: any) => {
+      const sh = o.isMesh && o.material?.userData?.shader;
+      if (sh) sh.uniforms.uTime.value = reducedMotion ? 0 : t;
+    });
     const still = reducedMotion || stillMode;
     // Floating: slow vertical bob (~±0.07 world units) + very small sway/tilt. Fades in after the intro.
     const f = still ? 0 : e;
@@ -74,6 +79,62 @@ export function Hand({ children }: { children?: React.ReactNode }) {
       {children}
     </group>
   );
+}
+
+/**
+ * Neon band around the WHOLE wrist (user request 2026-11-28: "hater oi part ta purotai jeno neon glow hoy").
+ * The painted wrist line only covers one side, so we add a glowing band in the mesh's LOCAL space.
+ * WRIST.center/normal were measured from public/models/hand.glb: plane fit of the painted wrist-line
+ * vertices (normal) + centroid of the wrist cross-section (center). Units = raw POSITION attribute (y in -1..1).
+ */
+const WRIST = {
+  center: new THREE.Vector3(0.168, -0.39, 0.095),
+  normal: new THREE.Vector3(-0.165, 0.951, -0.263).normalize(),
+  halfWidth: 0.13, // soft glow half-width along the arm
+  coreWidth: 0.018, // bright neon core line
+  radius: 0.62, // only fragments this close to the wrist axis (keeps fingers out)
+};
+function addWristNeon(m: THREE.MeshStandardMaterial) {
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uWristC = { value: WRIST.center };
+    shader.uniforms.uWristN = { value: WRIST.normal };
+    shader.uniforms.uTime = { value: 0 };
+    m.userData.shader = shader;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWristPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWristPos = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+varying vec3 vWristPos;
+uniform vec3 uWristC;
+uniform vec3 uWristN;
+uniform float uTime;`,
+      )
+      .replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+{
+  vec3 rel = vWristPos - uWristC;
+  float d = dot(rel, uWristN);
+  vec3 radial = rel - d * uWristN;
+  float inR = 1.0 - smoothstep(${WRIST.radius.toFixed(3)} * 0.85, ${WRIST.radius.toFixed(3)}, length(radial));
+  float ad = abs(d);
+  float band = 1.0 - smoothstep(0.0, ${WRIST.halfWidth.toFixed(3)}, ad);
+  band *= band;
+  float core = 1.0 - smoothstep(0.0, ${WRIST.coreWidth.toFixed(3)}, ad);
+  // hue sweeps amber -> hot pink -> violet around the wrist, slowly flowing
+  float ang = atan(radial.z, radial.x);
+  float h = 0.5 + 0.5 * sin(ang * 1.0 + uTime * 0.8);
+  vec3 neon = mix(vec3(1.0, 0.55, 0.12), vec3(1.0, 0.18, 0.62), h);
+  neon = mix(neon, vec3(0.62, 0.25, 1.0), 0.5 + 0.5 * sin(ang * 2.0 - uTime * 0.5) * 0.35);
+  float pulse = 0.85 + 0.15 * sin(uTime * 2.2);
+  totalEmissiveRadiance += inR * (neon * band * 1.6 * pulse + vec3(1.0, 0.92, 0.85) * core * 3.0);
+}`,
+      );
+  };
+  m.customProgramCacheKey = () => 'hand-wrist-neon-v1';
 }
 
 useGLTF.preload(HAND_GLB);
