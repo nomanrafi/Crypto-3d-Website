@@ -20,7 +20,12 @@ export function Navbar() {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => {
+      const sc = window.scrollY > 24;
+      setScrolled(sc);
+      // page-wide flag so hero elements (logo bg, stack button, $76 Billion) can be purple at the top
+      document.documentElement.classList.toggle('at-top', !sc);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
