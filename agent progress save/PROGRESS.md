@@ -75,4 +75,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #5 (2026-11-28): resumed; missing App.tsx, globals.css, ui/{Features,MarketsTable,CTA,Footer}.
 - Session #6 (2026-11-28): resumed; all source files present (sessions #4/#5 pushed them). Verifying build.
 - Session #7 (2026-11-28): resumed at step 9 visual QA. Coin was hidden behind thumb → moving ANCHOR forward (layout.ts z 0.45→0.8).
+- Session #8 (2026-11-28): resumed at step 9 visual QA. Findings: coin too big & covers hand, hand shows back/side not palm, hand cut at bottom → tuning layout.ts (HAND rotation/position, ANCHOR coinHeight).
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
