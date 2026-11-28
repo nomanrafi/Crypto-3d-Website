@@ -7,8 +7,8 @@
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 9 (verify) → all src files exist (App.tsx, globals.css, ui/*). Running `npm run build` and fixing type errors.
-- Last action: Session #11: rendered hand alone (ch=0.01). hry=-1.57 shows open palm facing camera (hry=0 shows side/back). Now tuning anchor+coin size with hry=-1.57.
-- NEXT ACTION: run `npx vite preview --port 4173`, screenshot hero + each coin with playwright (scripts/shot.mjs) → agent progress save/preview/, fix visual bugs.
+- Last action: Session #11: layout.ts defaults set to palm-facing hand (hry=-1.57, hy=-1.1) and coin resting in palm (ay=0.1, az=0.6, ch=1.35). Preview: preview/10-hand-palm-tuned.png
+- NEXT ACTION: rebuild, run shot.mjs for full-page screenshots (one at a time), check SOL panel was empty in old 04-coin2.png, then dark coin materials (BTC looks black).
 - Project runs?: YES (build passes 2026-11-28); visual QA pending
 - Last updated: 2026-11-28 19:40 (Asia/Dhaka) by Session #6
 
