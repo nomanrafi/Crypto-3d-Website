@@ -17,7 +17,7 @@ const h = await page.evaluate(() => window.innerHeight);
 const top = await page.evaluate(() => document.getElementById('showcase')?.offsetTop || 0);
 for (let i = 0; i < 6; i++) {
   await page.evaluate((y) => window.scrollTo(0, y), top + h * (i + 0.5));
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(6000);
   await page.screenshot({ path: out + `0${i + 2}-coin${i}.png` });
 }
 const total = await page.evaluate(() => document.body.scrollHeight);
