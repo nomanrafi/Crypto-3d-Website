@@ -7,7 +7,7 @@ const n = (k: string, d: number) => (q.has(k) ? parseFloat(q.get(k)!) : d);
 export const CAM_Z = 7;
 export const HAND = {
   height: n('hh', 3.1), // normalized hand height (world units)
-  position: [n('hx', 0.05), n('hy', -1.1), 0] as [number, number, number],
+  position: [n('hx', 0.05), n('hy', -0.8), 0] as [number, number, number],
   rotation: [n('hrx', 0), n('hry', -1.57), n('hrz', 0)] as [number, number, number],
 };
 /** coinAnchor position in HAND space (child of the hand root group, resting on the palm). */
