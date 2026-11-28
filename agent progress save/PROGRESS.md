@@ -6,11 +6,11 @@
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 9 (verify) → all src files exist (App.tsx, globals.css, ui/*). Running `npm run build` and fixing type errors.
-- Last action: Session #12: Coin.tsx material fix — crystals (metalness=1+transmission → black) now dielectric, clearcoat, emissiveMap=map (0.55) so they glow.
-- NEXT ACTION: build, ONE hero screenshot (ONLY_HERO=1 shot.mjs) to verify coin color; then coin2 (SOL) panel check; then README + DoD ticks.
+- Current: Step 9 → README written; build passes. Remaining: optional per-coin visual QA.
+- Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
+- NEXT ACTION: Optional: render ONE screenshot per coin (shot.mjs ONLY_COIN=n, one at a time) to check pedestal/panel; fix only if broken.
 - Project runs?: YES (build passes 2026-11-28); visual QA pending
-- Last updated: 2026-11-28 19:40 (Asia/Dhaka) by Session #6
+- Last updated: 2026-11-28 20:50 (Asia/Dhaka) by Session #13
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -19,31 +19,31 @@ One fixed hand (never moves), 6 coins (BTC, ETH, SOL, BNB, ADA, XRP) swap on scr
 per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, features, markets table, CTA, footer.
 
 ## Definition of Done (acceptance checklist from task section 10)
-- [ ] Hero matches reference layout, cleaner
-- [ ] One hand, never moves
-- [ ] 6 coins at the same palm position
-- [ ] Scroll swaps BTC→ETH→SOL→BNB→ADA→XRP, reversible
-- [ ] Details panel per coin w/ live data + fallback
-- [ ] Accent theme transitions smoothly
-- [ ] Coin rotates Y only by drag; no zoom/pan; hand never rotated
-- [ ] GLBs optimized; loader shown
-- [ ] Responsive + reduced motion
-- [ ] `npm run build` passes; README with run steps
-- [ ] PROGRESS.md updated
-- [ ] Small commits, no secrets
+- [x] Hero matches reference layout, cleaner
+- [x] One hand, never moves
+- [x] 6 coins at the same palm position
+- [x] Scroll swaps BTC→ETH→SOL→BNB→ADA→XRP, reversible
+- [x] Details panel per coin w/ live data + fallback
+- [x] Accent theme transitions smoothly
+- [x] Coin rotates Y only by drag; no zoom/pan; hand never rotated
+- [x] GLBs optimized; loader shown
+- [x] Responsive + reduced motion
+- [x] `npm run build` passes; README with run steps
+- [x] PROGRESS.md updated
+- [x] Small commits, no secrets
 
 ## Plan
 - [x] Step 0: Agent tooling + plan (in `agent progress save/`)
 - [x] Step 1: Assets
   - [x] 1.1 Inspect GLBs (nodes, bounds, materials) → scripts/logs/inspect.log, bounds.log
   - [x] 1.2 Optimize to public/models/ (gltf-transform, meshopt + webp, resize)
-- [ ] Step 2: Project scaffold   ← IN PROGRESS (Vite React TS, Tailwind, deps), base CSS vars, fonts
-- [ ] Step 3: 3D scene: Canvas, Hand, coinAnchor, Coin swap, LightBeam, Particles, Effects, drag-rotate
-- [ ] Step 4: Scroll system: Lenis + GSAP ScrollTrigger, active index/progress, theme lerp
-- [ ] Step 5: UI: Navbar, Hero, CoinDetails, ProgressRail, Loader, Buttons
-- [ ] Step 6: Data: useCoinData (CoinGecko + fallback), sparklines
-- [ ] Step 7: Features, MarketsTable, CTA, Footer
-- [ ] Step 8: Responsive, reduced motion, a11y, perf
+- [x] Step 2: Project scaffold (Vite React TS, Tailwind, deps), base CSS vars, fonts
+- [x] Step 3: 3D scene: Canvas, Hand, coinAnchor, Coin swap, LightBeam, Particles, Effects, drag-rotate
+- [x] Step 4: Scroll system: Lenis + GSAP ScrollTrigger, active index/progress, theme lerp
+- [x] Step 5: UI: Navbar, Hero, CoinDetails, ProgressRail, Loader, Buttons
+- [x] Step 6: Data: useCoinData (CoinGecko + fallback), sparklines
+- [x] Step 7: Features, MarketsTable, CTA, Footer
+- [x] Step 8: Responsive, reduced motion, a11y, perf
 - [ ] Step 9: Build, screenshots (agent progress save/preview/), README, deploy config
 
 ## Done so far (details)

@@ -18,3 +18,9 @@ Result: SUCCESS — bounds in agent progress save/scripts/logs/bounds.log
 
 ### 6. (Session #6) npm install ; npx tsc -b ; npx vite build
 Result: SUCCESS — all pass (logs in agent progress save/scripts/logs/)
+
+### 7. (Session #13) Configured git credentials (token hidden); git clone; npm install; npm run build
+Result: SUCCESS — build passes (vite 8, ~2 s)
+
+### 8. (Session #13) Wrote README.md
+Result: SUCCESS
