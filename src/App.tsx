@@ -1,0 +1,71 @@
+// Page composition: fixed 3D stage behind everything + scrolling HTML sections on top.
+import { lazy, Suspense, useEffect } from 'react';
+import { CoinDetails } from './components/ui/CoinDetails';
+import { CTA } from './components/ui/CTA';
+import { Features } from './components/ui/Features';
+import { Footer } from './components/ui/Footer';
+import { Hero } from './components/ui/Hero';
+import { Loader } from './components/ui/Loader';
+import { MarketsTable } from './components/ui/MarketsTable';
+import { Navbar } from './components/ui/Navbar';
+import { ProgressRail } from './components/ui/ProgressRail';
+import { COINS } from './data/coins';
+import { useCoinData } from './hooks/useCoinData';
+import { useScrollProgress } from './hooks/useScrollProgress';
+import { useTheme } from './hooks/useTheme';
+import { live, useStore } from './store';
+
+const Scene = lazy(() => import('./components/three/Scene').then((m) => ({ default: m.Scene })));
+
+export default function App() {
+  useTheme();
+  useScrollProgress();
+  const data = useCoinData();
+  const active = useStore((s) => s.active);
+
+  // pointer for parallax + cursor-follow glow
+  useEffect(() => {
+    const on = (e: PointerEvent) => {
+      live.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      live.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+      document.documentElement.style.setProperty('--cx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--cy', e.clientY + 'px');
+    };
+    window.addEventListener('pointermove', on, { passive: true });
+    return () => window.removeEventListener('pointermove', on);
+  }, []);
+
+  return (
+    <>
+      <Loader />
+      <div className="bg-glow" aria-hidden="true" />
+      <div className="cursor-glow" aria-hidden="true" />
+      <div className="stage" role="img" aria-label="A black 3D hand holding a glowing crypto crystal on a pedestal">
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+      </div>
+      <Navbar />
+      <ProgressRail />
+      <main className="content">
+        <Hero />
+        <section
+          id="showcase"
+          className="showcase"
+          style={{ height: `${(COINS.length + 1) * 100}vh` }}
+          aria-label="Coin showcase"
+        >
+          <div className={'showcase__sticky ' + (active >= 0 ? 'is-on' : '')}>
+            <CoinDetails data={data} />
+          </div>
+        </section>
+        <div className="after">
+          <Features />
+          <MarketsTable data={data} />
+          <CTA />
+          <Footer />
+        </div>
+      </main>
+    </>
+  );
+}

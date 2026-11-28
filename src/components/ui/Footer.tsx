@@ -1,5 +1,5 @@
 // Minimal footer with links and socials.
-import { Github, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { AtSign, Globe, Mail, Send } from 'lucide-react';
 import { Logo } from './Logo';
 
 const COLS = [
@@ -26,10 +26,10 @@ export function Footer() {
       <div className="footer__bottom">
         <span className="muted small">© {new Date().getFullYear()} Duxica. Crypto assets are volatile. Not financial advice.</span>
         <div className="footer__socials">
-          <a href="#top" aria-label="X / Twitter"><Twitter size={16} /></a>
-          <a href="#top" aria-label="Instagram"><Instagram size={16} /></a>
-          <a href="#top" aria-label="LinkedIn"><Linkedin size={16} /></a>
-          <a href="#top" aria-label="GitHub"><Github size={16} /></a>
+          <a href="#top" aria-label="Community"><Globe size={16} /></a>
+          <a href="#top" aria-label="Telegram"><Send size={16} /></a>
+          <a href="#top" aria-label="Social"><AtSign size={16} /></a>
+          <a href="#top" aria-label="Email"><Mail size={16} /></a>
         </div>
       </div>
     </footer>
