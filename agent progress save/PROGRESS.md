@@ -113,3 +113,8 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - NEXT: none, unless user wants the band thinner/brighter (tune WRIST.halfWidth / intensities).
 
 - fix(24): removed navbar black/glass bar on scroll (nav--scrolled now transparent, buttons kept); renamed brand Duxica -> lumoranto across site (index.html, README, Logo, Hero, Features, Footer, cache key).
+
+## Session #26 (2026-11-28)
+- User request (chat, Bangla): coins bigger, floating a bit ABOVE the hand (raise coins), and XRP looked too small.
+- DONE: `layout.ts` ANCHOR ay 0.1→0.5, coinHeight 1.35→1.75, coinMaxWidth 1.7→2.2; new `COIN_FLOAT` (amp 0.06, speed 1.6; ?cfamp=&cfspd=) → coin bobs on its own above the palm (CoinStage.tsx, off for reduced-motion/still). `coins.ts` XRP model.scale 1→1.3 (its flat slab pedestal made it look small).
+- Verified: build OK; preview/02-coin0.png + 07-coin5.png.

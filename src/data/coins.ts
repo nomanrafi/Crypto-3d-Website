@@ -57,7 +57,7 @@ export const COINS: CoinConfig[] = [
     id: 'xrp', name: 'XRP', ticker: 'XRP', coingeckoId: 'ripple', glb: `${base}models/xrp.glb`,
     color: '#A8B3C7',
     description: 'A fast, low-cost digital asset designed for global payments, settling cross-border transfers in seconds.',
-    model: { scale: 1, y: 0, rotY: 0 },
+    model: { scale: 1.3, y: 0, rotY: 0 },
     mock: { price: 2.18, change24h: 2.05, marketCap: 1.25e11, volume: 5.4e9, supply: 57.3e9 },
   },
 ];

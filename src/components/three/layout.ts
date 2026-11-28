@@ -12,9 +12,14 @@ export const HAND = {
 };
 /** coinAnchor position in HAND space (child of the hand root group, resting on the palm). */
 export const ANCHOR = {
-  position: [n('ax', 0), n('ay', 0.1), n('az', 0.6)] as [number, number, number],
-  coinHeight: n('ch', 1.35), // every coin normalized to this bounding height
-  coinMaxWidth: n('cw', 1.7),
+  position: [n('ax', 0), n('ay', 0.5), n('az', 0.6)] as [number, number, number],
+  coinHeight: n('ch', 1.75), // every coin normalized to this bounding height
+  coinMaxWidth: n('cw', 2.2),
+};
+/** Coin hovers above the palm with its own gentle bob (user request 2026-11-28). ?cfamp=&cfspd= */
+export const COIN_FLOAT = {
+  amp: n('cfamp', 0.06), // extra vertical bob of the coin above the hand
+  speed: n('cfspd', 1.6),
 };
 /** Hand floating motion (user request 2026-11-28). Tune via ?famp=&fsway=&ftilt= */
 export const FLOAT = {

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { COINS } from '../../data/coins';
 import { live, reducedMotion, stillMode, store } from '../../store';
 import { Coin } from './Coin';
-import { ANCHOR } from './layout';
+import { ANCHOR, COIN_FLOAT } from './layout';
 
 const DURATION = 0.9;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
@@ -117,7 +117,8 @@ export function CoinStage() {
       }
     }
     spin.current.rotation.y = d.rot;
-    spin.current.position.y = ANCHOR.position[1] + (1 - ie) * 1.8;
+    const bob = reducedMotion || stillMode ? 0 : Math.sin(performance.now() * 0.001 * COIN_FLOAT.speed) * COIN_FLOAT.amp * ie;
+    spin.current.position.y = ANCHOR.position[1] + (1 - ie) * 1.8 + bob;
     spin.current.scale.setScalar(0.001 + ie * 0.999);
   });
 
