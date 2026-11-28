@@ -74,4 +74,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #4 (2026-11-28): resumed at step 2/3; writing App.tsx, globals.css, scroll hook, ui/*.
 - Session #5 (2026-11-28): resumed; missing App.tsx, globals.css, ui/{Features,MarketsTable,CTA,Footer}.
 - Session #6 (2026-11-28): resumed; all source files present (sessions #4/#5 pushed them). Verifying build.
+- Session #7 (2026-11-28): resumed at step 9 visual QA. Coin was hidden behind thumb → moving ANCHOR forward (layout.ts z 0.45→0.8).
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
