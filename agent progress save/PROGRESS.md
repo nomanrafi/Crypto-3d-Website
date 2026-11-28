@@ -7,8 +7,8 @@
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
 - Current: Step 9 (verify) → all src files exist (App.tsx, globals.css, ui/*). Running `npm run build` and fixing type errors.
-- Last action: Session #11: layout.ts defaults set to palm-facing hand (hry=-1.57, hy=-1.1) and coin resting in palm (ay=0.1, az=0.6, ch=1.35). Preview: preview/10-hand-palm-tuned.png
-- NEXT ACTION: rebuild, run shot.mjs for full-page screenshots (one at a time), check SOL panel was empty in old 04-coin2.png, then dark coin materials (BTC looks black).
+- Last action: Session #12: Coin.tsx material fix — crystals (metalness=1+transmission → black) now dielectric, clearcoat, emissiveMap=map (0.55) so they glow.
+- NEXT ACTION: build, ONE hero screenshot (ONLY_HERO=1 shot.mjs) to verify coin color; then coin2 (SOL) panel check; then README + DoD ticks.
 - Project runs?: YES (build passes 2026-11-28); visual QA pending
 - Last updated: 2026-11-28 19:40 (Asia/Dhaka) by Session #6
 
@@ -79,4 +79,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #9 (2026-11-28): resumed at step 9 visual QA (hand pose + coin size tuning). Session #8 local work after 13:52 was lost.
 - Session #10 (2026-11-28): resumed at step 9 visual QA (hand pose / coin placement via scripts/tune.mjs). Session #9 stopped by usage policy while rendering variants; no new code from #9.
 - Session #11 (2026-11-28): resumed at step 9 visual QA. #10 stopped by usage policy while rendering variants (parallel then sequential). Plan: render ONE small shot at a time, low timeouts.
+- Session #12 (2026-11-28): resumed at step 9. #11 stopped by usage policy during full-page screenshots. Fixing dark coin materials.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.

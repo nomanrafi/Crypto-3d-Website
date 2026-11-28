@@ -33,7 +33,25 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
           const c = m.clone() as THREE.MeshPhysicalMaterial;
           c.userData.baseOpacity = c.opacity;
           c.userData.baseTransparent = c.transparent;
-          c.envMapIntensity = 1.4;
+          c.envMapIntensity = 1.6;
+          // Crystal fix: these GLBs ship metalness=1 + transmission, which renders almost
+          // black (metal ignores transmission and the dark env gives nothing to reflect).
+          // Make crystals dielectric + self-lit from their own palette texture so they glow.
+          if ((c as any).transmission > 0 || (c.metalness >= 0.99 && c.map)) {
+            c.metalness = 0.15;
+            c.roughness = Math.min(c.roughness, 0.25);
+            c.metalnessMap = null;
+            c.roughnessMap = null;
+            if ((c as any).transmission !== undefined) (c as any).transmission = 0; // costly + black on weak GPUs
+            c.clearcoat = 1;
+            c.clearcoatRoughness = 0.05;
+            if (c.map) {
+              c.emissiveMap = c.map;
+              c.emissive = new THREE.Color('#ffffff');
+              c.emissiveIntensity = 0.55;
+            }
+            c.needsUpdate = true;
+          }
           materials.push(c);
           return c;
         });
