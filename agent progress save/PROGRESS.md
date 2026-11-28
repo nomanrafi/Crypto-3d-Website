@@ -137,3 +137,4 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #33 (2026-11-28)
 - User request (chat, Bangla): pill behind "Buy Crypto" + "Markets" must be PURPLE at first (top of page), then change colour when scrolling down.
 - DONE: `src/styles/globals.css` — `.nav:not(.nav--scrolled) .nav__links` = solid purple #7c3aed (solid so it transitions smoothly) + purple glow; once `nav--scrolled` (scrollY > 24, Navbar.tsx) it falls back to `var(--accent)` (per-coin colour). 0.6s transition.
+- Session #34: navbar "Get started" button gets the same rule — `.nav:not(.nav--scrolled) .nav__right .btn--primary` = #7c3aed + purple glow at top; per-coin --accent after scroll (0.6s transition). Other .btn--primary buttons unchanged.
