@@ -6,11 +6,11 @@
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: DONE
-- Current: All steps done. SOL step screenshot verified (preview/04-coin2.png): coin on palm, panel + live data OK.
+- Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
-- NEXT ACTION: Session #17: mobile (<768px) coin section — move CoinDetails panel below the hand (bottom of viewport) so it does not cover hand/coin; re-shoot preview/12-mobile-coin0.png.
+- NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 20:50 (Asia/Dhaka) by Session #13
+- Last updated: 2026-11-28 21:30 (Asia/Dhaka) by Session #17
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -85,7 +85,7 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #15 (2026-11-28): resumed after DONE. Checking build + mobile/tablet responsive QA (no mobile screenshot existed).
   #15 findings (mobile 390px): navbar "Get started" overflows, hand too big / overlaps text, drag hint cut off. Stopped by usage policy while reading responsive code.
 - Session #16 (2026-11-28): resumed; fixing those 3 mobile issues.
-- Session #17 (2026-11-28): resumed. #16 fixed navbar/hand size/drag hint (preview/11,12 OK for hero). New finding: on mobile coin sections the details panel overlaps the hand → moving panel to bottom on mobile.
+- Session #17 (2026-11-28): resumed. #16 fixed navbar/hand size/drag hint (preview/11,12 OK for hero). New finding: on mobile coin sections the details panel overlaps the hand → moving panel to bottom on mobile. Root cause: session #16 added html{overflow-x:clip} so body{overflow-x:hidden} stopped propagating to the viewport → body became a scroll container → position:sticky broke. Fixed with body overflow-x:clip. Build OK, scrollWidth 390.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
 
 ## How to use the result

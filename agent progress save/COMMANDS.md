@@ -24,3 +24,4 @@ Result: SUCCESS — build passes (vite 8, ~2 s)
 
 ### 8. (Session #13) Wrote README.md
 Result: SUCCESS
+- S17: npm install; npm run build (OK); npx vite preview --port 4173; COIN=1 node shot-mobile.mjs (OK)
