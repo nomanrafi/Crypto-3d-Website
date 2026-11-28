@@ -10,7 +10,7 @@
 - Last action: Session #2 resumed. Models already optimized in public/models (hand 1.39MB, coins 0.1-0.47MB). Bounds in scripts/logs/bounds.log
 - NEXT ACTION: write index.html, vite.config.ts, tsconfig, src/* (see Plan step 2-3), then `npm run build` + screenshot.
 - Project runs?: NO (scaffold in progress)
-- Last updated: 2026-11-28 19:00 (Asia/Dhaka) by Session #2
+- Last updated: 2026-11-28 19:15 (Asia/Dhaka) by Session #3
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -69,4 +69,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 
 ## Session History
 - Session #1 (2026-11-28): started NEW TASK, steps 0–1 done, deps installed.
-- Session #2 (2026-11-28): resumed at step 2 (scaffold).
+- Session #2 (2026-11-28): resumed at step 2 (scaffold). Wrote store/data/hooks + three/{Hand,Coin,CoinStage,layout}.tsx (auto-pushed); stopped by usage limit before App.tsx/styles/Scene/beam/particles/effects were pushed.
+- Session #3 (2026-11-28): resumed at step 2/3. Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
