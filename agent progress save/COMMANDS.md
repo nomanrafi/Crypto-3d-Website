@@ -6,3 +6,12 @@ Result: SUCCESS — repo had assets/ and `agent progress save/New Text Document.
 
 ### 2. Created agent tooling files and .gitignore
 Result: SUCCESS
+
+### 3. (Session #1) npm install + gltf-transform optimize → public/models (see scripts/logs/optimize.log)
+Result: SUCCESS
+
+### 4. (Session #2) Configured git credentials (token hidden); git pull; npm install
+Result: SUCCESS
+
+### 5. node "agent progress save/scripts/bounds.mjs"
+Result: SUCCESS — bounds in agent progress save/scripts/logs/bounds.log

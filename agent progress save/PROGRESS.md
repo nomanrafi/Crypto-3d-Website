@@ -6,11 +6,11 @@
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 1 → micro-task 1.1 — inspect GLBs
-- Last action: Session #1 setup: tooling in `agent progress save/` (checkpoint/autopush scripts, logs)
-- NEXT ACTION: Inspect each GLB in /assets with gltf-transform inspect, record node names/scale/bounds here.
-- Project runs?: NO (not created yet)
-- Last updated: 2026-11-28 18:45 (Asia/Dhaka) by Session #1
+- Current: Step 2/3 → scaffold Vite app + 3D scene
+- Last action: Session #2 resumed. Models already optimized in public/models (hand 1.39MB, coins 0.1-0.47MB). Bounds in scripts/logs/bounds.log
+- NEXT ACTION: write index.html, vite.config.ts, tsconfig, src/* (see Plan step 2-3), then `npm run build` + screenshot.
+- Project runs?: NO (scaffold in progress)
+- Last updated: 2026-11-28 19:00 (Asia/Dhaka) by Session #2
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -34,10 +34,10 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 
 ## Plan
 - [x] Step 0: Agent tooling + plan (in `agent progress save/`)
-- [ ] Step 1: Assets
-  - [ ] 1.1 Inspect GLBs (nodes, bounds, materials)   ← IN PROGRESS
-  - [ ] 1.2 Optimize to public/models/ (gltf-transform, meshopt + webp, resize)
-- [ ] Step 2: Project scaffold (Vite React TS, Tailwind, deps), base CSS vars, fonts
+- [x] Step 1: Assets
+  - [x] 1.1 Inspect GLBs (nodes, bounds, materials) → scripts/logs/inspect.log, bounds.log
+  - [x] 1.2 Optimize to public/models/ (gltf-transform, meshopt + webp, resize)
+- [ ] Step 2: Project scaffold   ← IN PROGRESS (Vite React TS, Tailwind, deps), base CSS vars, fonts
 - [ ] Step 3: 3D scene: Canvas, Hand, coinAnchor, Coin swap, LightBeam, Particles, Effects, drag-rotate
 - [ ] Step 4: Scroll system: Lenis + GSAP ScrollTrigger, active index/progress, theme lerp
 - [ ] Step 5: UI: Navbar, Hero, CoinDetails, ProgressRail, Loader, Buttons
@@ -49,17 +49,24 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 ## Done so far (details)
 - Step 0: created `agent progress save/` {PROGRESS.md, COMMANDS.md, DECISIONS.md, AI_AGENT_INSTRUCTIONS.md (token removed), scripts/checkpoint.sh, scripts/autopush.sh}; root .gitignore.
 
+## Model facts (optimized, public/models)
+- Coins: base at y=0, height 3.4–4.2, width ~3.2–3.5, centered-ish in x/z → normalize by height in Coin.tsx.
+- Hand: centered at origin, size 0.58 x 0.98 x 0.82, single mesh (188k tris after simplify 4%), 2K webp textures.
+- Regenerate: `npm run optimize:models` (scripts/optimize-models.mjs).
+
 ## Problems / Notes
+- Session #1 was stopped by a usage limit right after model optimization (auto-push saved models).
 
 ## Environment setup (run these on a fresh computer)
     # git creds: see AI_AGENT_INSTRUCTIONS.md 2.2 (token only in ~/.git-credentials)
     cd project
     nohup "./agent progress save/scripts/autopush.sh" >/dev/null 2>&1 &
-    # (after Step 2) npm install ; npm run dev ; npm run build
+    npm install ; npm run dev ; npm run build
     # checkpoint: "./agent progress save/scripts/checkpoint.sh" "wip(x.y): msg"
 
 ## External actions (not in code)
 - User chat 2026-11-28: gave repo URL + token (token NOT stored); rule about `agent progress save/` folder (see top).
 
 ## Session History
-- Session #1 (2026-11-28): started NEW TASK, step 0 done.
+- Session #1 (2026-11-28): started NEW TASK, steps 0–1 done, deps installed.
+- Session #2 (2026-11-28): resumed at step 2 (scaffold).
