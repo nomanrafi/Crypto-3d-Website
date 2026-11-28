@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 23:55 (Asia/Dhaka) by Session #27 (user request: ETH + SOL coins enlarged to match BTC visual size — src/data/coins.ts model.scale eth 1→1.28, sol 1→1.3; verified preview/03-coin1.png + 04-coin2.png vs 02-coin0.png, build OK)
+- Last updated: 2026-11-28 23:59 (Asia/Dhaka) by Session #30 (user request: right-side progress rail enlarged — src/styles/globals.css .rail gap 22→34px, dots 10→16px (mobile 14px), track 1→2px, active dot scale 1.15 + bigger glow, label 11→14px)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
