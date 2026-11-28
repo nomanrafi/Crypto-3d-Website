@@ -127,3 +127,5 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - User request (chat, Bangla): loading animation "glitches", not smooth.
 - Cause: drei useProgress jumps/goes backwards; Loader did setState every frame and restarted its rAF loop on each progress change; JS-driven bar froze while the main thread parsed GLBs.
 - DONE: `src/components/ui/Loader.tsx` monotonic progress, one persistent rAF loop writing directly to DOM refs (exp. easing, slow creep to 90%), 600ms hold at 100%. New compositor-only CSS motion in globals.css (`.loader__core/__glow/__orbit`, bar shimmer `i`), reduced-motion respected. Build OK.
+
+- feat(31): progress rail lowered to `top: calc(50% + 20px)` (centre of .showcase__sticky content box) so it is vertically centred with the price card (measured: card centre 346px = rail centre 346px @1280x652). Mobile keeps top:50%.
