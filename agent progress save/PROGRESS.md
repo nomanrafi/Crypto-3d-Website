@@ -80,4 +80,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #10 (2026-11-28): resumed at step 9 visual QA (hand pose / coin placement via scripts/tune.mjs). Session #9 stopped by usage policy while rendering variants; no new code from #9.
 - Session #11 (2026-11-28): resumed at step 9 visual QA. #10 stopped by usage policy while rendering variants (parallel then sequential). Plan: render ONE small shot at a time, low timeouts.
 - Session #12 (2026-11-28): resumed at step 9. #11 stopped by usage policy during full-page screenshots. Fixing dark coin materials.
+- Session #13 (2026-11-28): resumed at step 9 (README, base path, reduced motion, DoD). #12 stopped by usage policy while checking README/base path.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
