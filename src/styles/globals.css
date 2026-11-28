@@ -132,16 +132,16 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 8px 30px -8px var(--glow), inset 0 1px 0 rgb(255 255 255 / 0.25);
   transition: background 0.6s var(--ease), box-shadow 0.6s var(--ease);
 }
-/* at the very top (hero, not scrolled) the pill is purple; after scrolling it follows the per-coin --accent */
-/* "Get started" in the navbar: same purple at the top, then per-coin --accent after scrolling */
+/* at the very top (hero, not scrolled) the pill is Bitcoin orange; after scrolling it follows the per-coin --accent */
+/* "Get started" in the navbar: same Bitcoin orange at the top, then per-coin --accent after scrolling */
 .nav .nav__right .btn--primary { transition: transform 0.35s var(--ease), background 0.6s var(--ease), box-shadow 0.6s var(--ease); }
 .nav:not(.nav--scrolled) .nav__right .btn--primary {
-  background: #7c3aed;
-  box-shadow: 0 8px 30px -8px rgb(139 92 246 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  background: #F7931A;
+  box-shadow: 0 8px 30px -8px rgb(247 147 26 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 .nav:not(.nav--scrolled) .nav__links {
-  background: #7c3aed;
-  box-shadow: 0 8px 30px -8px rgb(139 92 246 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  background: #F7931A;
+  box-shadow: 0 8px 30px -8px rgb(247 147 26 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 .nav__links:hover { box-shadow: 0 14px 40px -8px var(--glow), inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .nav__links .nav__link { color: rgb(255 255 255 / 0.88); font-weight: 600; font-size: 14px; }
@@ -362,8 +362,8 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-/* ---------- Purple-at-top theme (html.at-top is toggled in Navbar.tsx; after scrolling, per-coin --accent takes over) ---------- */
+/* ---------- Bitcoin-orange-at-top theme (html.at-top is toggled in Navbar.tsx; after scrolling, per-coin --accent takes over) ---------- */
 .logo__mark, .round-btn, .stat:first-child .stat__value { transition: background 0.6s var(--ease), box-shadow 0.6s var(--ease), color 0.6s var(--ease), transform 0.35s var(--ease); }
-html.at-top .logo__mark { background: #7c3aed; box-shadow: 0 6px 20px -6px rgb(139 92 246 / 0.75); }
-html.at-top .round-btn { background: #7c3aed; box-shadow: 0 8px 30px -8px rgb(139 92 246 / 0.75); }
-html.at-top .stat:first-child .stat__value { color: #8b5cf6; }
+html.at-top .logo__mark { background: #F7931A; box-shadow: 0 6px 20px -6px rgb(247 147 26 / 0.7); }
+html.at-top .round-btn { background: #F7931A; box-shadow: 0 8px 30px -8px rgb(247 147 26 / 0.7); }
+html.at-top .stat:first-child .stat__value { color: #F9A825; }

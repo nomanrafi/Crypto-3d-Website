@@ -23,7 +23,7 @@ export function Navbar() {
     const on = () => {
       const sc = window.scrollY > 24;
       setScrolled(sc);
-      // page-wide flag so hero elements (logo bg, stack button, $76 Billion) can be purple at the top
+      // page-wide flag so hero elements (logo bg, stack button, $76 Billion) can be Bitcoin orange at the top
       document.documentElement.classList.toggle('at-top', !sc);
     };
     on();
