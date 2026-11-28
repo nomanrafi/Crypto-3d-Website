@@ -1,7 +1,8 @@
 // Screenshot helper: node "agent progress save/scripts/shot.mjs" [url]  (needs `npx vite preview --port 4173` running)
 // Saves hero, each coin step and the after-section to agent progress save/preview/.
 import { chromium } from 'playwright';
-const url = process.argv[2] || 'http://localhost:4173/';
+const url = process.argv[2] || 'http://localhost:4173/?still';
+const ONLY_HERO = process.env.ONLY_HERO === '1';
 const out = 'agent progress save/preview/';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/local/bin/chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -11,6 +12,7 @@ page.on('pageerror', (e) => logs.push('pageerror: ' + e.message.slice(0, 300)));
 await page.goto(url, { waitUntil: 'networkidle' });
 await page.waitForTimeout(6000);
 await page.screenshot({ path: out + '01-hero.png' });
+if (ONLY_HERO) { console.log(logs.join('\n')); await browser.close(); process.exit(0); }
 const h = await page.evaluate(() => window.innerHeight);
 const top = await page.evaluate(() => document.getElementById('showcase')?.offsetTop || 0);
 for (let i = 0; i < 6; i++) {

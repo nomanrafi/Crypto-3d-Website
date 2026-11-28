@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { COINS } from '../../data/coins';
-import { live, reducedMotion, store } from '../../store';
+import { live, reducedMotion, stillMode, store } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR } from './layout';
 
@@ -68,9 +68,9 @@ export function CoinStage() {
       lastShown.current = shown;
       live.swapAt = performance.now();
     }
-    const dur = reducedMotion ? 0.4 : DURATION;
+    const dur = stillMode ? 0.001 : reducedMotion ? 0.4 : DURATION;
     // intro: coin drops onto the palm after the hand rises
-    if (loaded) intro.current = Math.min(1, intro.current + dt / 1.2);
+    if (loaded) intro.current = stillMode ? 1 : Math.min(1, intro.current + dt / 1.2);
     const ie = ease(Math.max(0, Math.min(1, (intro.current - 0.35) / 0.65)));
 
     COINS.forEach((_, i) => {

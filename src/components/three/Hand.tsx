@@ -5,7 +5,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { HAND_GLB } from '../../data/coins';
 import { HAND } from './layout';
-import { reducedMotion, store } from '../../store';
+import { reducedMotion, stillMode, store } from '../../store';
 
 export function Hand({ children }: { children?: React.ReactNode }) {
   const { scene } = useGLTF(HAND_GLB);
@@ -42,7 +42,7 @@ export function Hand({ children }: { children?: React.ReactNode }) {
 
   useFrame((state, dt) => {
     const loaded = store.get().loaded;
-    if (loaded) intro.current = Math.min(1, intro.current + dt / 1.6);
+    if (loaded) intro.current = stillMode ? 1 : Math.min(1, intro.current + dt / 1.6);
     const e = 1 - Math.pow(1 - intro.current, 3);
     const bob = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.2) * 0.004; // ~1-2px
     // intro: hand rises in from below once; afterwards it is fixed forever.

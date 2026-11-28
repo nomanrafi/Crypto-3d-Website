@@ -49,3 +49,7 @@ export const reducedMotion =
 export const lowEnd =
   typeof navigator !== 'undefined' &&
   ((navigator.hardwareConcurrency || 8) <= 4 || /Android|iPhone|iPad/i.test(navigator.userAgent));
+
+/** `?still` in the URL skips intro + swap animations (used by the screenshot QA script). */
+export const stillMode =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('still');

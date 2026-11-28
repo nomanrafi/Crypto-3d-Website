@@ -8,7 +8,7 @@ export const HAND = {
 };
 /** coinAnchor position in HAND space (child of the hand root group, resting on the palm). */
 export const ANCHOR = {
-  position: [-0.05, 1.4, 0.25] as [number, number, number],
-  coinHeight: 1.35, // every coin normalized to this bounding height
-  coinMaxWidth: 1.25,
+  position: [0, 0.1, 0.45] as [number, number, number],
+  coinHeight: 1.9, // every coin normalized to this bounding height
+  coinMaxWidth: 1.7,
 };
