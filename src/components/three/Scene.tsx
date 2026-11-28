@@ -19,11 +19,11 @@ function Rig({ children }: { children: React.ReactNode }) {
   useFrame((_, dt) => {
     const mobile = size.width < 768;
     const tablet = !mobile && size.width < 1100;
-    // mobile: whole hand+coin stack (~4.15 units tall) must fit between the navbar and the
-    // 56svh line where the text starts (~2.15 units), so scale ~0.52 and lift the stage.
+    // mobile: hand (fingertips→wrist ring ≈ 2.95 units) must sit between the navbar and the
+    // 56svh line where the text starts; ring lands at ~51% of the viewport (QA 2026-11-28, 390x844).
     const aspect = size.width / size.height;
-    const y = mobile ? 1.08 : 0;
-    const s = mobile ? Math.min(0.52, aspect * 1.1) : tablet ? 0.9 : 1;
+    const y = mobile ? 1.37 : 0;
+    const s = mobile ? Math.min(0.46, aspect * 1.0) : tablet ? 0.9 : 1;
     g.current.position.y = y;
     g.current.scale.setScalar(s);
     const k = 1 - Math.exp(-dt * 3);
