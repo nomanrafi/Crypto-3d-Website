@@ -1,15 +1,18 @@
 // The ONE hand. Loaded once, never swaps. Gently FLOATS (slow up/down bob + tiny sway) per user request
 // (chat 2026-11-28: "3d hand ta floating korbe"). The coinAnchor is a child, so the coin floats with it.
-import { useGLTF } from '@react-three/drei';
+import { useGLTF, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { HAND_GLB } from '../../data/coins';
+import { HAND_GLB, HAND_GLOW } from '../../data/coins';
 import { FLOAT, HAND } from './layout';
 import { reducedMotion, stillMode, store } from '../../store';
 
 export function Hand({ children }: { children?: React.ReactNode }) {
   const { scene } = useGLTF(HAND_GLB);
+  // Emissive mask of the painted neon cracks (incl. the wrist neon line). The grey colour tint below
+  // darkens the base texture, so without this the neon would look dull (user request 2026-11-28).
+  const glow = useTexture(HAND_GLOW);
   const intro = useRef(0);
   const root = useRef<THREE.Group>(null!);
 
@@ -30,12 +33,18 @@ export function Hand({ children }: { children?: React.ReactNode }) {
         m.roughness = 0.85;
         m.metalness = 0.0;
         m.envMapIntensity = 0.5;
+        glow.flipY = false; // glTF UV convention
+        glow.colorSpace = THREE.SRGBColorSpace;
+        m.emissiveMap = glow;
+        m.emissive = new THREE.Color('#ffffff');
+        m.emissiveIntensity = 2.2; // bright enough to catch the bloom pass
+        m.needsUpdate = true;
         o.castShadow = false;
         o.receiveShadow = false;
       }
     });
     return wrap;
-  }, [scene]);
+  }, [scene, glow]);
 
   useLayoutEffect(() => {
     root.current.position.set(...HAND.position);
@@ -68,3 +77,4 @@ export function Hand({ children }: { children?: React.ReactNode }) {
 }
 
 useGLTF.preload(HAND_GLB);
+useTexture.preload(HAND_GLOW);

@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 22:50 (Asia/Dhaka) by Session #19 (hand floating added)
+- Last updated: 2026-11-28 22:55 (Asia/Dhaka) by Session #20 (wrist neon glow restored)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -96,3 +96,9 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #19 (2026-11-28)
 - DONE: Hand now FLOATS (user request: "3d hand ta floating korbe"). `src/components/three/Hand.tsx` useFrame: slow sine bob (±0.07), small x sway, tiny z/x tilt; fades in after intro; disabled for reduced-motion/still mode. Constants in `src/components/three/layout.ts` → `FLOAT` (URL overrides ?famp=&fsway=&ftilt=). Coin floats with the hand (coinAnchor is a child). Build passes.
+
+## Session #20 (2026-11-28)
+- User request (chat, Bangla): keep the neon light line on the 3D hand's wrist visible.
+- Cause: the neon cracks are painted into the hand's base-colour texture only (no emissive in the GLB); Hand.tsx tints the material grey (#5a5c63), which darkened them.
+- DONE: generated `public/models/hand_glow.webp` (2048px emissive mask: only the saturated/bright neon pixels of the original 4K colour texture, 18 KB). Hand.tsx loads it via useTexture as emissiveMap (flipY=false, sRGB, intensity 2.2) so the wrist neon + other cracks glow and catch the bloom. Path constant HAND_GLOW in src/data/coins.ts.
+- Verified: `npm run build` OK; screenshot preview/02-coin0.png shows the glowing wrist line.

@@ -63,3 +63,4 @@ export const COINS: CoinConfig[] = [
 ];
 
 export const HAND_GLB = `${base}models/hand.glb`;
+export const HAND_GLOW = `${base}models/hand_glow.webp`; // emissive mask for the neon cracks
