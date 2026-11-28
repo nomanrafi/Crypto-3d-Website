@@ -1,6 +1,6 @@
-// Section A — hero. Left text column, (3D stage in the fixed canvas behind), right stats column.
+// Section A — hero. ("Scroll to explore" indicator removed per user request, session #25.) Left text column, (3D stage in the fixed canvas behind), right stats column.
 import { motion } from 'framer-motion';
-import { ArrowRight, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { COINS } from '../../data/coins';
 import { scrollToCoin, scrollToId } from '../../hooks/useScrollProgress';
 import { useStore } from '../../store';
@@ -76,11 +76,6 @@ export function Hero() {
         Drag to rotate <span aria-hidden="true">← →</span>
       </motion.div>
 
-      <motion.button className="scroll-ind" onClick={() => scrollToCoin(0)} {...anim(1.4)} aria-label="Scroll to explore">
-        <span>Scroll to explore</span>
-        <span className="scroll-ind__line" />
-        <ArrowRight size={0} />
-      </motion.button>
     </section>
   );
 }

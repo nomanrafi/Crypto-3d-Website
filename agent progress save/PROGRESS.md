@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 23:20 (Asia/Dhaka) by Session #23 (hand raised: HAND.position y -1.1 → -0.8 in src/components/three/layout.ts line 10; desktop+mobile QA OK)
+- Last updated: 2026-11-28 23:35 (Asia/Dhaka) by Session #25 (removed 'Scroll to explore' indicator from src/components/ui/Hero.tsx; hero made viewport-height aware so 'Supported' coin row is above the fold: src/styles/globals.css .hero padding 96/40, .headline clamp(38px,min(5.4vw,6.4vh),78px), .hero__sub/.supported margins reduced; verified 1920x978, 1366x768, 390x844 — row visible, build OK)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
