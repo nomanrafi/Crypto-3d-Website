@@ -78,4 +78,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #8 (2026-11-28): resumed at step 9 visual QA. Findings: coin too big & covers hand, hand shows back/side not palm, hand cut at bottom → tuning layout.ts (HAND rotation/position, ANCHOR coinHeight).
 - Session #9 (2026-11-28): resumed at step 9 visual QA (hand pose + coin size tuning). Session #8 local work after 13:52 was lost.
 - Session #10 (2026-11-28): resumed at step 9 visual QA (hand pose / coin placement via scripts/tune.mjs). Session #9 stopped by usage policy while rendering variants; no new code from #9.
+- Session #11 (2026-11-28): resumed at step 9 visual QA. #10 stopped by usage policy while rendering variants (parallel then sequential). Plan: render ONE small shot at a time, low timeouts.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
