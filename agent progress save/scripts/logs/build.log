@@ -6,8 +6,8 @@ computing gzip size...
 dist/index.html                               1.09 kB │ gzip:   0.54 kB
 dist/assets/index-CYair4lB.css               27.76 kB │ gzip:   6.83 kB
 dist/assets/rolldown-runtime-BLXQ4ufn.js      0.77 kB │ gzip:   0.44 kB
-dist/assets/Scene-COFpLeVw.js                11.52 kB │ gzip:   4.50 kB
-dist/assets/index-X4S7Pp4k.js               524.40 kB │ gzip: 176.15 kB
+dist/assets/Scene-B25koE0k.js                11.74 kB │ gzip:   4.61 kB
+dist/assets/index-CE1D_EEN.js               524.40 kB │ gzip: 176.15 kB
 dist/assets/r3f-YWTzen8q.js               1,176.83 kB │ gzip: 327.23 kB
 
-✓ built in 1.64s
+✓ built in 1.29s
