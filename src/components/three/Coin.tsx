@@ -1,0 +1,52 @@
+// One crypto object. Normalized so every coin fits the SAME bounding size on the anchor.
+// Visibility/transition progress is driven by CoinStage through `vis` (0..1 eased).
+import { useGLTF } from '@react-three/drei';
+import { forwardRef, useMemo } from 'react';
+import * as THREE from 'three';
+import type { CoinConfig } from '../../data/coins';
+import { ANCHOR } from './layout';
+
+export type CoinHandle = THREE.Group & { userData: { materials: THREE.Material[] } };
+
+export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin({ coin }, ref) {
+  const { scene } = useGLTF(coin.glb);
+
+  const model = useMemo(() => {
+    const s = scene.clone(true);
+    const box = new THREE.Box3().setFromObject(s);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const k =
+      Math.min(ANCHOR.coinHeight / size.y, ANCHOR.coinMaxWidth / Math.max(size.x, size.z)) * coin.model.scale;
+    // pedestal bottom sits at y=0 of the anchor, centered in x/z
+    s.position.set(-center.x, -box.min.y, -center.z);
+    const wrap = new THREE.Group();
+    wrap.add(s);
+    wrap.scale.setScalar(k);
+    wrap.position.y = coin.model.y;
+    wrap.rotation.y = coin.model.rotY;
+    const materials: THREE.Material[] = [];
+    s.traverse((o: any) => {
+      if (o.isMesh) {
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        o.material = mats.map((m: THREE.Material) => {
+          const c = m.clone() as THREE.MeshPhysicalMaterial;
+          c.userData.baseOpacity = c.opacity;
+          c.userData.baseTransparent = c.transparent;
+          c.envMapIntensity = 1.4;
+          materials.push(c);
+          return c;
+        });
+        if (o.material.length === 1) o.material = o.material[0];
+      }
+    });
+    wrap.userData.materials = materials;
+    return wrap;
+  }, [scene, coin]);
+
+  return (
+    <group ref={ref} visible={false}>
+      <primitive object={model} />
+    </group>
+  );
+});

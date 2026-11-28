@@ -1,0 +1,153 @@
+// coinAnchor + the 6 coins. Handles scroll-driven swaps (reversible) and Y-only drag rotation.
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import { COINS } from '../../data/coins';
+import { live, reducedMotion, store } from '../../store';
+import { Coin } from './Coin';
+import { ANCHOR } from './layout';
+
+const DURATION = 0.9;
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
+
+export function CoinStage() {
+  const refs = useRef<(THREE.Group | null)[]>([]);
+  const prog = useRef(COINS.map((_, i) => (i === 0 ? 1 : 0)));
+  const spin = useRef<THREE.Group>(null!);
+  const intro = useRef(0);
+  const lastShown = useRef(0);
+  const gl = useThree((s) => s.gl);
+
+  // drag state (Y axis only; no X rotation, no zoom, no pan)
+  const drag = useRef({ active: false, pending: false, x0: 0, y0: 0, lastX: 0, vel: 0, rot: 0, idle: 10, id: -1 });
+
+  useEffect(() => {
+    const el = gl.domElement;
+    const onMove = (e: PointerEvent) => {
+      const d = drag.current;
+      if (d.id !== e.pointerId) return;
+      if (d.pending) {
+        const dx = Math.abs(e.clientX - d.x0), dy = Math.abs(e.clientY - d.y0);
+        if (dx < 6 && dy < 6) return;
+        // vertical swipe -> let the page scroll; horizontal -> rotate
+        if (dy > dx) { d.pending = false; d.id = -1; return; }
+        d.pending = false;
+        d.active = true;
+        document.body.style.cursor = 'grabbing';
+        if (!store.get().interacted) store.set({ interacted: true });
+      }
+      if (!d.active) return;
+      const dx = e.clientX - d.lastX;
+      d.lastX = e.clientX;
+      const r = dx * 0.012;
+      d.rot += r;
+      d.vel = r * 60;
+    };
+    const onUp = (e: PointerEvent) => {
+      const d = drag.current;
+      if (d.id !== e.pointerId) return;
+      d.active = false; d.pending = false; d.id = -1; d.idle = 0;
+      document.body.style.cursor = '';
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    el.style.touchAction = 'pan-y';
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [gl]);
+
+  useFrame((_, dt) => {
+    dt = Math.min(dt, 0.05);
+    const { active, loaded } = store.get();
+    const shown = Math.max(0, active);
+    if (shown !== lastShown.current) {
+      lastShown.current = shown;
+      live.swapAt = performance.now();
+    }
+    const dur = reducedMotion ? 0.4 : DURATION;
+    // intro: coin drops onto the palm after the hand rises
+    if (loaded) intro.current = Math.min(1, intro.current + dt / 1.2);
+    const ie = ease(Math.max(0, Math.min(1, (intro.current - 0.35) / 0.65)));
+
+    COINS.forEach((_, i) => {
+      const g = refs.current[i];
+      if (!g) return;
+      const target = i === shown ? 1 : 0;
+      const p = prog.current;
+      p[i] += Math.sign(target - p[i]) * Math.min(Math.abs(target - p[i]), dt / dur);
+      const e = ease(p[i]);
+      g.visible = e > 0.002;
+      if (!g.visible) return;
+      const incoming = target === 1;
+      if (reducedMotion) {
+        g.scale.setScalar(1);
+        g.position.y = 0;
+        g.rotation.y = 0;
+      } else {
+        g.scale.setScalar(0.6 + 0.4 * e);
+        // outgoing drifts up, incoming settles from slightly below/behind
+        g.position.y = incoming ? (1 - e) * -0.08 : (1 - e) * 0.28;
+        g.rotation.y = incoming ? -(1 - e) * Math.PI * 0.9 : (1 - e) * Math.PI * 0.6;
+      }
+      const mats = (g.children[0] as any)?.userData?.materials as THREE.Material[] | undefined;
+      mats?.forEach((m: any) => {
+        const op = e < 0.999;
+        if (m.transparent !== (op || m.userData.baseTransparent)) {
+          m.transparent = op || m.userData.baseTransparent;
+          m.needsUpdate = true;
+        }
+        m.opacity = m.userData.baseOpacity * e;
+        m.depthWrite = !op;
+      });
+    });
+
+    // Y-only rotation of the active coin: drag + inertia, auto-rotate after 2s idle
+    const d = drag.current;
+    if (!d.active) {
+      d.idle += dt;
+      d.rot += d.vel * dt;
+      d.vel *= Math.exp(-dt * 3.2);
+      if (!reducedMotion && d.idle > 2) {
+        const k = Math.min(1, (d.idle - 2) / 1.5);
+        d.rot += 0.2 * k * dt;
+      }
+    }
+    spin.current.rotation.y = d.rot;
+    spin.current.position.y = ANCHOR.position[1] + (1 - ie) * 1.8;
+    spin.current.scale.setScalar(0.001 + ie * 0.999);
+  });
+
+  const onDown = (e: any) => {
+    const d = drag.current;
+    const ev = e.nativeEvent as PointerEvent;
+    d.id = ev.pointerId;
+    d.x0 = d.lastX = ev.clientX;
+    d.y0 = ev.clientY;
+    d.vel = 0;
+    // mouse starts immediately; touch waits to see if the gesture is horizontal
+    if (ev.pointerType === 'mouse') {
+      d.active = true;
+      document.body.style.cursor = 'grabbing';
+      if (!store.get().interacted) store.set({ interacted: true });
+    } else d.pending = true;
+  };
+
+  return (
+    <group
+      ref={spin}
+      name="coinAnchor"
+      position={ANCHOR.position}
+      onPointerDown={onDown}
+      onPointerOver={() => { if (!drag.current.active) document.body.style.cursor = 'grab'; }}
+      onPointerOut={() => { if (!drag.current.active) document.body.style.cursor = ''; }}
+    >
+      {COINS.map((c, i) => (
+        <Coin key={c.id} coin={c} ref={(g) => { refs.current[i] = g; }} />
+      ))}
+    </group>
+  );
+}
