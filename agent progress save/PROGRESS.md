@@ -133,3 +133,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #32 (2026-11-28)
 - User request (chat, Bangla): put ONE shared background behind the two nav links "Buy Crypto [EUR]" + "Markets", same colour (per-coin `--accent`, changes like "Get started") and same pill corners as "Get started".
 - DONE: `.nav__links` in `src/styles/globals.css` is now a 40px-high pill (radius 999px, `background: var(--accent)`, same glow box-shadow as `.btn--primary`); links white/600, active underline white, EUR chip translucent white. Mobile still hides `.nav__links`. Build OK, screenshot verified.
+
+## Session #33 (2026-11-28)
+- User request (chat, Bangla): pill behind "Buy Crypto" + "Markets" must be PURPLE at first (top of page), then change colour when scrolling down.
+- DONE: `src/styles/globals.css` — `.nav:not(.nav--scrolled) .nav__links` = solid purple #7c3aed (solid so it transitions smoothly) + purple glow; once `nav--scrolled` (scrollY > 24, Navbar.tsx) it falls back to `var(--accent)` (per-coin colour). 0.6s transition.
