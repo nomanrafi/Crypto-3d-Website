@@ -129,3 +129,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - DONE: `src/components/ui/Loader.tsx` monotonic progress, one persistent rAF loop writing directly to DOM refs (exp. easing, slow creep to 90%), 600ms hold at 100%. New compositor-only CSS motion in globals.css (`.loader__core/__glow/__orbit`, bar shimmer `i`), reduced-motion respected. Build OK.
 
 - feat(31): progress rail lowered to `top: calc(50% + 20px)` (centre of .showcase__sticky content box) so it is vertically centred with the price card (measured: card centre 346px = rail centre 346px @1280x652). Mobile keeps top:50%.
+
+## Session #32 (2026-11-28)
+- User request (chat, Bangla): put ONE shared background behind the two nav links "Buy Crypto [EUR]" + "Markets", same colour (per-coin `--accent`, changes like "Get started") and same pill corners as "Get started".
+- DONE: `.nav__links` in `src/styles/globals.css` is now a 40px-high pill (radius 999px, `background: var(--accent)`, same glow box-shadow as `.btn--primary`); links white/600, active underline white, EUR chip translucent white. Mobile still hides `.nav__links`. Build OK, screenshot verified.
