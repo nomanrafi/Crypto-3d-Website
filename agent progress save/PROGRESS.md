@@ -5,10 +5,10 @@
 > (repo root: package.json, src/, public/, ...). Never build website code inside this folder.
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS
-- Current: Step 9 → README written; build passes. Remaining: optional per-coin visual QA.
+- Overall: DONE
+- Current: All steps done. SOL step screenshot verified (preview/04-coin2.png): coin on palm, panel + live data OK.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
-- NEXT ACTION: Optional: render ONE screenshot per coin (shot.mjs ONLY_COIN=n, one at a time) to check pedestal/panel; fix only if broken.
+- NEXT ACTION: None required. Ideas for later: per-coin screenshot QA for BNB/ADA/XRP; replace THREE.Clock deprecation warning; rename iridescenceThicknessRange.
 - Project runs?: YES (build passes 2026-11-28); visual QA pending
 - Last updated: 2026-11-28 20:50 (Asia/Dhaka) by Session #13
 
@@ -44,7 +44,7 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - [x] Step 6: Data: useCoinData (CoinGecko + fallback), sparklines
 - [x] Step 7: Features, MarketsTable, CTA, Footer
 - [x] Step 8: Responsive, reduced motion, a11y, perf
-- [ ] Step 9: Build, screenshots (agent progress save/preview/), README, deploy config
+- [x] Step 9: Build, screenshots (agent progress save/preview/), README, deploy config
 
 ## Done so far (details)
 - Step 0: created `agent progress save/` {PROGRESS.md, COMMANDS.md, DECISIONS.md, AI_AGENT_INSTRUCTIONS.md (token removed), scripts/checkpoint.sh, scripts/autopush.sh}; root .gitignore.
@@ -82,3 +82,6 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #12 (2026-11-28): resumed at step 9. #11 stopped by usage policy during full-page screenshots. Fixing dark coin materials.
 - Session #13 (2026-11-28): resumed at step 9 (README, base path, reduced motion, DoD). #12 stopped by usage policy while checking README/base path.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
+
+## How to use the result
+See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './', works on GitHub Pages / Vercel).
