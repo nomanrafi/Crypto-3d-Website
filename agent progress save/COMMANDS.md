@@ -15,3 +15,6 @@ Result: SUCCESS
 
 ### 5. node "agent progress save/scripts/bounds.mjs"
 Result: SUCCESS — bounds in agent progress save/scripts/logs/bounds.log
+
+### 6. (Session #6) npm install ; npx tsc -b ; npx vite build
+Result: SUCCESS — all pass (logs in agent progress save/scripts/logs/)
