@@ -1,4 +1,4 @@
-// Floating accent sparkles + thin light streaks around the coin, and a sparkle burst on every swap.
+// Floating accent sparkles around the coin (light streaks removed per user request), and a sparkle burst on every swap.
 import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
@@ -32,7 +32,7 @@ void main(){
 
 export function Particles() {
   const count = lowEnd ? 40 : 90;
-  const { geo, mat, streaks } = useMemo(() => {
+  const { geo, mat } = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const seed = new Float32Array(count);
     for (let i = 0; i < count; i++) {
@@ -49,15 +49,7 @@ export function Particles() {
       blending: THREE.AdditiveBlending,
       uniforms: { uTime: { value: 0 }, uBurst: { value: 0 }, uColor: { value: new THREE.Color() }, uPx: { value: 60 } },
     });
-    const st = Array.from({ length: 7 }, (_, i) => ({
-      x: (i % 2 ? 1 : -1) * (0.55 + Math.random() * 0.9),
-      y: Math.random() * 1.8 - 0.1,
-      z: (Math.random() - 0.5) * 0.6,
-      h: 0.12 + Math.random() * 0.28,
-      p: Math.random() * 10,
-      mat: new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
-    }));
-    return { geo: g, mat: m, streaks: st };
+    return { geo: g, mat: m };
   }, [count]);
 
   useFrame((s) => {
@@ -67,21 +59,12 @@ export function Particles() {
     mat.uniforms.uPx.value = s.size.height * 0.11;
     const b = (performance.now() - live.swapAt) / 900;
     mat.uniforms.uBurst.value = b < 1 ? Math.sin(b * Math.PI) * (1 - b * 0.4) : 0;
-    streaks.forEach((st) => {
-      st.mat.color.copy(themeColor).lerp(new THREE.Color(1, 1, 1), 0.35);
-      st.mat.opacity = 0.25 + 0.55 * Math.max(0, Math.sin(t * 0.9 + st.p));
-    });
   });
 
   if (reducedMotion) return null;
   return (
     <group>
       <points geometry={geo} material={mat} frustumCulled={false} />
-      {streaks.map((st, i) => (
-        <mesh key={i} position={[st.x, st.y, st.z]} material={st.mat}>
-          <planeGeometry args={[0.008, st.h]} />
-        </mesh>
-      ))}
     </group>
   );
 }

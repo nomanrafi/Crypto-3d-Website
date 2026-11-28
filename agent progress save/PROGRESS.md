@@ -90,3 +90,6 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 
 ## How to use the result
 See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './', works on GitHub Pages / Vercel).
+
+## Session #18 (2026-11-28)
+- DONE: Removed the thin vertical "light streak" planes (7 meshes) from `src/components/three/Particles.tsx` per user request (they looked like long stray lines in the hero/showcase). Round sparkle points are kept. Build passes (`npm run build`).
