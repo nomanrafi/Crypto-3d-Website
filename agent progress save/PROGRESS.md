@@ -118,3 +118,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - User request (chat, Bangla): coins bigger, floating a bit ABOVE the hand (raise coins), and XRP looked too small.
 - DONE: `layout.ts` ANCHOR ay 0.1→0.5, coinHeight 1.35→1.75, coinMaxWidth 1.7→2.2; new `COIN_FLOAT` (amp 0.06, speed 1.6; ?cfamp=&cfspd=) → coin bobs on its own above the palm (CoinStage.tsx, off for reduced-motion/still). `coins.ts` XRP model.scale 1→1.3 (its flat slab pedestal made it look small).
 - Verified: build OK; preview/02-coin0.png + 07-coin5.png.
+
+## Session #28 (2026-11-28)
+- User request (chat, Bangla): replace the logo mark next to "lumoranto" with a "target" style icon (rounded square + white outer ring + white center dot, like the user's reference image); the square must keep changing colour per coin.
+- DONE: `src/components/ui/Logo.tsx` new SVG (ring r7.6 stroke 3.4 + dot r2.7, transparent gaps so the per-coin `--accent`/`--accent-2` gradient shows through); `.logo__mark` radius 8px. `public/favicon.svg` updated to the same mark (static blue #0A84FF). Build OK.

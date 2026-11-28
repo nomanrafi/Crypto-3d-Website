@@ -1,9 +1,13 @@
+// Brand mark: rounded square (coin accent gradient, changes per coin) with a white
+// "target" — outer white ring + inner white dot. The gaps are transparent so the
+// coin colour shows through, exactly like the reference logo.
 export function Logo() {
   return (
     <a href="#top" className="logo" aria-label="lumoranto home">
       <span className="logo__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16">
-          <path d="M6 15.5c2.5-1 4.4-3.4 5-6.5 1.6 2.6 4.2 4 7 4-2.8 1.3-5 3.4-6 6.2-1-2-3.2-3.4-6-3.7Z" fill="#fff" />
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" strokeWidth="3.4" />
+          <circle cx="12" cy="12" r="2.7" fill="#fff" />
         </svg>
       </span>
       <span className="logo__text">lumoranto</span>
