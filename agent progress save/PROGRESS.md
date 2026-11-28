@@ -8,7 +8,7 @@
 - Overall: DONE
 - Current: All steps done. SOL step screenshot verified (preview/04-coin2.png): coin on palm, panel + live data OK.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
-- NEXT ACTION: None required. Ideas for later: per-coin screenshot QA for BNB/ADA/XRP; replace THREE.Clock deprecation warning; rename iridescenceThicknessRange.
+- NEXT ACTION: Session #14: QA shots BNB/ADA/XRP via `ONLY_COIN=3|4|5 node "agent progress save/scripts/shot.mjs"` with `npx vite preview --port 4173` running. Ideas for later: per-coin screenshot QA for BNB/ADA/XRP; replace THREE.Clock deprecation warning; rename iridescenceThicknessRange.
 - Project runs?: YES (build passes 2026-11-28); visual QA pending
 - Last updated: 2026-11-28 20:50 (Asia/Dhaka) by Session #13
 
@@ -81,6 +81,7 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #11 (2026-11-28): resumed at step 9 visual QA. #10 stopped by usage policy while rendering variants (parallel then sequential). Plan: render ONE small shot at a time, low timeouts.
 - Session #12 (2026-11-28): resumed at step 9. #11 stopped by usage policy during full-page screenshots. Fixing dark coin materials.
 - Session #13 (2026-11-28): resumed at step 9 (README, base path, reduced motion, DoD). #12 stopped by usage policy while checking README/base path.
+- Session #14 (2026-11-28): resumed after DONE; npm install + build OK. Doing per-coin QA screenshots BNB/ADA/XRP (ONLY_COIN=3/4/5, one at a time).
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
 
 ## How to use the result
