@@ -111,3 +111,5 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - DONE (`src/components/three/Hand.tsx`, WRIST + addWristNeon, cache key v2): halfWidth 0.13→0.045, coreWidth 0.018→0.012, band falloff cubed, band intensity 1.6→0.9, core 3.0→1.3 (less bloom smear). Bloom settings in Effects.tsx unchanged.
 - Verified: `npm run build` OK; before/after crop in `agent progress save/preview/wrist-neon-v1-vs-v2.png` (top = old, bottom = new).
 - NEXT: none, unless user wants the band thinner/brighter (tune WRIST.halfWidth / intensities).
+
+- fix(24): removed navbar black/glass bar on scroll (nav--scrolled now transparent, buttons kept); renamed brand Duxica -> lumoranto across site (index.html, README, Logo, Hero, Features, Footer, cache key).

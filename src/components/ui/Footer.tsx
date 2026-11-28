@@ -24,7 +24,7 @@ export function Footer() {
         ))}
       </div>
       <div className="footer__bottom">
-        <span className="muted small">© {new Date().getFullYear()} Duxica. Crypto assets are volatile. Not financial advice.</span>
+        <span className="muted small">© {new Date().getFullYear()} lumoranto. Crypto assets are volatile. Not financial advice.</span>
         <div className="footer__socials">
           <a href="#top" aria-label="Community"><Globe size={16} /></a>
           <a href="#top" aria-label="Telegram"><Send size={16} /></a>

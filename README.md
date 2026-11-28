@@ -1,4 +1,4 @@
-# Duxica — Interactive 3D Crypto Landing Page
+# lumoranto — Interactive 3D Crypto Landing Page
 
 A scroll-driven 3D crypto landing page built with **Vite + React + TypeScript**, **three.js / React Three Fiber**, GSAP ScrollTrigger, Lenis and Tailwind CSS.
 

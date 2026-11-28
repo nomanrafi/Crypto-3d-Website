@@ -25,7 +25,7 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="hero" aria-label="Duxica — secure crypto trading">
+    <section id="top" className="hero" aria-label="lumoranto — secure crypto trading">
       <div className="hero__left">
         <motion.p className="eyebrow" {...anim(0.5)}>
           <span className="eyebrow__star">✦</span> <span className="eyebrow__line" /> MARKET CRYPTO
@@ -60,9 +60,9 @@ export function Hero() {
 
       <div className="hero__right" aria-label="Exchange statistics">
         {[
-          { el: <CountUp to={76} prefix="$" suffix=" Billion" start={loaded} />, l: '24h trading volume on the Duxica exchange' },
+          { el: <CountUp to={76} prefix="$" suffix=" Billion" start={loaded} />, l: '24h trading volume on the lumoranto exchange' },
           { el: <CountUp to={600} suffix="+" start={loaded} />, l: 'Cryptocurrencies listed' },
-          { el: <CountUp to={80} suffix=" million" start={loaded} />, l: 'Registered users who trust Duxica' },
+          { el: <CountUp to={80} suffix=" million" start={loaded} />, l: 'Registered users who trust lumoranto' },
           { el: <><span>&lt;</span><CountUp to={0.1} decimals={2} suffix="%" start={loaded} /></>, l: 'Lowest transaction fees' },
         ].map((s, i) => (
           <motion.div key={i} className="stat" {...anim(0.8 + i * 0.1)}>

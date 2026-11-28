@@ -44,7 +44,7 @@ export function Features() {
   return (
     <section id="features" className="section features" aria-labelledby="features-title">
       <div className="section__head">
-        <p className="eyebrow"><span className="eyebrow__star">✦</span> <span className="eyebrow__line" /> WHY DUXICA</p>
+        <p className="eyebrow"><span className="eyebrow__star">✦</span> <span className="eyebrow__line" /> WHY LUMORANTO</p>
         <h2 id="features-title" className="section__title">Built for <b>serious</b> traders</h2>
       </div>
       <div className="features__grid">

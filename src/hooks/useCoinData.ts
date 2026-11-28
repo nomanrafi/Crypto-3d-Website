@@ -16,7 +16,7 @@ const URL =
   'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' +
   COINS.map((c) => c.coingeckoId).join(',') +
   '&sparkline=true&price_change_percentage=24h';
-const CACHE_KEY = 'duxica-markets-v1';
+const CACHE_KEY = 'lumoranto-markets-v1';
 const TTL = 60_000;
 
 /** Deterministic fake 7d sparkline so the fallback still looks alive. */
