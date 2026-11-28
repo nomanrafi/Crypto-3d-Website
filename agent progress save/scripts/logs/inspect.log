@@ -1,0 +1,262 @@
+=== assets/bitcoin_crystal_pedestal.glb
+| key                | value                                                                                                                                                                                              |
+| version            | 2.0                                                                                                                                                                                                |
+| generator          | THREE.GLTFExporter r187                                                                                                                                                                            |
+| extensionsUsed     | KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_clearcoat, KHR_materials_emissive_strength, KHR_texture_transform, KHR_materials_anisotropy, EXT_materials_bump |
+| extensionsRequired | none                                                                                                                                                                                               |
+| #   | name     | rootName                 | bboxMin            | bboxMax              | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | Bitcoin_Crystal_Pedestal | -1.43303, 0, -1.02 | 1.51591, 4.204, 1.02 | 78,816             | 65,040            | 95,256                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                               | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 3,468        | 10,404   |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 332.93 KB |
+| 1   |      | TRIANGLES | 1              | 2,028        | 6,084    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 194.69 KB |
+| 2   |      | TRIANGLES | 1              | 2,176        | 6,528    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 208.9 KB  |
+| 3   |      | TRIANGLES | 2              | 9,720        | 29,160   | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 991.44 KB |
+| 4   |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 10        | 13.82 KB  |
+| 5   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 3         | 3.07 KB   |
+| 6   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 3         | 3.07 KB   |
+| 7   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 3         | 3.07 KB   |
+| 8   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 4         | 3.07 KB   |
+| 9   |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 7         | 13.82 KB  |
+| 10  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 6         | 13.82 KB  |
+| 11  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 5         | 3.07 KB   |
+| 12  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 4         | 3.07 KB   |
+| 13  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 6         | 13.82 KB  |
+| 14  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 3         | 3.07 KB   |
+| 15  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 16  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 17  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 18  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 19  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 20  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 21  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 22  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 23  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 3.07 KB   |
+| 24  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 3.07 KB   |
+| 25  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 26  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 27  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 28  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 29  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 30  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 31  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+=== assets/black_hand_3d_model.glb
+| key                | value                                          |
+| version            | 2.0                                            |
+| generator          | gltfpack 1.2                                   |
+| extensionsUsed     | KHR_mesh_quantization, EXT_meshopt_compression |
+| extensionsRequired | KHR_mesh_quantization, EXT_meshopt_compression |
+| #   | name | rootName                                        | bboxMin                    | bboxMax                  | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   |      | tripo_node_3e18d87c-d540-4d77-9377-8884f412803a | -0.2916, -0.49042, -0.4079 | 0.2916, 0.49014, 0.40802 | 14,125,014         | 2,387,512         | 2,387,512              |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices  | indices | attributes                                   | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 4,708,338    | 2,387,512 | u32     | NORMAL:i8_norm, POSITION:f32, TEXCOORD_0:f32 | 1         | 111.41 MB |
+| #   | name                                                | instances | textures                                                  | alphaMode | doubleSided |
+| 0   | tripo_material_3e18d87c-d540-4d77-9377-8884f412803a | 1         | baseColorTexture, normalTexture, metallicRoughnessTexture | OPAQUE    |             |
+| #   | name                                          | uri | slots                    | instances | mimeType   | compression | resolution | size    | gpuSize⁵ |
+| 0   | Color_3e18d87c-d540-4d77-9377-8884f412803a    |     | baseColorTexture         | 1         | image/jpeg |             | 4096x4096  | 1.81 MB | 89.48 MB |
+| 1   | ORM_3e18d87c-d540-4d77-9377-8884f412803a      |     | metallicRoughnessTexture | 1         | image/jpeg |             | 4096x4096  | 1.94 MB | 89.48 MB |
+| 2   | NormalGL_3e18d87c-d540-4d77-9377-8884f412803a |     | normalTexture            | 1         | image/png  |             | 4096x4096  | 4.33 MB | 89.48 MB |
+=== assets/bnb_crystal_pedestal.glb
+| key                | value                                                                                                                                                                    |
+| version            | 2.0                                                                                                                                                                      |
+| generator          | THREE.GLTFExporter r187                                                                                                                                                  |
+| extensionsUsed     | KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_clearcoat, KHR_materials_emissive_strength, KHR_texture_transform, EXT_materials_bump |
+| extensionsRequired | none                                                                                                                                                                     |
+| #   | name     | rootName             | bboxMin             | bboxMax                  | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | BNB_Crystal_Pedestal | -1.6587, 0, -1.4295 | 1.60126, 3.65657, 1.4295 | 40,596             | 37,304            | 45,784                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                               | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 332          | 996      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 31.87 KB  |
+| 1   |      | TRIANGLES | 1              | 288          | 864      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 27.65 KB  |
+| 2   |      | TRIANGLES | 1              | 192          | 292      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 10.5 KB   |
+| 3   |      | TRIANGLES | 3              | 256          | 388      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.95 KB  |
+| 4   |      | TRIANGLES | 2              | 2,248        | 6,744    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 229.3 KB  |
+| 5   |      | TRIANGLES | 1              | 36           | 108      |         | NORMAL:f32, POSITION:f32                 | 1         | 2.59 KB   |
+| 6   |      | TRIANGLES | 1              | 36           | 108      |         | NORMAL:f32, POSITION:f32                 | 1         | 2.59 KB   |
+| 7   |      | TRIANGLES | 2              | 128          | 384      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.06 KB  |
+| 8   |      | TRIANGLES | 2              | 192          | 576      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 4         | 19.58 KB  |
+| 9   |      | TRIANGLES | 1              | 68           | 204      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 4         | 6.53 KB   |
+| 10  |      | TRIANGLES | 1              | 6,912        | 20,736   |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 663.55 KB |
+| 11  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 3         | 2.3 KB    |
+| 12  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 2         | 2.3 KB    |
+| 13  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 14  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 15  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 16  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 36.86 KB  |
+| 17  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 36.86 KB  |
+| 18  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| 19  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| #   | name                       | instances | textures                                   | alphaMode | doubleSided |
+| 0   | Bnb_Pedestal_Crystal_Glass | 1         |                                            | OPAQUE    |             |
+| 1   | Bnb_Pedestal_Amber_Core    | 2         |                                            | OPAQUE    |             |
+| 2   | Bnb_Gold_Mirror_Bevel      | 4         |                                            | OPAQUE    |             |
+| 3   | Bnb_Gold_Coin_Medallion    | 1         | baseColorTexture, metallicRoughnessTexture | OPAQUE    |             |
+| 4   | Bnb_Gold_Satin_Face        | 4         | metallicRoughnessTexture                   | OPAQUE    |             |
+| 5   | Bnb_Center_Crystal_Outer   | 1         |                                            | OPAQUE    |             |
+| 6   | Bnb_Center_Amber_Core      | 1         |                                            | OPAQUE    |             |
+| 7   | Bnb_Wing_Crystal_Glass     | 1         |                                            | OPAQUE    |             |
+| 8   | Bnb_Gold_Leaf_Inclusion    | 1         |                                            | OPAQUE    |             |
+| 9   | Bnb_Citrine_Diamond_Shard  | 2         |                                            | OPAQUE    |             |
+| 10  | Bnb_Obsidian_Rock          | 3         |                                            | OPAQUE    |             |
+=== assets/cardano_crystal_pedestal.glb
+| key                | value                                                                                                                                                                                         |
+| version            | 2.0                                                                                                                                                                                           |
+| generator          | THREE.GLTFExporter r187                                                                                                                                                                       |
+| extensionsUsed     | KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_clearcoat, KHR_materials_emissive_strength, KHR_materials_unlit, KHR_texture_transform, EXT_materials_bump |
+| extensionsRequired | none                                                                                                                                                                                          |
+| #   | name     | rootName                 | bboxMin               | bboxMax                   | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | Cardano_Crystal_Pedestal | -1.67476, 0, -1.49549 | 1.78566, 3.64528, 1.49549 | 130,872            | 40,669            | 41,445                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                               | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 60           | 180      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 5.76 KB   |
+| 1   |      | TRIANGLES | 1              | 96           | 288      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 9.22 KB   |
+| 2   |      | TRIANGLES | 1              | 48           | 50       | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 1.89 KB   |
+| 3   |      | TRIANGLES | 1              | 12           | 24       | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 840 Bytes |
+| 4   |      | TRIANGLES | 3              | 256          | 388      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.95 KB  |
+| 5   |      | TRIANGLES | 1              | 1,472        | 825      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 35.23 KB  |
+| 6   |      | TRIANGLES | 1              | 1,536        | 833      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 35.87 KB  |
+| 7   |      | TRIANGLES | 1              | 1,536        | 833      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 35.87 KB  |
+| 8   |      | TRIANGLES | 1              | 1,800        | 5,400    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 172.8 KB  |
+| 9   |      | TRIANGLES | 1              | 7,200        | 4,284    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 180.29 KB |
+| 10  |      | TRIANGLES | 1              | 9,864        | 5,802    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 244.85 KB |
+| 11  |      | TRIANGLES | 1              | 7,200        | 4,356    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 182.59 KB |
+| 12  |      | TRIANGLES | 1              | 4,096        | 12,288   |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 393.22 KB |
+| 13  |      | TRIANGLES | 1              | 1,920        | 1,053    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 45.22 KB  |
+| 14  |      | TRIANGLES | 1              | 2,560        | 1,377    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 59.42 KB  |
+| 15  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| 16  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| #   | name                           | instances | textures                 | alphaMode | doubleSided |
+| 0   | Cardano_Pedestal_Crystal_Glass | 1         |                          | OPAQUE    |             |
+| 1   | Cardano_Pedestal_Inner_Glass   | 2         |                          | OPAQUE    |             |
+| 2   | Cardano_Pedestal_Glow_Pool     | 1         | baseColorTexture         | BLEND     |             |
+| 3   | Cardano_Silver_Tech            | 3         | metallicRoughnessTexture | OPAQUE    |             |
+| 4   | Cardano_Circuit_Medallion      | 2         | baseColorTexture         | OPAQUE    |             |
+| 5   | Cardano_Chrome_Mirror          | 2         |                          | OPAQUE    |             |
+| 6   | Cardano_Cyan_Energy_Gem        | 2         |                          | OPAQUE    |             |
+| 7   | Cardano_24k_Gold_Node          | 2         |                          | OPAQUE    |             |
+| 8   | Cardano_Orbital_Ring_Body      | 1         | baseColorTexture         | OPAQUE    |             |
+| 9   | Cardano_Orbital_Cyan_Glass     | 1         |                          | OPAQUE    |             |
+| 10  | Cardano_Cyan_Mote              | 2         |                          | OPAQUE    |             |
+| #   | name | uri | slots                    | instances | mimeType  | compression | resolution | size      | gpuSize⁵  |
+| 0   |      |     | baseColorTexture         | 1         | image/png |             | 512x512    | 332.74 KB | 1.4 MB    |
+| 1   |      |     | metallicRoughnessTexture | 1         | image/png |             | 512x512    | 142.72 KB | 1.4 MB    |
+=== assets/ethereum_crystal_pedestal.glb
+| key                | value                                                                                                                                                                                                                       |
+| version            | 2.0                                                                                                                                                                                                                         |
+| generator          | THREE.GLTFExporter r187                                                                                                                                                                                                     |
+| extensionsUsed     | KHR_materials_clearcoat, KHR_materials_iridescence, KHR_texture_transform, EXT_materials_bump, KHR_materials_emissive_strength, KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_specular |
+| extensionsRequired | none                                                                                                                                                                                                                        |
+| #   | name     | rootName                  | bboxMin            | bboxMax             | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | Ethereum_Crystal_Pedestal | -1.62301, 0, -1.06 | 1.56236, 3.54, 1.06 | 16,752             | 10,598            | 10,598                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                               | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 2,048        | 1,105    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 47.65 KB  |
+| 1   |      | TRIANGLES | 1              | 128          | 130      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 4.93 KB   |
+| 2   |      | TRIANGLES | 1              | 192          | 292      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 10.5 KB   |
+| 3   |      | TRIANGLES | 1              | 8            | 19       | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 656 Bytes |
+| 4   |      | TRIANGLES | 1              | 192          | 292      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 10.5 KB   |
+| 5   |      | TRIANGLES | 1              | 36           | 108      |         | NORMAL:f32, POSITION:f32                 | 1         | 2.59 KB   |
+| 6   |      | TRIANGLES | 1              | 36           | 108      |         | NORMAL:f32, POSITION:f32                 | 1         | 2.59 KB   |
+| 7   |      | TRIANGLES | 1              | 24           | 72       |         | NORMAL:f32, POSITION:f32                 | 1         | 1.73 KB   |
+| 8   |      | TRIANGLES | 1              | 24           | 72       |         | NORMAL:f32, POSITION:f32                 | 1         | 1.73 KB   |
+| 9   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 2         | 2.3 KB    |
+| 10  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 2         | 2.3 KB    |
+| 11  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 2         | 2.3 KB    |
+| 12  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 13  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 14  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 15  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 16  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 17  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 3.07 KB   |
+| 18  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 19  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 20  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 21  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 22  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 23  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| 24  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| 25  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| 26  |      | TRIANGLES | 1              | 448          | 1,344    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 43.01 KB  |
+| #   | name                         | instances | textures | alphaMode | doubleSided |
+| 0   | Eth_Pedestal_Titanium_Blue   | 1         |          | OPAQUE    |             |
+| 1   | Eth_Pedestal_Engraved_Collar | 1         |          | OPAQUE    |             |
+| 2   | Eth_Pedestal_Reflection_Glow | 1         |          | OPAQUE    |             |
+| 3   | Eth_Inner_Sapphire_Core      | 3         |          | OPAQUE    |             |
+=== assets/solana_crystal_pedestal.glb
+| key                | value                                                                                                                                                                        |
+| version            | 2.0                                                                                                                                                                          |
+| generator          | THREE.GLTFExporter r187                                                                                                                                                      |
+| extensionsUsed     | KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_clearcoat, KHR_materials_iridescence, KHR_materials_emissive_strength, EXT_materials_bump |
+| extensionsRequired | none                                                                                                                                                                         |
+| #   | name     | rootName                | bboxMin               | bboxMax                   | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | Solana_Crystal_Pedestal | -1.70962, 0, -1.44936 | 1.69544, 3.59619, 1.44936 | 108,168            | 56,136            | 56,136                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                                            | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 3,468        | 10,404   |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 332.93 KB |
+| 1   |      | TRIANGLES | 1              | 2,028        | 6,084    |         | COLOR_0:f32, NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 267.7 KB  |
+| 2   |      | TRIANGLES | 1              | 2,176        | 6,528    |         | COLOR_0:f32, NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 287.23 KB |
+| 3   |      | TRIANGLES | 1              | 4,320        | 12,960   |         | COLOR_0:f32, NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 3         | 570.24 KB |
+| 4   |      | TRIANGLES | 1              | 4,320        | 12,960   |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 3         | 414.72 KB |
+| 5   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                              | 2         | 2.3 KB    |
+| 6   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                              | 2         | 2.3 KB    |
+| 7   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                              | 1         | 2.3 KB    |
+| 8   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 9   |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 10  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 11  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 12  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 13  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 3.07 KB   |
+| 14  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 13.82 KB  |
+| 15  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 13.82 KB  |
+| 16  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 13.82 KB  |
+| 17  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 13.82 KB  |
+| 18  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 36.86 KB  |
+| 19  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 36.86 KB  |
+| 20  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 36.86 KB  |
+| 21  |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32              | 1         | 36.86 KB  |
+| #   | name                       | instances | textures | alphaMode | doubleSided |
+| 0   | Sol_Pedestal_Optical_Glass | 1         |          | OPAQUE    |             |
+| 1   | Sol_Pedestal_Dichroic_Core | 1         |          | OPAQUE    |             |
+| 2   | Sol_Pedestal_Neon_Rim      | 1         |          | OPAQUE    |             |
+| 3   | Sol_Dichroic_Chrome_Core   | 1         |          | OPAQUE    |             |
+| 4   | Sol_Loop_Optical_Glass     | 1         |          | OPAQUE    |             |
+| 5   | Sol_Cyan_Diamond_Shard     | 3         |          | OPAQUE    |             |
+| 6   | Sol_Amethyst_Crystal_Shard | 6         |          | OPAQUE    |             |
+| 7   | Sol_Obsidian_Rock          | 4         |          | OPAQUE    |             |
+| 8   | Sol_Prism_Crystal_Dust     | 4         |          | OPAQUE    |             |
+=== assets/xrp_crystal_pedestal.glb
+| key                | value                                                                                                                                             |
+| version            | 2.0                                                                                                                                               |
+| generator          | THREE.GLTFExporter r187                                                                                                                           |
+| extensionsUsed     | KHR_materials_transmission, KHR_materials_volume, KHR_materials_ior, KHR_materials_clearcoat, KHR_materials_emissive_strength, EXT_materials_bump |
+| extensionsRequired | none                                                                                                                                              |
+| #   | name     | rootName             | bboxMin               | bboxMax                   | renderVertexCount¹ | uploadVertexCount | uploadNaiveVertexCount |
+| 0   | AuxScene | XRP_Crystal_Pedestal | -1.79059, 0, -1.47494 | 1.64641, 3.40144, 1.47494 | 73,716             | 25,166            | 25,166                 |
+| #   | name | mode      | meshPrimitives | glPrimitives | vertices | indices | attributes                               | instances | size¹     |
+| 0   |      | TRIANGLES | 1              | 332          | 996      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 31.87 KB  |
+| 1   |      | TRIANGLES | 1              | 384          | 1,152    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 36.86 KB  |
+| 2   |      | TRIANGLES | 1              | 2,304        | 1,225    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 53.02 KB  |
+| 3   |      | TRIANGLES | 1              | 96           | 288      |         | NORMAL:f32, POSITION:f32                 | 1         | 6.91 KB   |
+| 4   |      | TRIANGLES | 1              | 2,304        | 1,225    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 53.02 KB  |
+| 5   |      | TRIANGLES | 1              | 1,760        | 945      | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 40.8 KB   |
+| 6   |      | TRIANGLES | 1              | 1,148        | 3,444    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 110.21 KB |
+| 7   |      | TRIANGLES | 1              | 2,464        | 1,311    | u16     | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 56.74 KB  |
+| 8   |      | TRIANGLES | 1              | 1,148        | 3,444    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 2         | 110.21 KB |
+| 9   |      | TRIANGLES | 1              | 1,664        | 4,992    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 159.74 KB |
+| 10  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 3         | 2.3 KB    |
+| 11  |      | TRIANGLES | 1              | 32           | 96       |         | NORMAL:f32, POSITION:f32                 | 2         | 2.3 KB    |
+| 12  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 13  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 14  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 15  |      | TRIANGLES | 1              | 144          | 432      |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 13.82 KB  |
+| 16  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| 17  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| 18  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| 19  |      | TRIANGLES | 1              | 352          | 1,056    |         | NORMAL:f32, POSITION:f32, TEXCOORD_0:f32 | 1         | 33.79 KB  |
+| #   | name                       | instances | textures | alphaMode | doubleSided |
+| 0   | Xrp_Pedestal_Crystal_Glass | 1         |          | OPAQUE    |             |
+| 1   | Xrp_Pedestal_Ice_Core      | 1         |          | OPAQUE    |             |
+| 2   | Xrp_Liquid_Chrome_Bevel    | 2         |          | OPAQUE    |             |
+| 3   | Xrp_Center_Blue_Diamond    | 1         |          | OPAQUE    |             |
+| 4   | Xrp_Liquid_Chrome_Face     | 2         |          | OPAQUE    |             |
+| 5   | Xrp_Inlay_Crystal_Glass    | 2         |          | OPAQUE    |             |
+| 6   | Xrp_Ice_Bubble_Inclusion   | 1         |          | OPAQUE    |             |
+| 7   | Xrp_Ice_Diamond_Shard      | 2         |          | OPAQUE    |             |
+| 8   | Xrp_Slate_Rock             | 4         |          | OPAQUE    |             |
+| 9   | Xrp_Ice_Dust_Flake         | 4         |          | OPAQUE    |             |
+| #   | name | uri | slots | instances | mimeType  | compression | resolution | size  | gpuSize⁵  |
