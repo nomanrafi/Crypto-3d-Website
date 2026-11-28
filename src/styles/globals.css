@@ -290,7 +290,12 @@ a { color: inherit; text-decoration: none; }
   .hero__left { max-width: none; }
   .hero__right { justify-self: start; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .stat__label { margin-left: 0; }
-  .drag-hint { top: 50svh; bottom: auto; }
+  .drag-hint { top: calc(56svh - 44px); bottom: auto; left: 50%; white-space: nowrap; }
+  /* mobile navbar: keep logo + search + CTA on one line without overflow */
+  .nav__inner { padding: 0 16px; }
+  .nav__right { gap: 8px; flex: none; }
+  .nav__right .btn { height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; flex: none; }
+  .logo { font-size: 18px; }
   .scroll-ind { display: none; }
   .showcase__sticky { padding: 56svh 16px 20px; }
   .details { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; align-items: stretch; }
