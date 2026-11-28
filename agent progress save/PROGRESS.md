@@ -6,11 +6,11 @@
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: IN PROGRESS
-- Current: Step 2/3 → scaffold Vite app + 3D scene
+- Current: Step 5/7 → write App.tsx, globals.css, Features, MarketsTable, CTA, Footer (session #4 wrote them but was stopped before push)
 - Last action: Session #2 resumed. Models already optimized in public/models (hand 1.39MB, coins 0.1-0.47MB). Bounds in scripts/logs/bounds.log
 - NEXT ACTION: write index.html, vite.config.ts, tsconfig, src/* (see Plan step 2-3), then `npm run build` + screenshot.
 - Project runs?: NO (scaffold in progress)
-- Last updated: 2026-11-28 19:25 (Asia/Dhaka) by Session #4
+- Last updated: 2026-11-28 19:30 (Asia/Dhaka) by Session #5
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -72,4 +72,5 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #2 (2026-11-28): resumed at step 2 (scaffold). Wrote store/data/hooks + three/{Hand,Coin,CoinStage,layout}.tsx (auto-pushed); stopped by usage limit before App.tsx/styles/Scene/beam/particles/effects were pushed.
 - Session #3 (2026-11-28): resumed at step 2/3. Wrote three/{Scene,LightBeam,Particles,Effects}.tsx, then stopped by usage limit.
 - Session #4 (2026-11-28): resumed at step 2/3; writing App.tsx, globals.css, scroll hook, ui/*.
+- Session #5 (2026-11-28): resumed; missing App.tsx, globals.css, ui/{Features,MarketsTable,CTA,Footer}.
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
