@@ -1,0 +1,183 @@
+> npx gltf-transform optimize assets/black_hand_3d_model.glb public/models/hand.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify true --simplify-ratio 0.04 --simplify-error 0.0005
+warn: Decoded EXT_meshopt_compression. Further compression will be lossy.
+❯ dedup
+✔ dedup                2ms
+❯ instance
+✔ instance             1ms
+❯ palette
+✔ palette              1ms
+❯ flatten
+✔ flatten              1ms
+❯ join
+✔ join                 636ms
+❯ weld
+✔ weld                 1,400ms
+❯ simplify
+✔ simplify             5,022ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                311ms
+❯ sparse
+✔ sparse               35ms
+❯ textureCompress
+✔ textureCompress      745ms
+❯ meshopt
+✔ meshopt              201ms
+
+info: black_hand_3d_model.glb (31.78 MB) → hand.glb (1.39 MB)
+hand.glb 1359 KB
+> npx gltf-transform optimize assets/bitcoin_crystal_pedestal.glb public/models/bitcoin.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                5ms
+❯ palette
+✔ palette              11ms
+❯ flatten
+✔ flatten              3ms
+❯ join
+✔ join                 50ms
+❯ weld
+✔ weld                 30ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                10ms
+❯ sparse
+✔ sparse               11ms
+❯ textureCompress
+✔ textureCompress      29ms
+❯ meshopt
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+✔ meshopt              88ms
+
+info: bitcoin_crystal_pedestal.glb (2.59 MB) → bitcoin.glb (385.1 KB)
+public/models/bitcoin.glb 376 KB
+> npx gltf-transform optimize assets/ethereum_crystal_pedestal.glb public/models/ethereum.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                4ms
+❯ palette
+✔ palette              11ms
+❯ flatten
+✔ flatten              2ms
+❯ join
+✔ join                 22ms
+❯ weld
+✔ weld                 18ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                5ms
+❯ sparse
+✔ sparse               6ms
+❯ textureCompress
+✔ textureCompress      10ms
+❯ meshopt
+✔ meshopt              28ms
+
+info: ethereum_crystal_pedestal.glb (464.58 KB) → ethereum.glb (99.26 KB)
+public/models/ethereum.glb 97 KB
+> npx gltf-transform optimize assets/solana_crystal_pedestal.glb public/models/solana.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                4ms
+❯ palette
+✔ palette              10ms
+❯ flatten
+✔ flatten              2ms
+❯ join
+✔ join                 37ms
+❯ weld
+✔ weld                 40ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                3ms
+❯ sparse
+✔ sparse               11ms
+❯ textureCompress
+✔ textureCompress      6ms
+❯ meshopt
+✔ meshopt              88ms
+
+info: solana_crystal_pedestal.glb (2.21 MB) → solana.glb (431.91 KB)
+public/models/solana.glb 422 KB
+> npx gltf-transform optimize assets/bnb_crystal_pedestal.glb public/models/bnb.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                5ms
+❯ palette
+✔ palette              9ms
+❯ flatten
+✔ flatten              2ms
+❯ join
+✔ join                 35ms
+❯ weld
+✔ weld                 18ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                12ms
+❯ sparse
+✔ sparse               6ms
+❯ textureCompress
+✔ textureCompress      39ms
+❯ meshopt
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+✔ meshopt              56ms
+
+info: bnb_crystal_pedestal.glb (2.15 MB) → bnb.glb (258.4 KB)
+public/models/bnb.glb 252 KB
+> npx gltf-transform optimize assets/cardano_crystal_pedestal.glb public/models/cardano.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                4ms
+❯ palette
+✔ palette              10ms
+❯ flatten
+✔ flatten              2ms
+❯ join
+✔ join                 39ms
+❯ weld
+✔ weld                 32ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                19ms
+❯ sparse
+✔ sparse               6ms
+❯ textureCompress
+✔ textureCompress      95ms
+❯ meshopt
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+✔ meshopt              57ms
+
+info: cardano_crystal_pedestal.glb (2.42 MB) → cardano.glb (473.82 KB)
+public/models/cardano.glb 463 KB
+> npx gltf-transform optimize assets/xrp_crystal_pedestal.glb public/models/xrp.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --instance false
+warn: Missing optional extension, "EXT_materials_bump".
+❯ dedup
+✔ dedup                4ms
+❯ palette
+✔ palette              12ms
+❯ flatten
+✔ flatten              2ms
+❯ join
+✔ join                 26ms
+❯ weld
+✔ weld                 28ms
+❯ resample
+✔ resample             0ms
+❯ prune
+✔ prune                4ms
+❯ sparse
+✔ sparse               6ms
+❯ textureCompress
+✔ textureCompress      6ms
+❯ meshopt
+✔ meshopt              42ms
+
+info: xrp_crystal_pedestal.glb (957.26 KB) → xrp.glb (199 KB)
+public/models/xrp.glb 194 KB
