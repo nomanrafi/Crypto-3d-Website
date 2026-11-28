@@ -122,3 +122,8 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #28 (2026-11-28)
 - User request (chat, Bangla): replace the logo mark next to "lumoranto" with a "target" style icon (rounded square + white outer ring + white center dot, like the user's reference image); the square must keep changing colour per coin.
 - DONE: `src/components/ui/Logo.tsx` new SVG (ring r7.6 stroke 3.4 + dot r2.7, transparent gaps so the per-coin `--accent`/`--accent-2` gradient shows through); `.logo__mark` radius 8px. `public/favicon.svg` updated to the same mark (static blue #0A84FF). Build OK.
+
+## Session #29 (2026-11-28)
+- User request (chat, Bangla): loading animation "glitches", not smooth.
+- Cause: drei useProgress jumps/goes backwards; Loader did setState every frame and restarted its rAF loop on each progress change; JS-driven bar froze while the main thread parsed GLBs.
+- DONE: `src/components/ui/Loader.tsx` monotonic progress, one persistent rAF loop writing directly to DOM refs (exp. easing, slow creep to 90%), 600ms hold at 100%. New compositor-only CSS motion in globals.css (`.loader__core/__glow/__orbit`, bar shimmer `i`), reduced-motion respected. Build OK.
