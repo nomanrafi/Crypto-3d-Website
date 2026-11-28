@@ -15,11 +15,14 @@ await page.screenshot({ path: out + '01-hero.png' });
 if (ONLY_HERO) { console.log(logs.join('\n')); await browser.close(); process.exit(0); }
 const h = await page.evaluate(() => window.innerHeight);
 const top = await page.evaluate(() => document.getElementById('showcase')?.offsetTop || 0);
+const ONLY = process.env.ONLY_COIN; // e.g. ONLY_COIN=2 → just that coin shot
 for (let i = 0; i < 6; i++) {
+  if (ONLY !== undefined && String(i) !== ONLY) continue;
   await page.evaluate((y) => window.scrollTo(0, y), top + h * (i + 0.5));
   await page.waitForTimeout(6000);
   await page.screenshot({ path: out + `0${i + 2}-coin${i}.png` });
 }
+if (ONLY !== undefined) { console.log(logs.join('\n')); await browser.close(); process.exit(0); }
 const total = await page.evaluate(() => document.body.scrollHeight);
 await page.evaluate((y) => window.scrollTo(0, y), top + h * 7.2);
 await page.waitForTimeout(2000);

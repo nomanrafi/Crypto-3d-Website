@@ -45,10 +45,22 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
             if ((c as any).transmission !== undefined) (c as any).transmission = 0; // costly + black on weak GPUs
             c.clearcoat = 1;
             c.clearcoatRoughness = 0.05;
-            if (c.map) {
+            const isGlass = (c as any).transmission !== undefined && m && (m as any).transmission > 0;
+            if (isGlass) {
+              // glass cube / crystal: tinted by the coin accent, slightly see-through, rainbow sheen
+              c.color = new THREE.Color('#ffffff').lerp(new THREE.Color(coin.color), 0.55);
+              c.emissive = new THREE.Color(coin.color);
+              c.emissiveMap = null;
+              c.emissiveIntensity = 0.45;
+              c.iridescence = 1;
+              c.transparent = true;
+              c.opacity = 0.9;
+              c.userData.baseOpacity = 0.9;
+              c.userData.baseTransparent = true;
+            } else if (c.map) {
               c.emissiveMap = c.map;
               c.emissive = new THREE.Color('#ffffff');
-              c.emissiveIntensity = 0.55;
+              c.emissiveIntensity = 0.35;
             }
             c.needsUpdate = true;
           }
