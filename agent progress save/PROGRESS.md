@@ -82,6 +82,7 @@ per-coin accent theme, Y-only drag rotate, CoinGecko live data w/ fallback, feat
 - Session #12 (2026-11-28): resumed at step 9. #11 stopped by usage policy during full-page screenshots. Fixing dark coin materials.
 - Session #13 (2026-11-28): resumed at step 9 (README, base path, reduced motion, DoD). #12 stopped by usage policy while checking README/base path.
 - Session #14 (2026-11-28): resumed after DONE; npm install + build OK. Doing per-coin QA screenshots BNB/ADA/XRP (ONLY_COIN=3/4/5, one at a time). Result: BNB/ADA/XRP all OK (preview/05,06,07). Console warnings THREE.Clock + iridescenceThicknessRange come from dependencies (R3F / three GLTFLoader), not src/ — no fix needed.
+- Session #15 (2026-11-28): resumed after DONE. Checking build + mobile/tablet responsive QA (no mobile screenshot existed).
 - (old #3 note) Missing files: src/App.tsx, src/styles/globals.css, three/{Scene,LightBeam,Particles,Effects}.tsx, all ui/*.
 
 ## How to use the result
