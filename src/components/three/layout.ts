@@ -16,3 +16,9 @@ export const ANCHOR = {
   coinHeight: n('ch', 1.35), // every coin normalized to this bounding height
   coinMaxWidth: n('cw', 1.7),
 };
+/** Hand floating motion (user request 2026-11-28). Tune via ?famp=&fsway=&ftilt= */
+export const FLOAT = {
+  amp: n('famp', 0.07), // vertical bob amplitude (world units)
+  sway: n('fsway', 0.02), // horizontal drift
+  tilt: n('ftilt', 0.025), // radians
+};

@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 21:30 (Asia/Dhaka) by Session #17
+- Last updated: 2026-11-28 22:50 (Asia/Dhaka) by Session #19 (hand floating added)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -93,3 +93,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #18 (2026-11-28)
 - DONE: Removed the thin vertical "light streak" planes (7 meshes) from `src/components/three/Particles.tsx` per user request (they looked like long stray lines in the hero/showcase). Round sparkle points are kept. Build passes (`npm run build`).
+
+## Session #19 (2026-11-28)
+- DONE: Hand now FLOATS (user request: "3d hand ta floating korbe"). `src/components/three/Hand.tsx` useFrame: slow sine bob (±0.07), small x sway, tiny z/x tilt; fades in after intro; disabled for reduced-motion/still mode. Constants in `src/components/three/layout.ts` → `FLOAT` (URL overrides ?famp=&fsway=&ftilt=). Coin floats with the hand (coinAnchor is a child). Build passes.

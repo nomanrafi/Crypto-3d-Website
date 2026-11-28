@@ -1,10 +1,11 @@
-// The ONE hand. Loaded once, never moves (only an optional 1-2px idle "breathing" bob).
+// The ONE hand. Loaded once, never swaps. Gently FLOATS (slow up/down bob + tiny sway) per user request
+// (chat 2026-11-28: "3d hand ta floating korbe"). The coinAnchor is a child, so the coin floats with it.
 import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { HAND_GLB } from '../../data/coins';
-import { HAND } from './layout';
+import { FLOAT, HAND } from './layout';
 import { reducedMotion, stillMode, store } from '../../store';
 
 export function Hand({ children }: { children?: React.ReactNode }) {
@@ -44,9 +45,16 @@ export function Hand({ children }: { children?: React.ReactNode }) {
     const loaded = store.get().loaded;
     if (loaded) intro.current = stillMode ? 1 : Math.min(1, intro.current + dt / 1.6);
     const e = 1 - Math.pow(1 - intro.current, 3);
-    const bob = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.2) * 0.004; // ~1-2px
-    // intro: hand rises in from below once; afterwards it is fixed forever.
+    const t = state.clock.elapsedTime;
+    const still = reducedMotion || stillMode;
+    // Floating: slow vertical bob (~±0.07 world units) + very small sway/tilt. Fades in after the intro.
+    const f = still ? 0 : e;
+    const bob = Math.sin(t * 0.9) * FLOAT.amp * f;
+    // intro: hand rises in from below once; afterwards it floats in place.
     root.current.position.y = HAND.position[1] - (1 - e) * 1.6 + bob;
+    root.current.position.x = HAND.position[0] + Math.sin(t * 0.45) * FLOAT.sway * f;
+    root.current.rotation.z = Math.sin(t * 0.6) * FLOAT.tilt * f;
+    root.current.rotation.x = Math.sin(t * 0.9 + 1.2) * FLOAT.tilt * 0.6 * f;
   });
 
   return (
