@@ -28,3 +28,4 @@ Result: SUCCESS
 - Session #19: edited Hand.tsx/layout.ts (floating); npm install; npm run build (OK)
 - S22: npm install; npm run build (OK); vite preview :4173; ONLY_HERO=1 node shot.mjs (OK)
 - S23: npm install; npm run build (OK); vite preview :4173; ONLY_HERO=1 node shot.mjs; COIN=0 node shot-mobile.mjs (OK). Raised hand hy -1.1→-0.8 (user request).
+- S27: npm install; npm run build (OK); vite preview :4173; ONLY_COIN=1/2 node shot.mjs (OK). ETH scale 1.28, SOL 1.3 (user: make ETH/SOL as big as BTC).

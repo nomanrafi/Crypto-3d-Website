@@ -29,14 +29,14 @@ export const COINS: CoinConfig[] = [
     id: 'eth', name: 'Ethereum', ticker: 'ETH', coingeckoId: 'ethereum', glb: `${base}models/ethereum.glb`,
     color: '#8C8CFF',
     description: 'A programmable blockchain powering smart contracts, DeFi and NFTs — the settlement layer for thousands of apps.',
-    model: { scale: 1, y: 0, rotY: 0 },
+    model: { scale: 1.28, y: 0, rotY: 0 },
     mock: { price: 3420, change24h: -0.92, marketCap: 4.12e11, volume: 1.9e10, supply: 120.4e6 },
   },
   {
     id: 'sol', name: 'Solana', ticker: 'SOL', coingeckoId: 'solana', glb: `${base}models/solana.glb`,
     color: '#14F195', color2: '#9945FF',
     description: 'A high-throughput chain built for speed — sub-second finality and fees that cost a fraction of a cent.',
-    model: { scale: 1, y: 0, rotY: 0 },
+    model: { scale: 1.3, y: 0, rotY: 0 },
     mock: { price: 182.4, change24h: 3.27, marketCap: 8.6e10, volume: 4.1e9, supply: 472e6 },
   },
   {

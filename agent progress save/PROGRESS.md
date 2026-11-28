@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 23:35 (Asia/Dhaka) by Session #25 (removed 'Scroll to explore' indicator from src/components/ui/Hero.tsx; hero made viewport-height aware so 'Supported' coin row is above the fold: src/styles/globals.css .hero padding 96/40, .headline clamp(38px,min(5.4vw,6.4vh),78px), .hero__sub/.supported margins reduced; verified 1920x978, 1366x768, 390x844 — row visible, build OK)
+- Last updated: 2026-11-28 23:55 (Asia/Dhaka) by Session #27 (user request: ETH + SOL coins enlarged to match BTC visual size — src/data/coins.ts model.scale eth 1→1.28, sol 1→1.3; verified preview/03-coin1.png + 04-coin2.png vs 02-coin0.png, build OK)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
