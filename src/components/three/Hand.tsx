@@ -90,8 +90,8 @@ export function Hand({ children }: { children?: React.ReactNode }) {
 const WRIST = {
   center: new THREE.Vector3(0.168, -0.39, 0.095),
   normal: new THREE.Vector3(-0.165, 0.951, -0.263).normalize(),
-  halfWidth: 0.13, // soft glow half-width along the arm
-  coreWidth: 0.018, // bright neon core line
+  halfWidth: 0.045, // glow half-width along the arm (v2: was 0.13 → glow spilled far outside the wrist line)
+  coreWidth: 0.012, // bright neon core line
   radius: 0.62, // only fragments this close to the wrist axis (keeps fingers out)
 };
 function addWristNeon(m: THREE.MeshStandardMaterial) {
@@ -122,7 +122,7 @@ uniform float uTime;`,
   float inR = 1.0 - smoothstep(${WRIST.radius.toFixed(3)} * 0.85, ${WRIST.radius.toFixed(3)}, length(radial));
   float ad = abs(d);
   float band = 1.0 - smoothstep(0.0, ${WRIST.halfWidth.toFixed(3)}, ad);
-  band *= band;
+  band = band * band * band; // tight falloff: glow stays ON the wrist line only
   float core = 1.0 - smoothstep(0.0, ${WRIST.coreWidth.toFixed(3)}, ad);
   // hue sweeps amber -> hot pink -> violet around the wrist, slowly flowing
   float ang = atan(radial.z, radial.x);
@@ -130,11 +130,12 @@ uniform float uTime;`,
   vec3 neon = mix(vec3(1.0, 0.55, 0.12), vec3(1.0, 0.18, 0.62), h);
   neon = mix(neon, vec3(0.62, 0.25, 1.0), 0.5 + 0.5 * sin(ang * 2.0 - uTime * 0.5) * 0.35);
   float pulse = 0.85 + 0.15 * sin(uTime * 2.2);
-  totalEmissiveRadiance += inR * (neon * band * 1.6 * pulse + vec3(1.0, 0.92, 0.85) * core * 3.0);
+  // v2: lower intensities so the bloom pass does not smear the glow far beyond the band
+  totalEmissiveRadiance += inR * (neon * band * 0.9 * pulse + vec3(1.0, 0.9, 0.85) * core * 1.3);
 }`,
       );
   };
-  m.customProgramCacheKey = () => 'hand-wrist-neon-v1';
+  m.customProgramCacheKey = () => 'hand-wrist-neon-v2';
 }
 
 useGLTF.preload(HAND_GLB);

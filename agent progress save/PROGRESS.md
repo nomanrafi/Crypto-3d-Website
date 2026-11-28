@@ -10,7 +10,7 @@
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 22:55 (Asia/Dhaka) by Session #20 (wrist neon glow restored)
+- Last updated: 2026-11-28 23:10 (Asia/Dhaka) by Session #22 (wrist neon tightened)
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -102,3 +102,12 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - Cause: the neon cracks are painted into the hand's base-colour texture only (no emissive in the GLB); Hand.tsx tints the material grey (#5a5c63), which darkened them.
 - DONE: generated `public/models/hand_glow.webp` (2048px emissive mask: only the saturated/bright neon pixels of the original 4K colour texture, 18 KB). Hand.tsx loads it via useTexture as emissiveMap (flipY=false, sRGB, intensity 2.2) so the wrist neon + other cracks glow and catch the bloom. Path constant HAND_GLOW in src/data/coins.ts.
 - Verified: `npm run build` OK; screenshot preview/02-coin0.png shows the glowing wrist line.
+
+## Session #21 (2026-11-28)
+- Added full-wrist neon band shader in `src/components/three/Hand.tsx` (addWristNeon, WRIST constants). Stopped by usage policy after push (commit 1c3888b).
+
+## Session #22 (2026-11-28)
+- User request (chat, Bangla): wrist band glowed too much / spilled far outside the wrist; glow must stay ONLY on that wrist part (all around).
+- DONE (`src/components/three/Hand.tsx`, WRIST + addWristNeon, cache key v2): halfWidth 0.13→0.045, coreWidth 0.018→0.012, band falloff cubed, band intensity 1.6→0.9, core 3.0→1.3 (less bloom smear). Bloom settings in Effects.tsx unchanged.
+- Verified: `npm run build` OK; before/after crop in `agent progress save/preview/wrist-neon-v1-vs-v2.png` (top = old, bottom = new).
+- NEXT: none, unless user wants the band thinner/brighter (tune WRIST.halfWidth / intensities).

@@ -26,3 +26,4 @@ Result: SUCCESS — build passes (vite 8, ~2 s)
 Result: SUCCESS
 - S17: npm install; npm run build (OK); npx vite preview --port 4173; COIN=1 node shot-mobile.mjs (OK)
 - Session #19: edited Hand.tsx/layout.ts (floating); npm install; npm run build (OK)
+- S22: npm install; npm run build (OK); vite preview :4173; ONLY_HERO=1 node shot.mjs (OK)
