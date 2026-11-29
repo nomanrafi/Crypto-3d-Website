@@ -133,7 +133,7 @@ function FrameloopControl() {
       // drop to ~15fps so the GPU leaves headroom for the browser's own scroll compositing.
       // Session #48: phones render NOTHING while the finger scrolls (the stage is sticky, so the
       // last frame stays on screen). Only a coin-swap animation keeps rendering at 30fps.
-      const swapping = t - live.swapAt < SWAP_MS;
+      const swapping = t - live.swapAt < SWAP_MS || t < live.swapUntil;
       const scrolling = t - live.scrollAt < 220 && !swapping;
       if (scrolling && PHONE) return;
       // swaps render at the full display rate so the coin change is smooth, not 30fps steps
@@ -151,7 +151,7 @@ function FrameloopControl() {
 const MOBILE_FPS = 30;
 const SCROLL_FPS = 15;
 /** keep rendering at full rate this long after a coin swap starts (swap anim = 0.55s) */
-const SWAP_MS = 750;
+const SWAP_MS = 600; // Session #53: swap anim is 0.4s wall-clock (CoinStage), +headroom
 const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
 /** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */

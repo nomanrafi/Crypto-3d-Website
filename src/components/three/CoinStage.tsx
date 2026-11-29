@@ -8,7 +8,7 @@ import { live, reducedMotion, stillMode, store, useStore } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
-const DURATION = 0.45; // Session #52: faster swap (0.9s -> 0.55s (#51) -> 0.45s)
+const DURATION = 0.4; // Session #53: 0.9s -> 0.55s (#51) -> 0.45s (#52) -> 0.4s, now wall-clock based
 const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
 // Session #52: swaps use ease-OUT (starts moving instantly; inOut had a slow, laggy start)
@@ -17,6 +17,12 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 export function CoinStage() {
   const refs = useRef<(THREE.Group | null)[]>([]);
   const prog = useRef(COINS.map((_, i) => (i === 0 ? 1 : 0)));
+  // Session #53: swap progress is computed from WALL-CLOCK time (performance.now) since the swap
+  // started, not by adding the clamped frame dt. Before, every slow/dropped frame (phone busy with
+  // native scrolling) advanced the anim by at most 50ms -> the swap crawled and played in steps
+  // ("atke atke"). Now a late frame simply jumps to where the anim should be, so it always ends on time.
+  const from = useRef(COINS.map((_, i) => (i === 0 ? 1 : 0)));
+  const swapStart = useRef(0);
   const spin = useRef<THREE.Group>(null!);
   const intro = useRef(0);
   const lastShown = useRef(0);
@@ -91,11 +97,16 @@ export function CoinStage() {
     dt = Math.min(dt, 0.05);
     const { active, loaded } = store.get();
     const shown = Math.max(0, active);
+    const now = performance.now();
+    const dur = stillMode ? 0.001 : reducedMotion ? 0.4 : DURATION;
     if (shown !== lastShown.current) {
       lastShown.current = shown;
-      live.swapAt = performance.now();
+      swapStart.current = now;
+      from.current = prog.current.slice();
+      live.swapAt = Math.max(live.swapAt, now - 16);
+      live.swapUntil = now + dur * 1000 + 60;
     }
-    const dur = stillMode ? 0.001 : reducedMotion ? 0.4 : DURATION;
+    const since = (now - swapStart.current) / 1000;
     // intro: coin drops onto the palm after the hand rises
     if (loaded) intro.current = stillMode ? 1 : Math.min(1, intro.current + dt / 1.2);
     const ie = ease(Math.max(0, Math.min(1, (intro.current - 0.35) / 0.65)));
@@ -107,8 +118,9 @@ export function CoinStage() {
       const target = i === shown ? 1 : 0;
       const p = prog.current;
       // outgoing coin leaves a bit faster than the incoming one arrives (less overlap = snappier)
-      const step = dt / (target === 1 ? dur : dur * 0.75);
-      p[i] += Math.sign(target - p[i]) * Math.min(Math.abs(target - p[i]), step);
+      const f = from.current[i];
+      const moved = since / (target === 1 ? dur : dur * 0.75);
+      p[i] = f + Math.sign(target - f) * Math.min(Math.abs(target - f), moved);
       const e = easeOut(p[i]);
       if (e <= 0.002 && warm.current[i] > 0) {
         warm.current[i]--;
