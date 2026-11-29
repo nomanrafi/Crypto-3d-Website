@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: (Session #49) mobile perf/sharpness pushed; await user phone feedback. Old: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
+- NEXT ACTION: (Session #51) swap speed + bubbles first-load fixes pushed; await user phone feedback.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -186,3 +186,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #51 (2026-11-29) — resume Session #50 plan (swap speed + bubbles first load)
 - User repeated request (Bangla): coin swap slow/stutters on scroll; bubbles slow on first load. #50 stopped by usage policy before pushing code. Doing 50.1 → 50.2 → 50.3 now, pushing after each.
+- [x] 51.1 (pushed b29ef9c): DURATION 0.55s; swapAt set from store subscription in FrameloopControl (Scene.tsx); phones render at full rate for 750ms after a swap even while finger-scrolling; all coin GLBs preloaded right after load, lazy mount every ~120-200ms.
+- [x] 51.2 bubbles (AssetBubbles.tsx + globals.css): start at final radius (no 50px grow), layout size = target radius, hover = transform scale, --hx/--hy written only on change, IO rootMargin 400px, no backdrop-filter on bubbles/.bubbles, markets section exempt from content-visibility.
+- [x] 51.3 tsc + `npm run build` OK. NEXT: wait for user phone feedback.

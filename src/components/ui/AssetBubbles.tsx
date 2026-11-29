@@ -63,11 +63,13 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
             x: r.width / 2 + Math.cos(a) * r.width * 0.28,
             y: r.height / 2 + Math.sin(a) * r.height * 0.28,
             vx: Math.cos(a + 1.6) * 0.6, vy: Math.sin(a + 1.6) * 0.6,
-            r: 50, tr: 50, phase: Math.random() * Math.PI * 2, drag: false, hover: false,
+            r: 0, tr: 0, phase: Math.random() * Math.PI * 2, drag: false, hover: false,
           };
         });
       }
-      bodies.current.forEach((b, i) => { b.tr = radiusFor(weights[i]); });
+      // Session #51: start at the final size (was 50px and grew -> resized/re-laid-out every bubble
+      // on every frame of the first load = slow first appearance).
+      bodies.current.forEach((b, i) => { b.tr = radiusFor(weights[i]); if (!b.r) b.r = b.tr; });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -79,7 +81,9 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
   // Physics loop.
   useEffect(() => {
     let raf = 0, visible = true, last = performance.now();
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); loop(); } });
+    // start the loop a bit before the section scrolls in so the first visible frame is already settled
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); loop(); } }, { rootMargin: '400px 0px' });
+    const prev: { sz: string; hx: number; hy: number }[] = [];
     io.observe(boxRef.current!);
     const loop = () => {
       cancelAnimationFrame(raf);
@@ -151,12 +155,21 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
           hx = 50 + (dx / d) * 22 * k; hy = 50 + (dy / d) * 22 * k;
           if (b.hover || b.drag) { rx = (-dy / b.r) * 14; ry = (dx / b.r) * 14; }
         }
-        // perf: width/height trigger layout, so only write them when the size really changes
-        const sz = (b.r * 2).toFixed(1) + 'px';
-        if (el.style.width !== sz) { el.style.width = el.style.height = sz; el.style.setProperty('--fs', (b.r / 60).toFixed(3)); }
-        el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r + bob).toFixed(1)}px, 0) perspective(600px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(${(1 + wob).toFixed(3)}, ${(1 - wob).toFixed(3)})`;
-        el.style.setProperty('--hx', hx.toFixed(1) + '%');
-        el.style.setProperty('--hy', hy.toFixed(1) + '%');
+        // Session #51 perf: the element's layout size is the TARGET radius (changes only on resize /
+        // metric switch); hover growth is a GPU scale in the transform. CSS vars are written only when
+        // they change (each write repaints the bubble's gradients).
+        const pv = prev[i] || (prev[i] = { sz: '', hx: -1, hy: -1 });
+        const base = b.tr || b.r;
+        const sz = (base * 2).toFixed(0) + 'px';
+        if (pv.sz !== sz) { pv.sz = sz; el.style.width = el.style.height = sz; el.style.setProperty('--fs', (base / 60).toFixed(3)); }
+        const k = b.r / base;
+        el.style.transform = `translate3d(${(b.x - base).toFixed(1)}px, ${(b.y - base + bob).toFixed(1)}px, 0) perspective(600px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(${(k * (1 + wob)).toFixed(3)}, ${(k * (1 - wob)).toFixed(3)})`;
+        const hxr = Math.round(hx), hyr = Math.round(hy);
+        if (hxr !== pv.hx || hyr !== pv.hy) {
+          pv.hx = hxr; pv.hy = hyr;
+          el.style.setProperty('--hx', hxr + '%');
+          el.style.setProperty('--hy', hyr + '%');
+        }
       });
       raf = requestAnimationFrame(loop);
     };
