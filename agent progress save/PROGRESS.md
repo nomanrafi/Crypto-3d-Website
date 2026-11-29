@@ -193,3 +193,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #52 (2026-11-29) — coin swap still slow/stutters on scroll
 - User (chat, Bangla): first do a small task + push; then: while scrolling, coin conversion is still slow and "atke atke" (stutters), not fast — same as before even after Session #51 fixes.
 - Plan: 52.1 read Scene/CoinStage/Coin/useScrollProgress, find remaining cause · 52.2 fix · 52.3 build + push.
+
+## Session #53 (2026-11-29) — resume #52 (coin swap still slow/stutters on scroll)
+- User (chat, Bangla): first small task + push; then fix: coin conversion while scrolling is slow, "atke atke", not fast — same as before. Session #52 pushed f3dc352 (wip 52.2) then was stopped by usage policy during headless test.
+- Plan: 53.1 re-read swap pipeline (useScrollProgress → store → CoinStage/Coin/Scene) · 53.2 fix remaining cause · 53.3 build + push.
