@@ -29,6 +29,8 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
   const mouse = useRef({ x: -9999, y: -9999, on: false });
   const dragging = useRef<{ i: number; ox: number; oy: number; lx: number; ly: number; lt: number; moved: number } | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
+  const [pops, setPops] = useState<{ id: number; x: number; y: number; r: number; c: string }[]>([]);
+  const popId = useRef(0);
 
   // Target radii from the metric (relative to container size).
   const weights = useMemo(() => {
@@ -37,11 +39,15 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
     return vals.map((v) => (max - min < 1e-9 ? 0.6 : (v - min) / (max - min)));
   }, [data, metric]);
 
+  // Big bubbles that always fit: relative sizes from the metric, then scaled so all bubbles
+  // together cover ~FILL of the arena area (works for any container size).
   const radiusFor = (wgt: number) => {
     const { w, h } = size.current;
-    const base = Math.min(w, h * 1.6);
-    const minR = Math.max(46, base * 0.075), maxR = Math.max(78, base * 0.16);
-    return minR + (maxR - minR) * Math.sqrt(wgt);
+    const rel = (x: number) => 0.55 + 0.45 * Math.sqrt(x);
+    const sumSq = weights.reduce((acc, x) => acc + rel(x) ** 2, 0);
+    const FILL = w < 640 ? 0.46 : 0.36;
+    const k = Math.sqrt((FILL * w * h) / (Math.PI * sumSq));
+    return Math.min(rel(wgt) * k, Math.min(w, h) * 0.3);
   };
 
   // Init + resize.
@@ -89,8 +95,8 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
         if (b.drag) continue;
         if (!reducedMotion) {
           // gentle wandering current
-          b.vx += Math.cos(t * 0.5 + b.phase) * 0.018 * dt;
-          b.vy += Math.sin(t * 0.43 + b.phase * 1.3) * 0.018 * dt;
+          b.vx += Math.cos(t * 0.5 + b.phase) * 0.03 * dt;
+          b.vy += Math.sin(t * 0.43 + b.phase * 1.3) * 0.03 * dt - 0.004 * dt; // slight buoyancy
         }
         // cursor repulsion
         if (mouse.current.on && !dragging.current) {
@@ -104,7 +110,7 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
         // soft pull to center so they don't stick to walls
         b.vx += (w / 2 - b.x) * 0.00004 * dt;
         b.vy += (h / 2 - b.y) * 0.00006 * dt;
-        const damp = Math.pow(0.985, dt);
+        const damp = Math.pow(0.988, dt);
         b.vx *= damp; b.vy *= damp;
         const sp = Math.hypot(b.vx, b.vy), max = 9;
         if (sp > max) { b.vx *= max / sp; b.vy *= max / sp; }
@@ -135,10 +141,22 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
       B.forEach((b, i) => {
         const el = elRefs.current[i];
         if (!el) return;
-        const wob = reducedMotion ? 0 : Math.sin(t * 1.6 + b.phase) * 0.025;
+        const wob = reducedMotion ? 0 : Math.sin(t * 1.6 + b.phase) * (b.hover ? 0.045 : 0.03);
         el.style.width = el.style.height = (b.r * 2).toFixed(1) + 'px';
-        el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) scale(${(1 + wob).toFixed(3)}, ${(1 - wob).toFixed(3)})`;
+        const bob = reducedMotion ? 0 : Math.sin(t * 1.1 + b.phase * 2) * 4;
+        // highlight + tilt follow the cursor
+        let hx = 32, hy = 28, rx = 0, ry = 0;
+        if (mouse.current.on) {
+          const dx = mouse.current.x - b.x, dy = mouse.current.y - b.y, d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / (b.r * 3));
+          hx = 50 + (dx / d) * 22 * k; hy = 50 + (dy / d) * 22 * k;
+          if (b.hover || b.drag) { rx = (-dy / b.r) * 14; ry = (dx / b.r) * 14; }
+        }
+        el.style.width = el.style.height = (b.r * 2).toFixed(1) + 'px';
+        el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r + bob).toFixed(1)}px, 0) perspective(600px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(${(1 + wob).toFixed(3)}, ${(1 - wob).toFixed(3)})`;
         el.style.setProperty('--fs', (b.r / 60).toFixed(3));
+        el.style.setProperty('--hx', hx.toFixed(1) + '%');
+        el.style.setProperty('--hy', hy.toFixed(1) + '%');
       });
       raf = requestAnimationFrame(loop);
     };
@@ -178,7 +196,19 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
     if (!dr) return;
     bodies.current[dr.i].drag = false;
     dragging.current = null;
-    if (dr.moved < 6) setSelected((s) => (s === dr.i ? null : dr.i));
+    if (dr.moved < 6) {
+      setSelected((s) => (s === dr.i ? null : dr.i));
+      const b = bodies.current[dr.i], id = ++popId.current;
+      setPops((p) => [...p, { id, x: b.x, y: b.y, r: b.r, c: COINS[dr.i].color }]);
+      setTimeout(() => setPops((p) => p.filter((q) => q.id !== id)), 900);
+      // nudge neighbours away like a shockwave
+      bodies.current.forEach((o, j) => {
+        if (j === dr.i) return;
+        const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1;
+        const f = Math.max(0, 1 - d / (b.r * 4)) * 6;
+        o.vx += (dx / d) * f; o.vy += (dy / d) * f;
+      });
+    }
   };
 
   const sel = selected !== null ? COINS[selected] : null;
@@ -194,6 +224,16 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
       onPointerLeave={() => { mouse.current.on = false; }}
     >
       <div className="bubbles__hint muted small">Drag, throw or tap a bubble</div>
+      <div className="bubbles__fizz" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, k) => (
+          <i key={k} style={{ left: `${(k * 53) % 100}%`, '--d': `${6 + (k % 5) * 2}s`, '--dl': `${-(k * 0.9)}s`, '--s': `${4 + (k % 4) * 3}px` } as React.CSSProperties} />
+        ))}
+      </div>
+      {pops.map((p) => (
+        <span key={p.id} className="bubble-pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}px`, '--c': p.c } as React.CSSProperties}>
+          {Array.from({ length: 10 }, (_, k) => <i key={k} style={{ '--a': `${k * 36}deg` } as React.CSSProperties} />)}
+        </span>
+      ))}
       {COINS.map((c, i) => {
         const m = data[c.id];
         const up = m.change24h >= 0;
@@ -211,7 +251,7 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
             aria-pressed={selected === i}
           >
             <span className="bubble__inner">
-              <CoinIcon id={c.id} size={28} />
+              <span className="bubble__icon"><CoinIcon id={c.id} size={30} /></span>
               <span className="bubble__ticker">{c.ticker}</span>
               <span className="bubble__val tabular">
                 {metric === 'cap' ? fmtBig(m.marketCap) : metric === 'volume' ? fmtBig(m.volume) : (up ? '+' : '−') + Math.abs(m.change24h).toFixed(2) + '%'}

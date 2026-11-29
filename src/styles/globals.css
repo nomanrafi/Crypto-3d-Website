@@ -492,13 +492,13 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
 .seg__btn { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: color 0.25s, background 0.25s; }
 .seg__btn:hover { color: var(--text); }
 .seg__btn.is-on { color: #fff; background: var(--accent); box-shadow: 0 6px 20px -6px var(--glow); }
-.bubbles { position: relative; height: clamp(440px, 62vh, 620px); overflow: hidden; touch-action: none; user-select: none;
+.bubbles { position: relative; height: clamp(540px, 78vh, 780px); overflow: hidden; touch-action: none; user-select: none;
   background: radial-gradient(60% 70% at 50% 50%, var(--accent-soft), transparent 70%), rgb(255 255 255 / 0.015); }
 .bubbles__hint { position: absolute; left: 20px; bottom: 16px; z-index: 1; pointer-events: none; letter-spacing: 0.04em; }
 .bubble { --fs: 1; position: absolute; left: 0; top: 0; width: 120px; height: 120px; padding: 0; border-radius: 50%; cursor: grab; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
   color: var(--text); font: inherit; will-change: transform;
   background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.35), transparent 22%),
+    radial-gradient(circle at var(--hx, 32%) var(--hy, 28%), rgb(255 255 255 / 0.4), transparent 24%),
     radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 30%, transparent), color-mix(in srgb, var(--c) 8%, transparent) 62%, color-mix(in srgb, var(--c) 38%, transparent) 100%);
   box-shadow: inset 0 0 calc(30px * var(--fs)) color-mix(in srgb, var(--c) 45%, transparent), 0 0 calc(40px * var(--fs)) -8px color-mix(in srgb, var(--c) 60%, transparent);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
@@ -510,7 +510,7 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
 .bubble.is-down::after { border-color: var(--down); }
 .bubble.is-selected::after { opacity: 0.9; animation: bubble-pulse 1.6s ease-out infinite; }
 @keyframes bubble-pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.18); opacity: 0; } }
-.bubble__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%; pointer-events: none; transform: scale(clamp(0.72, var(--fs), 1.7)); }
+.bubble__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%; pointer-events: none; transform: scale(clamp(0.72, calc(var(--fs) * 0.85), 1.6)); }
 .bubble__ticker { font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
 .bubble__val { font-size: 13px; opacity: 0.9; }
 .bubble__chg { font-size: 11px; }
@@ -529,8 +529,28 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
 .bubble-card__stats dd { margin: 2px 0 0; }
 .bubble-card__actions { display: flex; gap: 8px; }
 @media (max-width: 767px) {
-  .bubbles { height: 480px; }
+  .bubbles { height: 600px; }
   .bubble-card { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; }
   .seg__btn { padding: 7px 10px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .bubble.is-selected::after { animation: none; } }
+
+/* Session #41: livelier bubbles — icon glow, ambient fizz, tap burst */
+.bubble { transform-style: preserve-3d; }
+.bubble__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; margin-bottom: 2px;
+  background: color-mix(in srgb, var(--c) 35%, rgb(255 255 255 / 0.08)); box-shadow: 0 0 18px -2px color-mix(in srgb, var(--c) 80%, transparent); }
+.bubble__icon svg { filter: brightness(1.6) saturate(1.2); }
+.bubble__ticker { text-shadow: 0 2px 12px rgb(0 0 0 / 0.5); }
+.bubbles__fizz { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.bubbles__fizz i { position: absolute; bottom: -20px; width: var(--s); height: var(--s); border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.25); background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.35), transparent 60%);
+  animation: fizz var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes fizz { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 0.7; } 50% { transform: translate(14px, -50vh); } 100% { transform: translate(-10px, -100vh); opacity: 0; } }
+.bubble-pop { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.bubble-pop::before { content: ''; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  border-radius: 50%; border: 2px solid var(--c); animation: pop-ring 0.8s ease-out forwards; }
+.bubble-pop i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c);
+  animation: pop-dot 0.8s ease-out forwards; }
+@keyframes pop-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes pop-dot { from { transform: rotate(var(--a)) translateX(calc(var(--r) * 0.9)); opacity: 1; } to { transform: rotate(var(--a)) translateX(calc(var(--r) * 1.7)) scale(0.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bubbles__fizz, .bubble-pop { display: none; } }
