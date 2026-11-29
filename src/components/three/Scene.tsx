@@ -62,7 +62,7 @@ function AdaptiveDpr() {
   const setDpr = useThree((s) => s.setDpr);
   useEffect(() => {
     if (!lowEnd) return;
-    const steps = [MOBILE_DPR, 1.6, 1.3].filter((v, i, a) => i === 0 || v < a[0]);
+    const steps = [MOBILE_DPR, 1.75, 1.5].filter((v, i, a) => i === 0 || v < a[0]);
     let level = 0, raf = 0, last = performance.now(), slow = 0, frames = 0;
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
@@ -115,19 +115,26 @@ function FrameloopControl() {
     if (!lowEnd) { setFrameloop('always'); return; }
     setFrameloop('never');
     let raf = 0, last = 0;
+    const onScroll = () => { live.scrollAt = performance.now(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      if (document.hidden || t - last < 1000 / MOBILE_FPS - 4) return;
+      // Session #45 "scroll-pause": while the finger is scrolling and no coin swap is animating,
+      // drop to ~15fps so the GPU leaves headroom for the browser's own scroll compositing.
+      const scrolling = t - live.scrollAt < 180 && t - live.swapAt > 1100;
+      const fps = scrolling ? SCROLL_FPS : MOBILE_FPS;
+      if (document.hidden || t - last < 1000 / fps - 4) return;
       last = t;
       advance(t / 1000);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); };
   }, [hidden, setFrameloop, advance]);
   return null;
 }
 
 const MOBILE_FPS = 30;
+const SCROLL_FPS = 15;
 const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
 /** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */
@@ -136,7 +143,7 @@ const MOBILE_DPR = Math.min(2, Math.max(1, DEVICE_DPR));
 export function Scene() {
   return (
     <Canvas
-      dpr={PHONE ? MOBILE_DPR : [1, lowEnd ? 1.25 : 1.75]}
+      dpr={PHONE ? MOBILE_DPR : [1, lowEnd ? 1.5 : 1.75]}
       camera={{ fov: 35, position: [0, 0, CAM_Z], near: 0.1, far: 50 }}
       gl={{ antialias: !lowEnd || PHONE, powerPreference: 'high-performance', stencil: false }}
       onCreated={({ gl }) => {

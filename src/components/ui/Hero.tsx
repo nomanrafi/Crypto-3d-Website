@@ -3,15 +3,16 @@ import { motion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import { COINS } from '../../data/coins';
 import { scrollToCoin, scrollToId } from '../../hooks/useScrollProgress';
-import { useStore } from '../../store';
+import { lowEnd, useStore } from '../../store';
 import { Button } from './Button';
 import { CoinIcon } from './CoinIcon';
 import { CountUp } from './CountUp';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const up = (d: number) => ({
-  initial: { opacity: 0, y: 26, filter: 'blur(8px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  // phones: no filter:blur (expensive repaint; also left a blurry raster layer on some Androids)
+  initial: { opacity: 0, y: 26, ...(lowEnd ? {} : { filter: 'blur(8px)' }) },
+  animate: { opacity: 1, y: 0, ...(lowEnd ? {} : { filter: 'blur(0px)' }) },
   transition: { duration: 0.9, delay: d, ease },
 });
 

@@ -15,8 +15,12 @@ function targetFor(active: number): [string, string] {
 }
 
 /** Tone saturation down (~65%) so it feels premium, not neon. */
+const toneCache = new Map<string, Color>();
 function tone(hex: string) {
+  const hit = toneCache.get(hex);
+  if (hit) return hit;
   const c = new Color(hex);
+  toneCache.set(hex, c);
   const hsl = { h: 0, s: 0, l: 0 };
   c.getHSL(hsl);
   c.setHSL(hsl.h, Math.min(hsl.s, 0.68), hsl.l);

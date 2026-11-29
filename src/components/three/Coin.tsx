@@ -1,7 +1,8 @@
 // One crypto object. Normalized so every coin fits the SAME bounding size on the anchor.
 // Visibility/transition progress is driven by CoinStage through `vis` (0..1 eased).
 import { useGLTF } from '@react-three/drei';
-import { forwardRef, useMemo } from 'react';
+import { useThree } from '@react-three/fiber';
+import { forwardRef, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import type { CoinConfig } from '../../data/coins';
 import { ANCHOR } from './layout';
@@ -74,6 +75,15 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
     wrap.userData.materials = materials;
     return wrap;
   }, [scene, coin]);
+
+  // Upload textures to the GPU right away (coins mount lazily while hidden), so the first swap to
+  // this coin during a scroll doesn't stall on texture upload.
+  const gl = useThree((st) => st.gl);
+  useEffect(() => {
+    (model.userData.materials as any[]).forEach((m) =>
+      ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => m[k] && gl.initTexture(m[k])),
+    );
+  }, [model, gl]);
 
   return (
     <group ref={ref} visible={false}>

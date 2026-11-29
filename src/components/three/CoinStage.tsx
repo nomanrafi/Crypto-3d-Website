@@ -1,9 +1,9 @@
 // coinAnchor + the 6 coins. Handles scroll-driven swaps (reversible) and Y-only drag rotation.
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { COINS } from '../../data/coins';
-import { live, reducedMotion, stillMode, store } from '../../store';
+import { live, reducedMotion, stillMode, store, useStore } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
@@ -17,6 +17,20 @@ export function CoinStage() {
   const intro = useRef(0);
   const lastShown = useRef(0);
   const gl = useThree((s) => s.gl);
+
+  // Lazy coins (Session #45, faster first load on phones): only Bitcoin blocks the loader.
+  // After the intro the other 5 GLBs are mounted one by one (each in its own Suspense) during idle
+  // time; a coin the user scrolls to early is mounted immediately.
+  const loaded = useStore((s) => s.loaded);
+  const activeNow = useStore((s) => s.active);
+  const [upTo, setUpTo] = useState(0);
+  useEffect(() => {
+    if (!loaded || upTo >= COINS.length - 1) return;
+    const idle = (window as any).requestIdleCallback as ((cb: () => void, o?: any) => number) | undefined;
+    const id = idle ? idle(() => setUpTo((n) => n + 1), { timeout: 600 }) : window.setTimeout(() => setUpTo((n) => n + 1), 250);
+    return () => { idle ? (window as any).cancelIdleCallback(id) : clearTimeout(id); };
+  }, [loaded, upTo]);
+  const mounted = (i: number) => i <= upTo || i === activeNow || stillMode;
 
   // drag state (Y axis only; no X rotation, no zoom, no pan)
   const drag = useRef({ active: false, pending: false, x0: 0, y0: 0, lastX: 0, vel: 0, rot: 0, idle: 10, id: -1 });
@@ -146,9 +160,13 @@ export function CoinStage() {
       onPointerOver={() => { if (!drag.current.active) document.body.style.cursor = 'grab'; }}
       onPointerOut={() => { if (!drag.current.active) document.body.style.cursor = ''; }}
     >
-      {COINS.map((c, i) => (
-        <Coin key={c.id} coin={c} ref={(g) => { refs.current[i] = g; }} />
-      ))}
+      {COINS.map((c, i) =>
+        mounted(i) ? (
+          <Suspense key={c.id} fallback={null}>
+            <Coin coin={c} ref={(g) => { refs.current[i] = g; }} />
+          </Suspense>
+        ) : null,
+      )}
     </group>
   );
 }

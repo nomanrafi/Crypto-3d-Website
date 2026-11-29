@@ -41,6 +41,8 @@ export const live = {
   /** event counter: increments on every coin swap (used for flash / sparkle burst) */
   swapAt: 0,
   pointer: { x: 0, y: 0 },
+  /** performance.now() of the last scroll event (render loop throttles while the user scrolls) */
+  scrollAt: 0,
 };
 
 export const reducedMotion =
