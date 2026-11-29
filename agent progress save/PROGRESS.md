@@ -8,9 +8,9 @@
 - Overall: IN PROGRESS (Session #37: new interactive lower sections)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
-- NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
+- NEXT ACTION: 37.6 screenshot QA of lower sections (Ticker, Tools, Portfolio, FAQ); styles done in src/styles/globals.css "Session #37" block.
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-28 23:59 (Asia/Dhaka) by Session #30 (user request: right-side progress rail enlarged — src/styles/globals.css .rail gap 22→34px, dots 10→16px (mobile 14px), track 1→2px, active dot scale 1.15 + bigger glow, label 11→14px)
+- Last updated: 2026-11-29 (Asia/Dhaka) by Session #38: added Session #37 CSS (end of globals.css), build passes.
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -144,9 +144,10 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #37 (2026-11-29)
 - User request (chat, Bangla): "nicher section a aro kichu reactive interactive feature section add koro" = add more reactive/interactive feature sections in the lower part of the page (after the showcase).
 - Plan (new files in src/components/ui/, wired in src/App.tsx inside `.after`, styles appended to src/styles/globals.css under "Session #37"):
-  - [ ] 37.1 Ticker.tsx — infinite live-price marquee (pause on hover, click → scrollToCoin)
-  - [ ] 37.2 Converter.tsx — crypto/USD converter (amount, from/to, swap button, % chips)
-  - [ ] 37.3 EarnCalculator.tsx — staking rewards calculator (coin chips, amount slider, duration, SVG growth chart w/ hover tooltip)
-  - [ ] 37.4 PortfolioBuilder.tsx — allocation sliders + animated donut + blended 7d performance
-  - [ ] 37.5 FAQ.tsx — accordion
+  - [x] 37.1 Ticker.tsx — infinite live-price marquee (pause on hover, click → scrollToCoin)
+  - [x] 37.2 Converter.tsx — crypto/USD converter (amount, from/to, swap button, % chips)
+  - [x] 37.3 EarnCalculator.tsx — staking rewards calculator (coin chips, amount slider, duration, SVG growth chart w/ hover tooltip)
+  - [x] 37.4 PortfolioBuilder.tsx — allocation sliders + animated donut + blended 7d performance
+  - [x] 37.5 FAQ.tsx — accordion
   - [ ] 37.6 build + screenshot + README note
+- Session #38 (2026-11-29): resumed at 37.6; wrote CSS for Ticker/Converter/EarnCalculator/PortfolioBuilder/FAQ; npm run build OK.
