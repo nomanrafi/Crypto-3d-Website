@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: (Session #61) fixing coin swap stutter on scroll (see Session #61 at bottom).
+- NEXT ACTION: (Session #61 done) waiting for user phone feedback on coin swap speed (see Session #61 at bottom).
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -228,3 +228,8 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #61 (2026-11-30) — resume #60 (coin swap still slow/stutters on scroll)
 - User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #60 stopped by usage policy during a perf probe (nothing pushed). Plan: 61.1 build check · 61.2 read swap code + fix · 61.3 build + push. NO headless perf probes (they keep getting sessions stopped).
+- 61.1 build OK on fresh `npm ci` (#59 code compiles).
+- [x] 61.2a globals.css: removed backdrop-filter blur over the live WebGL canvas (showcase panel + all touch devices). The blurred price card sat on top of a canvas redrawn at 60fps -> GPU re-blurred it every frame = dropped frames during swaps.
+- [x] 61.2b CoinDetails.tsx: framer-motion AnimatePresence mode="wait" -> CSS `.fx-in` keyframe (compositor-only, no exit wait). Old version in archive/CoinDetails.session60.tsx. CoinStage DURATION 0.4 -> 0.3s.
+- [x] 61.2c Scene.tsx: phones with DPR>=2 render without MSAA (antialias false).
+- 61.3 `npm run build` passes, pushed. NEXT: wait for user feedback from a real phone. If still slow, next suspects: hand_mobile.glb tri count / MeshPhysical clearcoat on coins, MOBILE_DPR 2 -> 1.75.

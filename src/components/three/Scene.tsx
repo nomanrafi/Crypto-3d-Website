@@ -156,7 +156,9 @@ export function Scene() {
     <Canvas
       dpr={PHONE ? MOBILE_DPR : [1, lowEnd ? 1.5 : 1.75]}
       camera={{ fov: 35, position: [0, 0, CAM_Z], near: 0.1, far: 50 }}
-      gl={{ antialias: !lowEnd || PHONE, powerPreference: 'high-performance', stencil: false }}
+      // Session #61: no MSAA on phones with DPR>=2 (4x multisample at DPR 2 roughly doubled the GPU
+      // fill/bandwidth cost per frame -> coin swap frames dropped while scrolling; edges stay sharp at 2x).
+      gl={{ antialias: PHONE ? MOBILE_DPR < 2 : !lowEnd, powerPreference: 'high-performance', stencil: false }}
       onCreated={({ gl, scene }) => {
         // sharper textures at grazing angles (hand/crystals looked soft on phones)
         const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
