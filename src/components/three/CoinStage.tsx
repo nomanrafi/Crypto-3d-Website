@@ -8,6 +8,7 @@ import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
 const DURATION = 0.9;
+const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
 
 export function CoinStage() {
@@ -107,15 +108,13 @@ export function CoinStage() {
         g.position.y = incoming ? (1 - e) * -0.08 : (1 - e) * 0.28;
         g.rotation.y = incoming ? -(1 - e) * Math.PI * 0.9 : (1 - e) * Math.PI * 0.6;
       }
+      // Perf (Session #46): materials are created transparent once (Coin.tsx), so a swap only changes
+      // opacity/depthWrite. Toggling `transparent` forced a shader program switch/compile on every swap
+      // = visible stutter on phones while scrolling.
       const mats = (g.children[0] as any)?.userData?.materials as THREE.Material[] | undefined;
       mats?.forEach((m: any) => {
-        const op = e < 0.999;
-        if (m.transparent !== (op || m.userData.baseTransparent)) {
-          m.transparent = op || m.userData.baseTransparent;
-          m.needsUpdate = true;
-        }
         m.opacity = m.userData.baseOpacity * e;
-        m.depthWrite = !op;
+        m.depthWrite = e >= 0.999;
       });
     });
 
@@ -157,8 +156,10 @@ export function CoinStage() {
       name="coinAnchor"
       position={ANCHOR.position}
       onPointerDown={onDown}
-      onPointerOver={() => { if (!drag.current.active) document.body.style.cursor = 'grab'; }}
-      onPointerOut={() => { if (!drag.current.active) document.body.style.cursor = ''; }}
+      // hover handlers make R3F raycast the coin on EVERY pointer move (incl. touch scrolling);
+      // only needed for the desktop grab cursor.
+      onPointerOver={FINE_POINTER ? () => { if (!drag.current.active) document.body.style.cursor = 'grab'; } : undefined}
+      onPointerOut={FINE_POINTER ? () => { if (!drag.current.active) document.body.style.cursor = ''; } : undefined}
     >
       {COINS.map((c, i) =>
         mounted(i) ? (

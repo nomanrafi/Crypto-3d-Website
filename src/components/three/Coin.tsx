@@ -36,6 +36,8 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
           c.userData.baseOpacity = c.opacity;
           c.userData.baseTransparent = c.transparent;
           c.envMapIntensity = 1.6;
+          // always transparent (opacity drives swaps); see CoinStage perf note
+          c.transparent = true;
           // Crystal fix: these GLBs ship metalness=1 + transmission, which renders almost
           // black (metal ignores transmission and the dark env gives nothing to reflect).
           // Make crystals dielectric + self-lit from their own palette texture so they glow.
@@ -78,12 +80,21 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
 
   // Upload textures to the GPU right away (coins mount lazily while hidden), so the first swap to
   // this coin during a scroll doesn't stall on texture upload.
+  // Session #46: also pre-compile the shaders (async/parallel when the GPU supports it) so the first
+  // swap to a lazily mounted coin doesn't freeze the page for a shader compile mid-scroll.
   const gl = useThree((st) => st.gl);
+  const camera = useThree((st) => st.camera);
+  const scene = useThree((st) => st.scene);
   useEffect(() => {
     (model.userData.materials as any[]).forEach((m) =>
       ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => m[k] && gl.initTexture(m[k])),
     );
-  }, [model, gl]);
+    const anyGl = gl as any;
+    try {
+      if (anyGl.compileAsync) anyGl.compileAsync(model, camera, scene).catch(() => {});
+      else gl.compile(model, camera, scene);
+    } catch { /* compile is only an optimisation */ }
+  }, [model, gl, camera, scene]);
 
   return (
     <group ref={ref} visible={false}>
