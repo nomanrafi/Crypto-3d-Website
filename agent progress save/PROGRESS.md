@@ -176,3 +176,10 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - Session #49: confirmed Vercel deploy of 65aaa54 = success (fixes #44-#48 now live).
 - [x] 48.2 phones: 0 fps render while finger-scrolling (only coin swap anims render), fixed DPR min(2.25, device) (no adaptive drop on phones), texture anisotropy x8 (Scene.tsx onCreated)
 - [x] 48.3 build OK + pushed. NEXT: wait for user feedback on real phone.
+
+## Session #50 (2026-11-29) — coin swap feels slow/stuttery + bubbles slow on first load
+- User (chat, Bangla): while scrolling, coins convert slowly and "atke atke" (stutter), not fast. Crypto bubbles are slow the first time they load. Session #49b was stopped by usage policy before pushing anything (its "speed up coin swap / optimize bubbles" work was lost).
+- Root causes found:
+  - Phones: FrameloopControl skips rendering while the finger scrolls unless `live.swapAt` is recent, but swapAt was only set INSIDE useFrame (CoinStage) -> never updated while frozen -> swap anim only ran after the finger stopped (stop-go stutter). Also swaps were capped at 30fps and DURATION was 0.9s.
+  - Bubbles: radius started at 50 and grew -> width/height (layout) changed every frame; --hx/--hy CSS vars written every frame -> full repaint of every bubble each frame; backdrop-filter on moving bubbles; content-visibility:auto deferred all paint until first view (mobile).
+- Plan: 50.1 swapAt from store subscription + full-rate render during swaps + faster swap (0.55s) · 50.2 bubbles: fixed size + scale transform, write CSS vars only on change, no backdrop blur, start loop 400px early, no content-visibility on markets · 50.3 build + push.
