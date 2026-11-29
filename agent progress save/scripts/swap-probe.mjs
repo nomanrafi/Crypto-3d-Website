@@ -1,0 +1,30 @@
+// Session #57: measures frame times + long tasks around coin swaps (Pixel 7, 4x CPU), plus a CPU profile.
+import { chromium, devices } from 'playwright';
+import fs from 'fs';
+const url = process.argv[2] || 'http://localhost:4173/';
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/local/bin/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ctx = await browser.newContext({ ...devices['Pixel 7'] });
+const page = await ctx.newPage();
+const cdp = await ctx.newCDPSession(page);
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+await page.goto(url, { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => !document.querySelector('.loader'), null, { timeout: 120000 });
+await page.waitForTimeout(6000);
+await cdp.send('Profiler.enable'); await cdp.send('Profiler.start');
+const r = await page.evaluate(async () => {
+  const lt = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => lt.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ type: 'longtask' });
+  const sc = document.getElementById('showcase'); const top = sc.offsetTop; const H = innerHeight;
+  const frames = []; let last = performance.now(); let run = true;
+  const f = (t) => { frames.push([Math.round(t), +(t - last).toFixed(1)]); last = t; if (run) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  const dur = 9000, s = performance.now(), y0 = top - H * 0.2, y1 = top + H * 6.2;
+  await new Promise((res) => { const step = () => { const p = (performance.now() - s) / dur; window.scrollTo(0, y0 + Math.min(1, p) * (y1 - y0)); if (p < 1) requestAnimationFrame(step); else res(); }; step(); });
+  run = false;
+  const ft = frames.map((x) => x[1]).sort((a, b) => a - b);
+  return { n: ft.length, avg: +(ft.reduce((a, b) => a + b, 0) / ft.length).toFixed(1), p95: ft[Math.floor(ft.length * 0.95)], max: ft[ft.length - 1], over50: ft.filter((x) => x > 50).length, lt };
+});
+const { profile } = await cdp.send('Profiler.stop');
+const self = new Map(); const dt = profile.timeDeltas; const idx = new Map(profile.nodes.map((n) => [n.id, n]));
+profile.samples.forEach((id, i) => { const n = idx.get(id); const k = `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber}`; self.set(k, (self.get(k) || 0) + (dt[i] || 0) / 1000); });
+const top = [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${v.toFixed(0)}ms ${k}`);
+console.log(JSON.stringify({ ...r, lt: r.lt.slice(0, 40) }), '\n' + top.join('\n'));
+await page.close(); await browser.close(); process.exit(0);
