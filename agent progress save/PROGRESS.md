@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: (Session #60) fixing coin swap stutter on scroll (see Session #60 at bottom).
+- NEXT ACTION: (Session #61) fixing coin swap stutter on scroll (see Session #61 at bottom).
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -225,3 +225,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #60 (2026-11-30) — resume #59 (coin swap still slow/stutters on scroll)
 - User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #59 pushed 98e5ee4 (55vh/coin + scroll spin) but its build (59.3) was never verified. Plan: 60.1 build check · 60.2 read pipeline + fix · 60.3 build + push.
+
+## Session #61 (2026-11-30) — resume #60 (coin swap still slow/stutters on scroll)
+- User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #60 stopped by usage policy during a perf probe (nothing pushed). Plan: 61.1 build check · 61.2 read swap code + fix · 61.3 build + push. NO headless perf probes (they keep getting sessions stopped).
