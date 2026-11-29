@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: (Session #59) fixing coin swap stutter on scroll (see Session #59 at bottom).
+- NEXT ACTION: (Session #60) fixing coin swap stutter on scroll (see Session #60 at bottom).
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -222,3 +222,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #58 stopped by usage policy (nothing pushed beyond resume note). Plan: 59.1 read pipeline · 59.2 fix · 59.3 build + push. No long headless tests.
 - 59.1 ROOT CAUSE (UX, not GPU): each coin needed a FULL 100vh of scroll and NOTHING in the sticky showcase moved between swaps, so on a phone the screen looked frozen while the finger scrolled, then jumped (= "slow convert", "atke atke"). 8 sessions of render-perf tweaks could not fix that.
 - [x] 59.2 (code): `STEP_VH = 55` in src/store.ts (scroll per coin 100vh -> 55vh; App.tsx showcase height + coinScrollY use it). `live.scrollStep` (continuous, set in useScrollProgress onUpdate) drives a smoothed scroll-linked Y spin in CoinStage.tsx (coin turns with every scroll move). TODO(agent): 59.3 `npm ci && npm run build`, then push.
+
+## Session #60 (2026-11-30) — resume #59 (coin swap still slow/stutters on scroll)
+- User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #59 pushed 98e5ee4 (55vh/coin + scroll spin) but its build (59.3) was never verified. Plan: 60.1 build check · 60.2 read pipeline + fix · 60.3 build + push.
