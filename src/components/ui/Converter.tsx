@@ -1,5 +1,5 @@
 // Session #37 — instant crypto ⇄ crypto/USD converter using the same live/fallback prices.
-import { ArrowDownUp } from 'lucide-react';
+import { ArrowDownUp, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { COINS } from '../../data/coins';
 import { fmtUsd, type Market } from '../../hooks/useCoinData';
@@ -21,8 +21,9 @@ function AssetSelect({ value, onChange, label }: { value: string; onChange: (v: 
       <span className="sr-only">{label}</span>
       {value === 'usd' ? <span className="usd-dot">$</span> : <CoinIcon id={value} size={28} />}
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {ASSETS.map((a) => <option key={a.id} value={a.id}>{a.ticker} — {a.name}</option>)}
+        {ASSETS.map((a) => <option key={a.id} value={a.id}>{a.ticker}</option>)}
       </select>
+      <ChevronDown size={14} aria-hidden="true" className="asset-select__chev" />
     </label>
   );
 }

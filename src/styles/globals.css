@@ -409,7 +409,8 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
 .conv__row input, .conv__out { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: clamp(24px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .asset-select { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgb(255 255 255 / 0.06); border: 1px solid var(--line); cursor: pointer; }
 .asset-select:hover { border-color: rgb(255 255 255 / 0.2); }
-.asset-select select { appearance: none; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; width: 4.6ch; }
+.asset-select select { appearance: none; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; width: 4.2ch; }
+.asset-select__chev { color: var(--muted); pointer-events: none; margin-left: -4px; }
 .asset-select select option { background: var(--bg-2); color: #fff; }
 .usd-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgb(61 220 151 / 0.15); color: var(--up); font-weight: 700; font-size: 14px; }
 .conv__swap { align-self: center; margin: -26px 0; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; border: 4px solid var(--bg-2); box-shadow: 0 8px 24px -8px var(--glow); transition: transform 0.5s var(--ease); }

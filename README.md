@@ -38,3 +38,6 @@ src/hooks              useScrollProgress, useCoinData, useTheme
 src/styles/globals.css theme variables
 agent progress save/   agent logs only (PROGRESS / COMMANDS / DECISIONS, screenshots)
 ```
+
+## Interactive sections (Session #37)
+Below the coin showcase: live price ticker (click a coin to jump to it), instant converter, staking rewards calculator, portfolio builder (sliders + donut + 7-day backtest), and an FAQ accordion. Files: `src/components/ui/{Ticker,Tools,Converter,EarnCalculator,PortfolioBuilder,FAQ}.tsx`.

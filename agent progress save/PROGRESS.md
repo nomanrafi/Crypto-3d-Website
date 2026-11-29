@@ -5,12 +5,12 @@
 > (repo root: package.json, src/, public/, ...). Never build website code inside this folder.
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
-- Overall: IN PROGRESS (Session #37: new interactive lower sections)
+- Overall: DONE (Session #37 interactive lower sections complete; QA'd in Session #39)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
-- NEXT ACTION: 37.6 screenshot QA of lower sections (Ticker, Tools, Portfolio, FAQ); styles done in src/styles/globals.css "Session #37" block.
+- NEXT ACTION: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-29 (Asia/Dhaka) by Session #38: added Session #37 CSS (end of globals.css), build passes.
+- Last updated: 2026-11-29 (Asia/Dhaka) by Session #39: QA of lower sections done, converter select fix, build passes.
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
@@ -149,5 +149,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
   - [x] 37.3 EarnCalculator.tsx — staking rewards calculator (coin chips, amount slider, duration, SVG growth chart w/ hover tooltip)
   - [x] 37.4 PortfolioBuilder.tsx — allocation sliders + animated donut + blended 7d performance
   - [x] 37.5 FAQ.tsx — accordion
-  - [ ] 37.6 build + screenshot + README note
+  - [x] 37.6 build + screenshot QA (Session #39; fixed converter select showing 'BTC —' → ticker + ChevronDown, src/components/ui/Converter.tsx)
 - Session #38 (2026-11-29): resumed at 37.6; wrote CSS for Ticker/Converter/EarnCalculator/PortfolioBuilder/FAQ; npm run build OK.
+- Session #39 (2026-11-29): resumed at 37.6 (screenshot QA of lower sections).
