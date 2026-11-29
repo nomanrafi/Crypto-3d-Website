@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
+- NEXT ACTION: (Session #49) mobile perf/sharpness pushed; await user phone feedback. Old: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -173,5 +173,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #48 (2026-11-29) — mobile perf + sharpness (user repeated request)
 - ROOT CAUSE FOUND: Vercel build (lumoranto.vercel.app) was FAILING since Session #46 (Coin.tsx redeclared `scene`), so NONE of the mobile perf/sharpness fixes from #44-#47 were live — the user still saw the old blurry/slow site.
 - [x] 48.1 fix Coin.tsx build error (rootScene). Build OK.
-- [ ] 48.2 phones: 0 fps render while finger-scrolling (only coin swap anims render), DPR floor 2 (no adaptive drop), texture anisotropy
-- [ ] 48.3 build + push, check Vercel status = success
+- Session #49: confirmed Vercel deploy of 65aaa54 = success (fixes #44-#48 now live).
+- [x] 48.2 phones: 0 fps render while finger-scrolling (only coin swap anims render), fixed DPR min(2.25, device) (no adaptive drop on phones), texture anisotropy x8 (Scene.tsx onCreated)
+- [x] 48.3 build OK + pushed. NEXT: wait for user feedback on real phone.

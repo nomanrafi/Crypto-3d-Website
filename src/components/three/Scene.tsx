@@ -61,7 +61,9 @@ function CameraFrame() {
 function AdaptiveDpr() {
   const setDpr = useThree((s) => s.setDpr);
   useEffect(() => {
-    if (!lowEnd) return;
+    // Session #48: phones keep a FIXED sharp DPR (stepping down made it look blurry/"480p");
+    // scroll performance comes from pausing the render while scrolling instead.
+    if (!lowEnd || PHONE) return;
     const steps = [MOBILE_DPR, 1.75, 1.5].filter((v, i, a) => i === 0 || v < a[0]);
     let level = 0, raf = 0, last = performance.now(), slow = 0, frames = 0;
     const loop = (t: number) => {
@@ -121,7 +123,10 @@ function FrameloopControl() {
       raf = requestAnimationFrame(loop);
       // Session #45 "scroll-pause": while the finger is scrolling and no coin swap is animating,
       // drop to ~15fps so the GPU leaves headroom for the browser's own scroll compositing.
-      const scrolling = t - live.scrollAt < 180 && t - live.swapAt > 1100;
+      // Session #48: phones render NOTHING while the finger scrolls (the stage is sticky, so the
+      // last frame stays on screen). Only a coin-swap animation keeps rendering at 30fps.
+      const scrolling = t - live.scrollAt < 220 && t - live.swapAt > 1100;
+      if (scrolling && PHONE) return;
       const fps = scrolling ? SCROLL_FPS : MOBILE_FPS;
       if (document.hidden || t - last < 1000 / fps - 4) return;
       last = t;
@@ -138,7 +143,7 @@ const SCROLL_FPS = 15;
 const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
 /** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */
-const MOBILE_DPR = Math.min(2, Math.max(1, DEVICE_DPR));
+const MOBILE_DPR = Math.min(2.25, Math.max(1, DEVICE_DPR));
 
 export function Scene() {
   return (
@@ -146,7 +151,18 @@ export function Scene() {
       dpr={PHONE ? MOBILE_DPR : [1, lowEnd ? 1.5 : 1.75]}
       camera={{ fov: 35, position: [0, 0, CAM_Z], near: 0.1, far: 50 }}
       gl={{ antialias: !lowEnd || PHONE, powerPreference: 'high-performance', stencil: false }}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, scene }) => {
+        // sharper textures at grazing angles (hand/crystals looked soft on phones)
+        const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
+        const sharpen = () => scene.traverse((o: any) => {
+          if (!o.isMesh) return;
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach((m: any) =>
+            ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => {
+              const tx = m?.[k];
+              if (tx && tx.anisotropy !== aniso) { tx.anisotropy = aniso; tx.needsUpdate = true; }
+            }));
+        });
+        [500, 2500, 6000].forEach((ms) => setTimeout(sharpen, ms));
         gl.setClearColor('#07080B');
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
