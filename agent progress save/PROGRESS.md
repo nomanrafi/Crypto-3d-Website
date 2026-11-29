@@ -183,3 +183,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
   - Phones: FrameloopControl skips rendering while the finger scrolls unless `live.swapAt` is recent, but swapAt was only set INSIDE useFrame (CoinStage) -> never updated while frozen -> swap anim only ran after the finger stopped (stop-go stutter). Also swaps were capped at 30fps and DURATION was 0.9s.
   - Bubbles: radius started at 50 and grew -> width/height (layout) changed every frame; --hx/--hy CSS vars written every frame -> full repaint of every bubble each frame; backdrop-filter on moving bubbles; content-visibility:auto deferred all paint until first view (mobile).
 - Plan: 50.1 swapAt from store subscription + full-rate render during swaps + faster swap (0.55s) · 50.2 bubbles: fixed size + scale transform, write CSS vars only on change, no backdrop blur, start loop 400px early, no content-visibility on markets · 50.3 build + push.
+
+## Session #51 (2026-11-29) — resume Session #50 plan (swap speed + bubbles first load)
+- User repeated request (Bangla): coin swap slow/stutters on scroll; bubbles slow on first load. #50 stopped by usage policy before pushing code. Doing 50.1 → 50.2 → 50.3 now, pushing after each.
