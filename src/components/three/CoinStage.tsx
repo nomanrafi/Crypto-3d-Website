@@ -8,7 +8,7 @@ import { live, reducedMotion, stillMode, store, useStore } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
-const DURATION = 0.4; // Session #53: 0.9s -> 0.55s (#51) -> 0.45s (#52) -> 0.4s, now wall-clock based
+const DURATION = 0.3; // Session #61: 0.4 -> 0.3 (wall-clock). History: 0.9 (#50) -> 0.55 -> 0.45 -> 0.4 (#53)
 const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
 // Session #52: swaps use ease-OUT (starts moving instantly; inOut had a slow, laggy start)

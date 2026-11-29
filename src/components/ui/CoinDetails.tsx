@@ -1,5 +1,5 @@
 // Section B overlay — details for the active coin. Lines slide/blur out and the next slide/blur in, staggered.
-import { AnimatePresence, motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { COINS } from '../../data/coins';
 import { fmtBig, fmtUsd, type Market } from '../../hooks/useCoinData';
 import { useStore } from '../../store';
@@ -7,15 +7,11 @@ import { Button } from './Button';
 import { CoinIcon } from './CoinIcon';
 import { Sparkline } from './Sparkline';
 
-const ease = [0.22, 1, 0.36, 1] as const;
-// Session #52 (user: swap felt slow): no filter:blur at all (repaints every text block each frame),
-// fast exit (0.16s, no stagger) and a quick staggered enter, so the new coin's text is fully in
-// ~0.6s after the swap instead of ~1.2s (AnimatePresence mode="wait" waits for the exit first).
-const line = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.36, delay: 0.02 + i * 0.035, ease } }),
-  exit: { opacity: 0, y: -12, transition: { duration: 0.16, ease } },
-};
+// Session #61: framer-motion AnimatePresence mode="wait" replaced by a pure CSS enter animation
+// (.fx-in in globals.css: opacity/transform only = compositor thread, no JS per frame). The new coin's
+// text appears together with the new coin; nothing waits for the old text to exit first.
+const fx = (k: number) => ({ className: 'fx-in', style: { animationDelay: `${k * 30}ms` } as CSSProperties });
+const cx = (k: number, cls: string) => ({ ...fx(k), className: 'fx-in ' + cls });
 
 export function CoinDetails({ data }: { data: Record<string, Market> }) {
   const active = useStore((s) => s.active);
@@ -23,51 +19,46 @@ export function CoinDetails({ data }: { data: Record<string, Market> }) {
   const c = COINS[i];
   const m = data[c.id];
   const up = m.change24h >= 0;
-  const P = (k: number) => ({ variants: line, custom: k, initial: 'hidden', animate: 'show', exit: 'exit' } as const);
 
   return (
     <div className="details" aria-live="polite">
-      <AnimatePresence mode="wait">
-        <motion.div key={c.id + '-l'} className="details__left">
-          <motion.div className="details__index" {...P(0)}>
+      <div key={c.id + '-l'} className="details__left">
+          <div {...cx(0, 'details__index')}>
             <span className="accent">{String(i + 1).padStart(2, '0')}</span> / {String(COINS.length).padStart(2, '0')}
-          </motion.div>
-          <motion.div className="details__title" {...P(1)}>
+          </div>
+          <div {...cx(1, 'details__title')}>
             <CoinIcon id={c.id} size={46} />
             <h2>
               {c.name} <span className="muted">{c.ticker}</span>
             </h2>
-          </motion.div>
-          <motion.p className="details__desc" {...P(2)}>{c.description}</motion.p>
-          <motion.div className="details__ctas" {...P(3)}>
+          </div>
+          <p {...cx(2, 'details__desc')}>{c.description}</p>
+          <div {...cx(3, 'details__ctas')}>
             <Button magnetic>Buy {c.ticker}</Button>
             <Button variant="ghost">View chart</Button>
-          </motion.div>
-        </motion.div>
-      </AnimatePresence>
+          </div>
+      </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div key={c.id + '-r'} className="details__right glass">
-          <motion.div className="details__price-label muted" {...P(0)}>
+      <div key={c.id + '-r'} className="details__right glass">
+          <div {...cx(0, 'details__price-label muted')}>
             Price {m.live ? <span className="live">● Live</span> : <span className="muted">(cached)</span>}
-          </motion.div>
-          <motion.div className="details__price" {...P(1)}>
+          </div>
+          <div {...cx(1, 'details__price')}>
             <span className="tabular">{fmtUsd(m.price)}</span>
             <span className={'change ' + (up ? 'change--up' : 'change--down')}>
               {up ? '▲' : '▼'} {Math.abs(m.change24h).toFixed(2)}%
             </span>
-          </motion.div>
-          <motion.div className="details__spark" {...P(2)}>
+          </div>
+          <div {...cx(2, 'details__spark')}>
             <Sparkline data={m.sparkline} width={260} height={64} />
             <span className="muted small">7d</span>
-          </motion.div>
-          <motion.dl className="details__stats" {...P(3)}>
+          </div>
+          <dl {...cx(3, 'details__stats')}>
             <div><dt>Market cap</dt><dd className="tabular">{fmtBig(m.marketCap)}</dd></div>
             <div><dt>24h volume</dt><dd className="tabular">{fmtBig(m.volume)}</dd></div>
             <div><dt>Circulating supply</dt><dd className="tabular">{fmtBig(m.supply, '')} {c.ticker}</dd></div>
-          </motion.dl>
-        </motion.div>
-      </AnimatePresence>
+          </dl>
+      </div>
     </div>
   );
 }
