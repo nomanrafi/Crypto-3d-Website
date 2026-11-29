@@ -199,3 +199,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - Plan: 53.1 re-read swap pipeline (useScrollProgress → store → CoinStage/Coin/Scene) · 53.2 fix remaining cause · 53.3 build + push.
 - Root cause (53.1): CoinStage advanced the swap with `p += clampedDt/dur` (dt clamped to 50ms). On phones frames are dropped/late while the finger scrolls, so the swap crawled in steps and could outlast the 750ms "render while swapping" window -> frozen mid-swap. Also useTheme wrote root CSS vars (whole-page restyle) ~8x/s DURING the swap on phones.
 - [x] 53.2 (code): CoinStage swap is now wall-clock based (from[]/swapStart, performance.now), 0.4s; sets new `live.swapUntil` (store.ts). Scene.tsx FrameloopControl renders full rate while `t < live.swapUntil`. useTheme.ts: no CSS var writes during a swap; phones write the final colour once after it (desktop lerps after it).
+
+## Session #54 (2026-11-29) — resume #53 (coin swap still slow/stutters on scroll)
+- User (chat, Bangla): first small task + push; then fix coin conversion on scroll (slow, "atke atke"). #53 pushed d0f3482 (wall-clock swap) then was stopped by usage policy. Plan: 54.1 re-read pipeline · 54.2 fix · 54.3 build + push.
