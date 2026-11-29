@@ -27,3 +27,15 @@ export const FLOAT = {
   sway: n('fsway', 0.02), // horizontal drift
   tilt: n('ftilt', 0.025), // radians
 };
+
+/**
+ * Mobile (<768px) perf + sharpness (Session #44, 2026-11-29): the canvas only covers the top
+ * MOBILE_STAGE fraction of the viewport (the text sits below it anyway), so ~36% fewer pixels are
+ * rendered and we can afford DPR 2 + MSAA. The camera uses setViewOffset so the framing is
+ * exactly the same as the old full-viewport canvas. Keep in sync with `.stage` height in globals.css.
+ */
+export const MOBILE_STAGE = 0.64;
+export const isMobileStage = (w: number) => w < 768;
+/** Height (px) of the virtual full-viewport frame the camera is framed for. */
+export const frameHeight = (size: { width: number; height: number }) =>
+  isMobileStage(size.width) ? size.height / MOBILE_STAGE : size.height;

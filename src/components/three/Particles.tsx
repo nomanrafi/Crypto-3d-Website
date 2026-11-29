@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import * as THREE from 'three';
 import { themeColor } from '../../hooks/useTheme';
 import { live, lowEnd, reducedMotion } from '../../store';
+import { frameHeight, isMobileStage } from './layout';
 
 const vert = /* glsl */ `
 attribute float aSeed; uniform float uTime; uniform float uBurst; uniform float uPx; varying float vA;
@@ -56,7 +57,8 @@ export function Particles() {
     const t = s.clock.elapsedTime;
     mat.uniforms.uTime.value = t;
     mat.uniforms.uColor.value.copy(themeColor);
-    mat.uniforms.uPx.value = s.size.height * 0.11;
+    // mobile: frameHeight = old full-viewport height; scale by DPR so points keep their old size at DPR 2
+    mat.uniforms.uPx.value = frameHeight(s.size) * 0.11 * (isMobileStage(s.size.width) ? s.viewport.dpr / 1.25 : 1);
     const b = (performance.now() - live.swapAt) / 900;
     mat.uniforms.uBurst.value = b < 1 ? Math.sin(b * Math.PI) * (1 - b * 0.4) : 0;
   });
