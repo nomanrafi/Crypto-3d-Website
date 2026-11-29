@@ -1,4 +1,6 @@
-// Section D — markets table for the 6 coins (live data with fallback).
+// Section D — "Today's top assets": floating interactive bubbles (default) + classic table view.
+import { useState } from 'react';
+import { AssetBubbles, type BubbleMetric } from './AssetBubbles';
 import { COINS } from '../../data/coins';
 import { fmtBig, fmtUsd, type Market } from '../../hooks/useCoinData';
 import { scrollToCoin } from '../../hooks/useScrollProgress';
@@ -6,13 +8,29 @@ import { Button } from './Button';
 import { CoinIcon } from './CoinIcon';
 import { Sparkline } from './Sparkline';
 
+const VIEWS: { id: BubbleMetric | 'table'; label: string }[] = [
+  { id: 'cap', label: 'Market cap' },
+  { id: 'change', label: '24h change' },
+  { id: 'volume', label: 'Volume' },
+  { id: 'table', label: 'Table' },
+];
+
 export function MarketsTable({ data }: { data: Record<string, Market> }) {
+  const [view, setView] = useState<BubbleMetric | 'table'>('cap');
   return (
     <section id="markets" className="section markets" aria-labelledby="markets-title">
       <div className="section__head">
         <p className="eyebrow"><span className="eyebrow__star">✦</span> <span className="eyebrow__line" /> MARKETS</p>
         <h2 id="markets-title" className="section__title">Today's <b>top assets</b></h2>
+        <div className="seg" role="tablist" aria-label="Bubble size by">
+          {VIEWS.map((v) => (
+            <button key={v.id} role="tab" aria-selected={view === v.id} className={'seg__btn' + (view === v.id ? ' is-on' : '')} onClick={() => setView(v.id)}>
+              {v.label}
+            </button>
+          ))}
+        </div>
       </div>
+      {view !== 'table' ? <AssetBubbles data={data} metric={view} /> : (
       <div className="table-wrap glass">
         <table className="table">
           <thead>
@@ -53,6 +71,7 @@ export function MarketsTable({ data }: { data: Record<string, Market> }) {
           </tbody>
         </table>
       </div>
+      )}
     </section>
   );
 }

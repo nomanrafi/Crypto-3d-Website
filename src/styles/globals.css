@@ -485,3 +485,52 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
   .ticker__row { animation: none; }
   .tick--up, .tick--down, .pill-live i { animation: none; }
 }
+
+/* ---------- Today's top assets: floating bubbles (components/ui/AssetBubbles.tsx) ---------- */
+.markets .section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.04); border: 1px solid var(--line); }
+.seg__btn { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: color 0.25s, background 0.25s; }
+.seg__btn:hover { color: var(--text); }
+.seg__btn.is-on { color: #fff; background: var(--accent); box-shadow: 0 6px 20px -6px var(--glow); }
+.bubbles { position: relative; height: clamp(440px, 62vh, 620px); overflow: hidden; touch-action: none; user-select: none;
+  background: radial-gradient(60% 70% at 50% 50%, var(--accent-soft), transparent 70%), rgb(255 255 255 / 0.015); }
+.bubbles__hint { position: absolute; left: 20px; bottom: 16px; z-index: 1; pointer-events: none; letter-spacing: 0.04em; }
+.bubble { --fs: 1; position: absolute; left: 0; top: 0; width: 120px; height: 120px; padding: 0; border-radius: 50%; cursor: grab; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  color: var(--text); font: inherit; will-change: transform;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.35), transparent 22%),
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 30%, transparent), color-mix(in srgb, var(--c) 8%, transparent) 62%, color-mix(in srgb, var(--c) 38%, transparent) 100%);
+  box-shadow: inset 0 0 calc(30px * var(--fs)) color-mix(in srgb, var(--c) 45%, transparent), 0 0 calc(40px * var(--fs)) -8px color-mix(in srgb, var(--c) 60%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.3s, box-shadow 0.3s; }
+.bubble:hover, .bubble.is-selected { border-color: var(--c); box-shadow: inset 0 0 calc(36px * var(--fs)) color-mix(in srgb, var(--c) 60%, transparent), 0 0 calc(70px * var(--fs)) 0 color-mix(in srgb, var(--c) 70%, transparent); }
+.bubble:active { cursor: grabbing; }
+.bubble.is-up::after, .bubble.is-down::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; border: 1.5px solid; opacity: 0.35; }
+.bubble.is-up::after { border-color: var(--up); }
+.bubble.is-down::after { border-color: var(--down); }
+.bubble.is-selected::after { opacity: 0.9; animation: bubble-pulse 1.6s ease-out infinite; }
+@keyframes bubble-pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.18); opacity: 0; } }
+.bubble__inner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%; pointer-events: none; transform: scale(clamp(0.72, var(--fs), 1.7)); }
+.bubble__ticker { font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
+.bubble__val { font-size: 13px; opacity: 0.9; }
+.bubble__chg { font-size: 11px; }
+.bubble-card { position: absolute; right: 20px; top: 20px; z-index: 3; width: min(320px, calc(100% - 40px)); padding: 20px; display: grid; gap: 14px;
+  border-color: color-mix(in srgb, var(--c) 45%, transparent); background: rgb(12 14 20 / 0.82); box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: card-in 0.4s var(--ease); }
+@keyframes card-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+.bubble-card__x { position: absolute; right: 12px; top: 10px; background: none; border: 0; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; }
+.bubble-card__x:hover { color: var(--text); }
+.bubble-card__head { display: flex; align-items: center; gap: 12px; }
+.bubble-card__name { font-weight: 600; }
+.bubble-card__price { font-size: 20px; margin-top: 2px; }
+.bubble-card__price span { font-size: 13px; }
+.bubble-card .sparkline { width: 100%; height: auto; }
+.bubble-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.bubble-card__stats dd { margin: 2px 0 0; }
+.bubble-card__actions { display: flex; gap: 8px; }
+@media (max-width: 767px) {
+  .bubbles { height: 480px; }
+  .bubble-card { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; }
+  .seg__btn { padding: 7px 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .bubble.is-selected::after { animation: none; } }
