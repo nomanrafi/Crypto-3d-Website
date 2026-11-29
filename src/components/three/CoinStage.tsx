@@ -26,6 +26,7 @@ export function CoinStage() {
   const spin = useRef<THREE.Group>(null!);
   const intro = useRef(0);
   const lastShown = useRef(0);
+  const scrollSpin = useRef(0);
   const gl = useThree((s) => s.gl);
 
   // Lazy coins (Session #45, faster first load on phones): only Bitcoin blocks the loader.
@@ -163,7 +164,13 @@ export function CoinStage() {
         d.rot += 0.2 * k * dt;
       }
     }
-    spin.current.rotation.y = d.rot;
+    // Session #59: scroll-linked spin (smoothed). The coin turns continuously with the scroll, so the
+    // stage reacts immediately to every finger move instead of standing still between swaps.
+    if (!reducedMotion && !stillMode) {
+      const target = live.scrollStep * Math.PI * 0.7;
+      scrollSpin.current += (target - scrollSpin.current) * (1 - Math.exp(-dt * 10));
+    }
+    spin.current.rotation.y = d.rot + scrollSpin.current;
     const bob = reducedMotion || stillMode ? 0 : Math.sin(performance.now() * 0.001 * COIN_FLOAT.speed) * COIN_FLOAT.amp * ie;
     spin.current.position.y = ANCHOR.position[1] + (1 - ie) * 1.8 + bob;
     spin.current.scale.setScalar(0.001 + ie * 0.999);

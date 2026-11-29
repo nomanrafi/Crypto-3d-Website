@@ -7,7 +7,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { COINS } from '../data/coins';
-import { live, reducedMotion, store } from '../store';
+import { STEP_VH, live, reducedMotion, store } from '../store';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +17,7 @@ const STEPS = COINS.length;
 export function coinScrollY(i: number) {
   const el = document.getElementById('showcase');
   if (!el) return 0;
-  const step = window.innerHeight;
+  const step = (window.innerHeight * STEP_VH) / 100;
   return el.offsetTop + step * (i + 0.5);
 }
 
@@ -52,12 +52,13 @@ export function useScrollProgress() {
     }
 
     let lastFade = -1;
-    // Showcase: section is (STEPS + 1) * 100vh tall with a 100vh sticky stage → STEPS steps of 100vh.
+    // Showcase: section is 100vh + STEPS * STEP_VH tall with a 100vh sticky stage → STEPS steps of STEP_VH (Session #59).
     const show = ScrollTrigger.create({
       trigger: '#showcase',
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (st) => {
+        live.scrollStep = st.progress * STEPS;
         const i = Math.min(STEPS - 1, Math.floor(st.progress * STEPS));
         store.set({ active: i });
       },

@@ -17,7 +17,7 @@ import { COINS } from './data/coins';
 import { useCoinData } from './hooks/useCoinData';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useTheme } from './hooks/useTheme';
-import { live, useStore } from './store';
+import { STEP_VH, live, useStore } from './store';
 
 /**
  * Session #52 perf: only this small wrapper subscribes to `active`. Before, App itself read `active`,
@@ -72,7 +72,7 @@ export default function App() {
         <section
           id="showcase"
           className="showcase"
-          style={{ height: `${(COINS.length + 1) * 100}vh` }}
+          style={{ height: `${100 + COINS.length * STEP_VH}vh` }}
           aria-label="Coin showcase"
         >
           <ShowcaseSticky data={data} />

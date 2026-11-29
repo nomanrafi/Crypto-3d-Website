@@ -45,7 +45,15 @@ export const live = {
   pointer: { x: 0, y: 0 },
   /** performance.now() of the last scroll event (render loop throttles while the user scrolls) */
   scrollAt: 0,
+  /** Session #59: continuous showcase scroll position in coin steps (0..COINS.length). Drives a
+   *  scroll-linked coin spin so the stage visibly reacts to EVERY scroll movement (before, nothing in
+   *  the sticky showcase moved between swaps -> scrolling felt stuck, "atke atke"). */
+  scrollStep: 0,
 };
+
+/** Session #59: scroll distance per coin, in vh (was 100vh -> user had to scroll a full screen per
+ *  coin, so coins "converted slowly"). Keep in sync: App.tsx showcase height + coinScrollY(). */
+export const STEP_VH = 55;
 
 export const reducedMotion =
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
