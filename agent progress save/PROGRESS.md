@@ -162,3 +162,6 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #45 (2026-11-29) — resume mobile perf + sharpness
 - User (chat, Bangla): mobile still very slow on scroll, wants fast load + sharp (not blurry "480p") rendering. Session #44 stopped by usage policy while "adding lazy coins, scroll-pause and sharper DPR" (its cropped canvas/DPR2/MSAA commit 09f8f15 was pushed).
 - Plan: 45.1 lazy-load coins (BTC first, others in background) · 45.2 no filter:blur framer animations on lowEnd · 45.3 sharper mobile textures/DPR · 45.4 build + perf probe.
+
+## Session #46 (2026-11-29) — resume mobile perf + sharpness (45.4 onward)
+- User repeated the same request (mobile slow on scroll, blurry ~480p look). Session #45 stopped by usage policy after commit 85101a0 (45.1-45.3). Resuming at 45.4: build + perf probe, then fix remaining blur/jank.
