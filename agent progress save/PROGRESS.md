@@ -8,7 +8,7 @@
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #43 mobile perf (see Session #43 at bottom).
-- NEXT ACTION: (Session #51) swap speed + bubbles first-load fixes pushed; await user phone feedback.
+- NEXT ACTION: (Session #52) investigating coin swap stutter on scroll (see Session #52 at bottom).
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
@@ -189,3 +189,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - [x] 51.1 (pushed b29ef9c): DURATION 0.55s; swapAt set from store subscription in FrameloopControl (Scene.tsx); phones render at full rate for 750ms after a swap even while finger-scrolling; all coin GLBs preloaded right after load, lazy mount every ~120-200ms.
 - [x] 51.2 bubbles (AssetBubbles.tsx + globals.css): start at final radius (no 50px grow), layout size = target radius, hover = transform scale, --hx/--hy written only on change, IO rootMargin 400px, no backdrop-filter on bubbles/.bubbles, markets section exempt from content-visibility.
 - [x] 51.3 tsc + `npm run build` OK. NEXT: wait for user phone feedback.
+
+## Session #52 (2026-11-29) — coin swap still slow/stutters on scroll
+- User (chat, Bangla): first do a small task + push; then: while scrolling, coin conversion is still slow and "atke atke" (stutters), not fast — same as before even after Session #51 fixes.
+- Plan: 52.1 read Scene/CoinStage/Coin/useScrollProgress, find remaining cause · 52.2 fix · 52.3 build + push.
