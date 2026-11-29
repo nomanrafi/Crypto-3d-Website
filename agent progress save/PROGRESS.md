@@ -165,3 +165,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #46 (2026-11-29) — resume mobile perf + sharpness (45.4 onward)
 - User repeated the same request (mobile slow on scroll, blurry ~480p look). Session #45 stopped by usage policy after commit 85101a0 (45.1-45.3). Resuming at 45.4: build + perf probe, then fix remaining blur/jank.
+
+## Session #47 (2026-11-29) — resume mobile perf + sharpness
+- User repeated request (mobile slow on scroll, blurry ~480p). #46 stopped by usage policy after auto-push 23898c1 (always-transparent coin mats + compileAsync).
+- Plan: 47.1 phones: freeze 3D render while finger-scrolling (0 fps, only swap anims render), 47.2 hand_mobile with 2K textures + anisotropy (sharp), DPR floor 2 on phones, 47.3 build + push.
