@@ -565,4 +565,12 @@ html.at-top .stat:first-child .stat__value { color: #F9A825; }
   .palette-backdrop { background: rgb(0 0 0 / 0.78); }
   .stage { will-change: opacity; }
   .cta__glow { filter: none; }
+  /* no cursor on touch: drop the blended glow layer (mix-blend over the canvas = extra composite each frame) */
+  .cursor-glow { display: none; }
+  /* bubbles: heavy blurred inset/outer shadows repaint on every transform frame -> lighter version */
+  .bubble { box-shadow: inset 0 0 calc(18px * var(--fs)) color-mix(in srgb, var(--c) 40%, transparent); }
+  .bubble__icon { box-shadow: none; }
+  /* skip layout/paint of lower sections until they come near the viewport */
+  .after > * { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .nav__links, .btn--primary { box-shadow: none !important; }
 }

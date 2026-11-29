@@ -44,7 +44,7 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
             c.metalnessMap = null;
             c.roughnessMap = null;
             if ((c as any).transmission !== undefined) (c as any).transmission = 0; // costly + black on weak GPUs
-            c.clearcoat = 1;
+            c.clearcoat = lowEnd ? 0 : 1; // clearcoat = extra specular layer, costly on phones
             c.clearcoatRoughness = 0.05;
             const isGlass = (c as any).transmission !== undefined && m && (m as any).transmission > 0;
             if (isGlass) {

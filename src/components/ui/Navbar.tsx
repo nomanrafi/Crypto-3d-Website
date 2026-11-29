@@ -20,8 +20,11 @@ export function Navbar() {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    let prev: boolean | null = null;
     const on = () => {
       const sc = window.scrollY > 24;
+      if (sc === prev) return; // perf: only touch React/DOM when the state flips
+      prev = sc;
       setScrolled(sc);
       // page-wide flag so hero elements (logo bg, stack button, $76 Billion) can be Bitcoin orange at the top
       document.documentElement.classList.toggle('at-top', !sc);

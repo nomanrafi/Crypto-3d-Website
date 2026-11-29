@@ -1,3 +1,4 @@
+import { lowEnd } from '../store';
 // Coin configuration. Order = scroll order. `model` tweaks are per-GLB fine tuning on top of
 // the automatic normalization in components/three/Coin.tsx.
 export type CoinConfig = {
@@ -62,5 +63,7 @@ export const COINS: CoinConfig[] = [
   },
 ];
 
-export const HAND_GLB = `${base}models/hand.glb`;
+// Phones / low-end: 61k-tri hand with 1K textures (0.5 MB) instead of the 188k-tri / 2K desktop hand.
+// Same quantization space, so the wrist-neon coordinates in Hand.tsx still line up.
+export const HAND_GLB = lowEnd ? `${base}models/hand_mobile.glb` : `${base}models/hand.glb`;
 export const HAND_GLOW = `${base}models/hand_glow.webp`; // emissive mask for the neon cracks

@@ -7,7 +7,7 @@
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
-- Last action: Session #42 (2026-11-29): mobile hero hand+coin lowered (Scene.tsx Rig mobile y 1.37 -> 1.0) so coin clears navbar. Build passes. Screen: preview/11-mobile-hero.png
+- Last action: Session #43 mobile perf (see Session #43 at bottom).
 - NEXT ACTION: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
 - Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
@@ -152,3 +152,9 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
   - [x] 37.6 build + screenshot QA (Session #39; fixed converter select showing 'BTC —' → ticker + ChevronDown, src/components/ui/Converter.tsx)
 - Session #38 (2026-11-29): resumed at 37.6; wrote CSS for Ticker/Converter/EarnCalculator/PortfolioBuilder/FAQ; npm run build OK.
 - Session #39 (2026-11-29): resumed at 37.6 (screenshot QA of lower sections).
+
+## Session #43 (2026-11-29) — mobile scroll/load performance
+- User request (chat, Bangla): "Mobile version a website ta prochur slow, scroll korar time a ato poriman slow hoy. Fast jeno load hoy."
+- Session #42b (stopped by usage policy) had auto-pushed: 30fps mobile render cap, no Lenis on touch, no backdrop-filter on touch, theme vars only on change, hand_mobile.glb (61k tris, 1K tex) created but NOT wired.
+- #43 DONE: HAND_GLB uses hand_mobile.glb when lowEnd (src/data/coins.ts); coin clearcoat off on lowEnd; Navbar scroll handler only acts on flip; mobile CSS: cursor-glow hidden, lighter bubble shadows, `.after > * { content-visibility:auto }`, no glow box-shadows. Build OK.
+- NEXT: check bundle size (index 548KB) / lazy-load lower sections; mobile screenshot QA.
