@@ -129,16 +129,13 @@ function FrameloopControl() {
     });
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      // Session #45 "scroll-pause": while the finger is scrolling and no coin swap is animating,
-      // drop to ~15fps so the GPU leaves headroom for the browser's own scroll compositing.
-      // Session #48: phones render NOTHING while the finger scrolls (the stage is sticky, so the
-      // last frame stays on screen). Only a coin-swap animation keeps rendering at 30fps.
-      const swapping = t - live.swapAt < SWAP_MS || t < live.swapUntil;
-      const scrolling = t - live.scrollAt < 220 && !swapping;
-      if (scrolling && PHONE) return;
-      // swaps render at the full display rate so the coin change is smooth, not 30fps steps
-      const fps = swapping ? 120 : scrolling ? SCROLL_FPS : MOBILE_FPS;
-      if (document.hidden || t - last < 1000 / fps - 4) return;
+      // Session #54 ROOT-CAUSE FIX ("atke atke" coin swap on phones): Sessions #45/#48 froze the render
+      // (0-15fps) while the finger scrolled and only rendered during the 0.4s swap. The scene therefore
+      // went freeze -> move -> freeze on every scroll (parallax, bob, particles, swap tail all jumped),
+      // which is exactly the stutter the user kept reporting. Now phones render at a STEADY rate,
+      // scrolling or not (even pacing looks smooth; frame drops/pauses look like stutter).
+      // Cap at ~60fps (120Hz phones would double GPU cost for no visible gain).
+      if (document.hidden || t - last < 1000 / MOBILE_FPS - 3) return;
       last = t;
       advance(t / 1000);
     };
@@ -148,14 +145,11 @@ function FrameloopControl() {
   return null;
 }
 
-const MOBILE_FPS = 30;
-const SCROLL_FPS = 15;
-/** keep rendering at full rate this long after a coin swap starts (swap anim = 0.55s) */
-const SWAP_MS = 600; // Session #53: swap anim is 0.4s wall-clock (CoinStage), +headroom
+const MOBILE_FPS = 60; // Session #54: steady 60 (was 30 idle / 0 while scrolling)
 const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
 /** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */
-const MOBILE_DPR = Math.min(2.25, Math.max(1, DEVICE_DPR));
+const MOBILE_DPR = Math.min(2, Math.max(1, DEVICE_DPR)); // Session #54: 2.25 -> 2 so a steady 60fps fits the GPU budget
 
 export function Scene() {
   return (

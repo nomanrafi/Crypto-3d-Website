@@ -202,3 +202,5 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #54 (2026-11-29) — resume #53 (coin swap still slow/stutters on scroll)
 - User (chat, Bangla): first small task + push; then fix coin conversion on scroll (slow, "atke atke"). #53 pushed d0f3482 (wall-clock swap) then was stopped by usage policy. Plan: 54.1 re-read pipeline · 54.2 fix · 54.3 build + push.
+- ROOT CAUSE (54.1): Scene.tsx FrameloopControl froze phone rendering (0 fps) while the finger scrolled and only rendered during the 0.4s swap (added #45/#48). Scene went freeze->move->freeze = the "atke atke" stutter (complaints began right after #48).
+- [x] 54.2 Scene.tsx: phones render at a steady 60fps (no scroll pause, no 30/15fps tiers); MOBILE_DPR cap 2.25 -> 2. TODO(agent): verify build (54.3).
