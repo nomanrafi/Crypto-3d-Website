@@ -142,7 +142,6 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
         const el = elRefs.current[i];
         if (!el) return;
         const wob = reducedMotion ? 0 : Math.sin(t * 1.6 + b.phase) * (b.hover ? 0.045 : 0.03);
-        el.style.width = el.style.height = (b.r * 2).toFixed(1) + 'px';
         const bob = reducedMotion ? 0 : Math.sin(t * 1.1 + b.phase * 2) * 4;
         // highlight + tilt follow the cursor
         let hx = 32, hy = 28, rx = 0, ry = 0;
@@ -152,9 +151,10 @@ export function AssetBubbles({ data, metric }: { data: Record<string, Market>; m
           hx = 50 + (dx / d) * 22 * k; hy = 50 + (dy / d) * 22 * k;
           if (b.hover || b.drag) { rx = (-dy / b.r) * 14; ry = (dx / b.r) * 14; }
         }
-        el.style.width = el.style.height = (b.r * 2).toFixed(1) + 'px';
+        // perf: width/height trigger layout, so only write them when the size really changes
+        const sz = (b.r * 2).toFixed(1) + 'px';
+        if (el.style.width !== sz) { el.style.width = el.style.height = sz; el.style.setProperty('--fs', (b.r / 60).toFixed(3)); }
         el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r + bob).toFixed(1)}px, 0) perspective(600px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(${(1 + wob).toFixed(3)}, ${(1 - wob).toFixed(3)})`;
-        el.style.setProperty('--fs', (b.r / 60).toFixed(3));
         el.style.setProperty('--hx', hx.toFixed(1) + '%');
         el.style.setProperty('--hy', hy.toFixed(1) + '%');
       });

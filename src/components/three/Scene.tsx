@@ -53,20 +53,42 @@ function Lights() {
   );
 }
 
-/** Pause rendering when the stage is fully faded out (offscreen). */
+/**
+ * Render loop control.
+ *  - Pauses rendering when the stage is fully faded out (offscreen).
+ *  - Mobile / low-end (perf fix 2026-11-29, user: "mobile a scroll korar time a slow"):
+ *    frames are capped at ~30fps via frameloop="never" + advance(), so the GPU/main thread
+ *    has headroom for native touch scrolling. Desktop keeps the normal 'always' loop.
+ */
 function FrameloopControl() {
   const setFrameloop = useThree((s) => s.setFrameloop);
+  const advance = useThree((s) => s.advance);
   const hidden = useStore((s) => s.stageFade >= 0.999);
-  useEffect(() => setFrameloop(hidden ? 'never' : 'always'), [hidden, setFrameloop]);
+  useEffect(() => {
+    if (hidden) { setFrameloop('never'); return; }
+    if (!lowEnd) { setFrameloop('always'); return; }
+    setFrameloop('never');
+    let raf = 0, last = 0;
+    const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      if (document.hidden || t - last < 1000 / MOBILE_FPS - 4) return;
+      last = t;
+      advance(t / 1000);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [hidden, setFrameloop, advance]);
   return null;
 }
+
+const MOBILE_FPS = 30;
 
 export function Scene() {
   return (
     <Canvas
-      dpr={[1, lowEnd ? 1.5 : 1.75]}
+      dpr={[1, lowEnd ? 1.25 : 1.75]}
       camera={{ fov: 35, position: [0, 0, CAM_Z], near: 0.1, far: 50 }}
-      gl={{ antialias: !lowEnd, powerPreference: 'high-performance' }}
+      gl={{ antialias: !lowEnd, powerPreference: 'high-performance', stencil: false }}
       onCreated={({ gl }) => {
         gl.setClearColor('#07080B');
         gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -85,7 +107,7 @@ export function Scene() {
           </group>
         </Rig>
         <Lights />
-        <Environment resolution={256} frames={1}>
+        <Environment resolution={lowEnd ? 128 : 256} frames={1}>
           <Lightformer form="rect" intensity={2.5} position={[0, 5, 2]} scale={[6, 2, 1]} rotation-x={Math.PI / 2} />
           <Lightformer form="rect" intensity={1.6} position={[-5, 1, 1]} scale={[2, 6, 1]} rotation-y={Math.PI / 2} />
           <Lightformer form="rect" intensity={1.6} position={[5, 1, 1]} scale={[2, 6, 1]} rotation-y={-Math.PI / 2} />

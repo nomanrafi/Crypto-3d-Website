@@ -5,6 +5,7 @@ import { forwardRef, useMemo } from 'react';
 import * as THREE from 'three';
 import type { CoinConfig } from '../../data/coins';
 import { ANCHOR } from './layout';
+import { lowEnd } from '../../store';
 
 export type CoinHandle = THREE.Group & { userData: { materials: THREE.Material[] } };
 
@@ -52,7 +53,7 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
               c.emissive = new THREE.Color(coin.color);
               c.emissiveMap = null;
               c.emissiveIntensity = 0.45;
-              c.iridescence = 1;
+              c.iridescence = lowEnd ? 0 : 1; // iridescence shader is expensive on phones
               c.transparent = true;
               c.opacity = 0.9;
               c.userData.baseOpacity = 0.9;

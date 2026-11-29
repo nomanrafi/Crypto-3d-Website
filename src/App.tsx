@@ -29,11 +29,14 @@ export default function App() {
 
   // pointer for parallax + cursor-follow glow
   useEffect(() => {
+    // Perf (2026-11-29): mouse only (touch scrolling fired this constantly) and the glow is moved
+    // with a compositor-only transform instead of root CSS vars (which restyled the whole page).
+    const glow = document.querySelector<HTMLElement>('.cursor-glow');
     const on = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
       live.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       live.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-      document.documentElement.style.setProperty('--cx', e.clientX + 'px');
-      document.documentElement.style.setProperty('--cy', e.clientY + 'px');
+      if (glow) glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     };
     window.addEventListener('pointermove', on, { passive: true });
     return () => window.removeEventListener('pointermove', on);

@@ -38,7 +38,11 @@ export function useScrollProgress() {
   useEffect(() => {
     let lenis: Lenis | null = null;
     let tick: ((t: number) => void) | null = null;
-    if (!reducedMotion) {
+    // Mobile URL-bar show/hide fires resize events; don't recalc all triggers for those.
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    // Lenis only for fine pointers (desktop). On touch devices native scrolling is smoother and cheaper.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (!reducedMotion && !touch) {
       lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
       live.lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
@@ -47,6 +51,7 @@ export function useScrollProgress() {
       gsap.ticker.lagSmoothing(0);
     }
 
+    let lastFade = -1;
     // Showcase: section is (STEPS + 1) * 100vh tall with a 100vh sticky stage → STEPS steps of 100vh.
     const show = ScrollTrigger.create({
       trigger: '#showcase',
@@ -68,7 +73,11 @@ export function useScrollProgress() {
       onUpdate: (st) => {
         const v = Math.round(st.progress * 1000) / 1000;
         store.set({ stageFade: v });
-        document.documentElement.style.setProperty('--stage-fade', String(v));
+        // Perf: set on the two elements that use it instead of :root (avoids whole-page style recalc).
+        if (v !== lastFade) {
+          lastFade = v;
+          document.querySelectorAll<HTMLElement>('.stage, .bg-glow').forEach((el) => el.style.setProperty('--stage-fade', String(v)));
+        }
       },
     });
 
@@ -84,7 +93,13 @@ export function useScrollProgress() {
       else scrollToCoin(active - 1);
     };
     window.addEventListener('keydown', onKey);
-    const onResize = () => ScrollTrigger.refresh();
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      // only refresh when the width changes (height-only changes = mobile URL bar)
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      ScrollTrigger.refresh();
+    };
     window.addEventListener('resize', onResize);
 
     return () => {

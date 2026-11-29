@@ -30,6 +30,7 @@ export function useTheme() {
     const t2 = new Color();
     let raf = 0;
     let last = performance.now();
+    let lastKey = '';
     const loop = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
@@ -41,11 +42,17 @@ export function useTheme() {
       themeColor2.lerp(t2, k);
       const r = Math.round(themeColor.r * 255), g = Math.round(themeColor.g * 255), bl = Math.round(themeColor.b * 255);
       const r2 = Math.round(themeColor2.r * 255), g2 = Math.round(themeColor2.g * 255), b2 = Math.round(themeColor2.b * 255);
-      root.style.setProperty('--accent', `rgb(${r} ${g} ${bl})`);
-      root.style.setProperty('--accent-2', `rgb(${r2} ${g2} ${b2})`);
-      root.style.setProperty('--accent-soft', `rgb(${r} ${g} ${bl} / 0.14)`);
-      root.style.setProperty('--glow', `rgb(${r} ${g} ${bl} / 0.32)`);
-      root.style.setProperty('--glow-2', `rgb(${r2} ${g2} ${b2} / 0.22)`);
+      // Perf (2026-11-29): only touch the root CSS vars when the rounded colour actually changes.
+      // Writing them every frame forced a full-document style recalc 60x/s (very slow on mobile).
+      const key = `${r},${g},${bl},${r2},${g2},${b2}`;
+      if (key !== lastKey) {
+        lastKey = key;
+        root.style.setProperty('--accent', `rgb(${r} ${g} ${bl})`);
+        root.style.setProperty('--accent-2', `rgb(${r2} ${g2} ${b2})`);
+        root.style.setProperty('--accent-soft', `rgb(${r} ${g} ${bl} / 0.14)`);
+        root.style.setProperty('--glow', `rgb(${r} ${g} ${bl} / 0.32)`);
+        root.style.setProperty('--glow-2', `rgb(${r2} ${g2} ${b2} / 0.22)`);
+      }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
