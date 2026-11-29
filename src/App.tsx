@@ -2,6 +2,10 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { CoinDetails } from './components/ui/CoinDetails';
 import { CTA } from './components/ui/CTA';
+import { FAQ } from './components/ui/FAQ';
+import { PortfolioBuilder } from './components/ui/PortfolioBuilder';
+import { Ticker } from './components/ui/Ticker';
+import { Tools } from './components/ui/Tools';
 import { Features } from './components/ui/Features';
 import { Footer } from './components/ui/Footer';
 import { Hero } from './components/ui/Hero';
@@ -60,8 +64,12 @@ export default function App() {
           </div>
         </section>
         <div className="after">
+          <Ticker data={data} />
           <Features />
+          <Tools data={data} />
           <MarketsTable data={data} />
+          <PortfolioBuilder data={data} />
+          <FAQ />
           <CTA />
           <Footer />
         </div>
