@@ -207,3 +207,4 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 
 ## Session #55 (2026-11-29) — resume #54 (coin swap still slow/stutters on scroll)
 - User (chat, Bangla): first small task + push; then fix coin conversion on scroll (still slow, "atke atke"). #54 pushed 8b9f6f3 (phones steady 60fps) then stopped while fixing a TS build error. Plan: 55.1 build check · 55.2 fix swap perf · 55.3 build + push.
+- 55.1 FOUND: Vercel deploys of d0f3482 (#53) and 8b9f6f3 (#54) FAILED (TS2322 in CoinStage.tsx: prog/from refs inferred as (0|1)[]). So the user never saw #53/#54 fixes. Fixed with useRef<number[]>; `npm run build` passes. ALWAYS run `npm run build` before pushing.

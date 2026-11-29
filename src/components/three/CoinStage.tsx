@@ -16,12 +16,12 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function CoinStage() {
   const refs = useRef<(THREE.Group | null)[]>([]);
-  const prog = useRef(COINS.map((_, i) => (i === 0 ? 1 : 0)));
+  const prog = useRef<number[]>(COINS.map((_, i) => (i === 0 ? 1 : 0)));
   // Session #53: swap progress is computed from WALL-CLOCK time (performance.now) since the swap
   // started, not by adding the clamped frame dt. Before, every slow/dropped frame (phone busy with
   // native scrolling) advanced the anim by at most 50ms -> the swap crawled and played in steps
   // ("atke atke"). Now a late frame simply jumps to where the anim should be, so it always ends on time.
-  const from = useRef(COINS.map((_, i) => (i === 0 ? 1 : 0)));
+  const from = useRef<number[]>(COINS.map((_, i) => (i === 0 ? 1 : 0)));
   const swapStart = useRef(0);
   const spin = useRef<THREE.Group>(null!);
   const intro = useRef(0);
