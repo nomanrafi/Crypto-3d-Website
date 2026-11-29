@@ -169,3 +169,9 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 ## Session #47 (2026-11-29) — resume mobile perf + sharpness
 - User repeated request (mobile slow on scroll, blurry ~480p). #46 stopped by usage policy after auto-push 23898c1 (always-transparent coin mats + compileAsync).
 - Plan: 47.1 phones: freeze 3D render while finger-scrolling (0 fps, only swap anims render), 47.2 hand_mobile with 2K textures + anisotropy (sharp), DPR floor 2 on phones, 47.3 build + push.
+
+## Session #48 (2026-11-29) — mobile perf + sharpness (user repeated request)
+- ROOT CAUSE FOUND: Vercel build (lumoranto.vercel.app) was FAILING since Session #46 (Coin.tsx redeclared `scene`), so NONE of the mobile perf/sharpness fixes from #44-#47 were live — the user still saw the old blurry/slow site.
+- [x] 48.1 fix Coin.tsx build error (rootScene). Build OK.
+- [ ] 48.2 phones: 0 fps render while finger-scrolling (only coin swap anims render), DPR floor 2 (no adaptive drop), texture anisotropy
+- [ ] 48.3 build + push, check Vercel status = success

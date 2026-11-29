@@ -84,17 +84,17 @@ export const Coin = forwardRef<THREE.Group, { coin: CoinConfig }>(function Coin(
   // swap to a lazily mounted coin doesn't freeze the page for a shader compile mid-scroll.
   const gl = useThree((st) => st.gl);
   const camera = useThree((st) => st.camera);
-  const scene = useThree((st) => st.scene);
+  const rootScene = useThree((st) => st.scene);
   useEffect(() => {
     (model.userData.materials as any[]).forEach((m) =>
       ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach((k) => m[k] && gl.initTexture(m[k])),
     );
     const anyGl = gl as any;
     try {
-      if (anyGl.compileAsync) anyGl.compileAsync(model, camera, scene).catch(() => {});
-      else gl.compile(model, camera, scene);
+      if (anyGl.compileAsync) anyGl.compileAsync(model, camera, rootScene).catch(() => {});
+      else gl.compile(model, camera, rootScene);
     } catch { /* compile is only an optimisation */ }
-  }, [model, gl, camera, scene]);
+  }, [model, gl, camera, rootScene]);
 
   return (
     <group ref={ref} visible={false}>
