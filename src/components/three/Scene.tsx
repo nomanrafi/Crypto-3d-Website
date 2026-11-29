@@ -22,7 +22,7 @@ function Rig({ children }: { children: React.ReactNode }) {
     // mobile: hand (fingertips→wrist ring ≈ 2.95 units) must sit between the navbar and the
     // 56svh line where the text starts; ring lands at ~51% of the viewport (QA 2026-11-28, 390x844).
     const aspect = size.width / size.height;
-    const y = mobile ? 1.37 : 0;
+    const y = mobile ? 1.0 : 0; // lowered from 1.37 (user request 2026-11-29: hand+coin a bit lower on mobile)
     const s = mobile ? Math.min(0.46, aspect * 1.0) : tablet ? 0.9 : 1;
     g.current.position.y = y;
     g.current.scale.setScalar(s);

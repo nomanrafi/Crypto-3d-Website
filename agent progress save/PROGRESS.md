@@ -7,10 +7,10 @@
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
 - Overall: DONE (Session #41: Today's top assets bubbles made bigger + more interactive)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
-- Last action: Session #41 (2026-11-29): AssetBubbles.tsx — area-fit big radii (FILL 0.36 desktop / 0.46 mobile), taller arena, stronger drift + bobbing, cursor-following highlight + 3D tilt on hover, tap burst + shockwave, ambient fizz bubbles, brighter icons. Build passes. Screens: preview/41-*.png
+- Last action: Session #42 (2026-11-29): mobile hero hand+coin lowered (Scene.tsx Rig mobile y 1.37 -> 1.0) so coin clears navbar. Build passes. Screen: preview/11-mobile-hero.png
 - NEXT ACTION: none pending. Await new user request. Lower sections QA screenshots: agent progress save/preview/37-*.png
 - Project runs?: YES (build passes 2026-11-28); visual QA done for all 6 coins (Session #14)
-- Last updated: 2026-11-29 (Asia/Dhaka) by Session #41.
+- Last updated: 2026-11-29 (Asia/Dhaka) by Session #42.
 
 ## Task (copied exactly from the user)
 The full task text is in `agent progress save/AI_AGENT_INSTRUCTIONS.md`, section 0 (between `<<<` and `>>>`).
