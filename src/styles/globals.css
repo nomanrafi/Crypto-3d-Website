@@ -333,7 +333,11 @@ a { color: inherit; text-decoration: none; }
   .nav__right .btn { height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; flex: none; }
   .logo { font-size: 18px; }
   /* fade the lower forearm under the stacked text (stage = top ~56svh) */
-  .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 46%, var(--bg) 64%); }
+  /* Session #44: the canvas only covers the top 64% (keep in sync with MOBILE_STAGE in
+     src/components/three/layout.ts). lvh = stable height, so the URL bar hiding while scrolling
+     no longer resizes (and re-allocates) the WebGL canvas. */
+  .stage { bottom: auto; height: 64vh; height: 64lvh; }
+  .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 72%, var(--bg) 100%); }
   .table th, .table td { padding: 12px 8px; }
   .table th:first-child, .table td:first-child { display: none; }
   .scroll-ind { display: none; }

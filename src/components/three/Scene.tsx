@@ -1,14 +1,14 @@
 // The single fixed full-viewport canvas: one hand + coinAnchor (6 coins), beam, particles, lights, effects.
 import { Environment, Lightformer, Preload } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { themeColor } from '../../hooks/useTheme';
 import { live, lowEnd, reducedMotion, store, useStore } from '../../store';
 import { CoinStage } from './CoinStage';
 import { Effects } from './Effects';
 import { Hand } from './Hand';
-import { CAM_Z, HAND } from './layout';
+import { CAM_Z, HAND, frameHeight, isMobileStage } from './layout';
 import { LightBeam } from './LightBeam';
 import { Particles } from './Particles';
 
@@ -21,7 +21,7 @@ function Rig({ children }: { children: React.ReactNode }) {
     const tablet = !mobile && size.width < 1100;
     // mobile: hand (fingertips→wrist ring ≈ 2.95 units) must sit between the navbar and the
     // 56svh line where the text starts; ring lands at ~51% of the viewport (QA 2026-11-28, 390x844).
-    const aspect = size.width / size.height;
+    const aspect = size.width / frameHeight(size); // aspect of the virtual full-viewport frame
     const y = mobile ? 1.0 : 0; // lowered from 1.37 (user request 2026-11-29: hand+coin a bit lower on mobile)
     const s = mobile ? Math.min(0.46, aspect * 1.0) : tablet ? 0.9 : 1;
     g.current.position.y = y;
@@ -33,6 +33,52 @@ function Rig({ children }: { children: React.ReactNode }) {
     g.current.rotation.y += (ty - g.current.rotation.y) * k;
   });
   return <group ref={g}>{children}</group>;
+}
+
+/**
+ * Camera framing. On phones the canvas is only the top MOBILE_STAGE of the viewport (see layout.ts),
+ * so we render a crop (setViewOffset) of a virtual full-viewport frame: identical composition,
+ * ~36% fewer pixels. camera.manual stops R3F from overwriting the aspect on resize.
+ */
+function CameraFrame() {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const size = useThree((s) => s.size);
+  useLayoutEffect(() => {
+    (camera as any).manual = true;
+    const fullH = frameHeight(size);
+    camera.aspect = size.width / fullH;
+    if (isMobileStage(size.width)) camera.setViewOffset(size.width, fullH, 0, 0, size.width, size.height);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }, [camera, size]);
+  return null;
+}
+
+/**
+ * Adaptive resolution for phones: start sharp (DPR up to 2) and step down only if the browser's
+ * real frame rate stays poor (main thread / GPU overloaded), so slow phones still scroll smoothly.
+ */
+function AdaptiveDpr() {
+  const setDpr = useThree((s) => s.setDpr);
+  useEffect(() => {
+    if (!lowEnd) return;
+    const steps = [MOBILE_DPR, 1.6, 1.3].filter((v, i, a) => i === 0 || v < a[0]);
+    let level = 0, raf = 0, last = performance.now(), slow = 0, frames = 0;
+    const loop = (t: number) => {
+      raf = requestAnimationFrame(loop);
+      const dt = t - last; last = t;
+      if (document.hidden || dt > 500) return; // tab switches / long pauses are not "slow"
+      frames++;
+      if (dt > 45) slow++; // < ~22 browser fps
+      if (frames >= 90) {
+        if (slow > 30 && level < steps.length - 1) setDpr(steps[++level]);
+        frames = 0; slow = 0;
+      }
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [setDpr]);
+  return null;
 }
 
 function Lights() {
@@ -82,13 +128,17 @@ function FrameloopControl() {
 }
 
 const MOBILE_FPS = 30;
+const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
+/** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */
+const MOBILE_DPR = Math.min(2, Math.max(1, DEVICE_DPR));
 
 export function Scene() {
   return (
     <Canvas
-      dpr={[1, lowEnd ? 1.25 : 1.75]}
+      dpr={PHONE ? MOBILE_DPR : [1, lowEnd ? 1.25 : 1.75]}
       camera={{ fov: 35, position: [0, 0, CAM_Z], near: 0.1, far: 50 }}
-      gl={{ antialias: !lowEnd, powerPreference: 'high-performance', stencil: false }}
+      gl={{ antialias: !lowEnd || PHONE, powerPreference: 'high-performance', stencil: false }}
       onCreated={({ gl }) => {
         gl.setClearColor('#07080B');
         gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -116,6 +166,8 @@ export function Scene() {
         <Effects />
         <Preload all />
       </Suspense>
+      <CameraFrame />
+      <AdaptiveDpr />
       <FrameloopControl />
     </Canvas>
   );

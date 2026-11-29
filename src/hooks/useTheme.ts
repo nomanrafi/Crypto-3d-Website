@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { Color } from 'three';
 import { COINS, HERO_ACCENT } from '../data/coins';
-import { store } from '../store';
+import { lowEnd, store } from '../store';
 
 /** Shared accent colors read by the 3D scene every frame. */
 export const themeColor = new Color(HERO_ACCENT);
@@ -31,6 +31,7 @@ export function useTheme() {
     let raf = 0;
     let last = performance.now();
     let lastKey = '';
+    let lastWrite = 0;
     const loop = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
@@ -45,7 +46,11 @@ export function useTheme() {
       // Perf (2026-11-29): only touch the root CSS vars when the rounded colour actually changes.
       // Writing them every frame forced a full-document style recalc 60x/s (very slow on mobile).
       const key = `${r},${g},${bl},${r2},${g2},${b2}`;
-      if (key !== lastKey) {
+      // Mobile: root var writes restyle the whole page; during a coin swap (which happens while
+      // scrolling) cap them at ~8/s so touch scrolling stays smooth. Final value is always written.
+      const settled = key === lastKey ? false : themeColor.equals(t1) || Math.abs(themeColor.r - t1.r) + Math.abs(themeColor.g - t1.g) + Math.abs(themeColor.b - t1.b) < 0.004;
+      if (key !== lastKey && (!lowEnd || settled || now - lastWrite > 120)) {
+        lastWrite = now;
         lastKey = key;
         root.style.setProperty('--accent', `rgb(${r} ${g} ${bl})`);
         root.style.setProperty('--accent-2', `rgb(${r2} ${g2} ${b2})`);
