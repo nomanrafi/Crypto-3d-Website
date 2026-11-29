@@ -8,9 +8,11 @@ import { live, reducedMotion, stillMode, store, useStore } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
-const DURATION = 0.55; // Session #51: faster swap (was 0.9s, felt slow)
+const DURATION = 0.45; // Session #52: faster swap (0.9s -> 0.55s (#51) -> 0.45s)
 const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
+// Session #52: swaps use ease-OUT (starts moving instantly; inOut had a slow, laggy start)
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function CoinStage() {
   const refs = useRef<(THREE.Group | null)[]>([]);
@@ -24,8 +26,14 @@ export function CoinStage() {
   // After the intro the other 5 GLBs are mounted one by one (each in its own Suspense) during idle
   // time; a coin the user scrolls to early is mounted immediately.
   const loaded = useStore((s) => s.loaded);
-  const activeNow = useStore((s) => s.active);
   const [upTo, setUpTo] = useState(0);
+  // Session #52: only re-render when the active coin is not mounted yet (was: on every swap).
+  const activeNow = useStore((s) => (s.active > upTo ? s.active : -1));
+  // Session #52 warm-up: a newly mounted coin is drawn for a few frames at opacity 0, so its shaders
+  // are compiled for the REAL pipeline (postprocessing render target, env map, lights). compileAsync in
+  // Coin.tsx runs outside that pipeline, so the first swap to each coin could still freeze mid-scroll.
+  const warm = useRef(COINS.map(() => 0));
+  const seen = useRef(new WeakSet<THREE.Group>());
   // Session #51: start downloading every coin GLB as soon as the intro is ready (in parallel), so a
   // coin is never fetched/decoded in the middle of a scroll swap.
   useEffect(() => { if (loaded) COINS.forEach((c) => useGLTF.preload(c.glb)); }, [loaded]);
@@ -95,10 +103,20 @@ export function CoinStage() {
     COINS.forEach((_, i) => {
       const g = refs.current[i];
       if (!g) return;
+      if (!seen.current.has(g)) { seen.current.add(g); warm.current[i] = 3; }
       const target = i === shown ? 1 : 0;
       const p = prog.current;
-      p[i] += Math.sign(target - p[i]) * Math.min(Math.abs(target - p[i]), dt / dur);
-      const e = ease(p[i]);
+      // outgoing coin leaves a bit faster than the incoming one arrives (less overlap = snappier)
+      const step = dt / (target === 1 ? dur : dur * 0.75);
+      p[i] += Math.sign(target - p[i]) * Math.min(Math.abs(target - p[i]), step);
+      const e = easeOut(p[i]);
+      if (e <= 0.002 && warm.current[i] > 0) {
+        warm.current[i]--;
+        g.visible = true;
+        const wm = (g.children[0] as any)?.userData?.materials as THREE.Material[] | undefined;
+        wm?.forEach((m: any) => { m.opacity = 0; m.depthWrite = false; });
+        return;
+      }
       g.visible = e > 0.002;
       if (!g.visible) return;
       const incoming = target === 1;

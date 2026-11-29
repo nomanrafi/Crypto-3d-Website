@@ -19,13 +19,26 @@ import { useScrollProgress } from './hooks/useScrollProgress';
 import { useTheme } from './hooks/useTheme';
 import { live, useStore } from './store';
 
+/**
+ * Session #52 perf: only this small wrapper subscribes to `active`. Before, App itself read `active`,
+ * so EVERY coin swap re-rendered the whole page (ticker, markets, bubbles, calculators...) on the main
+ * thread right while the coin was animating = the "atke atke" swap stutter.
+ */
+function ShowcaseSticky({ data }: { data: ReturnType<typeof useCoinData> }) {
+  const on = useStore((s) => s.active >= 0);
+  return (
+    <div className={'showcase__sticky ' + (on ? 'is-on' : '')}>
+      <CoinDetails data={data} />
+    </div>
+  );
+}
+
 const Scene = lazy(() => import('./components/three/Scene').then((m) => ({ default: m.Scene })));
 
 export default function App() {
   useTheme();
   useScrollProgress();
   const data = useCoinData();
-  const active = useStore((s) => s.active);
 
   // pointer for parallax + cursor-follow glow
   useEffect(() => {
@@ -62,9 +75,7 @@ export default function App() {
           style={{ height: `${(COINS.length + 1) * 100}vh` }}
           aria-label="Coin showcase"
         >
-          <div className={'showcase__sticky ' + (active >= 0 ? 'is-on' : '')}>
-            <CoinDetails data={data} />
-          </div>
+          <ShowcaseSticky data={data} />
         </section>
         <div className="after">
           <Ticker data={data} />

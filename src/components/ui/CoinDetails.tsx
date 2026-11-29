@@ -2,19 +2,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { COINS } from '../../data/coins';
 import { fmtBig, fmtUsd, type Market } from '../../hooks/useCoinData';
-import { lowEnd, useStore } from '../../store';
+import { useStore } from '../../store';
 import { Button } from './Button';
 import { CoinIcon } from './CoinIcon';
 import { Sparkline } from './Sparkline';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-// Perf (Session #45): animating CSS filter:blur on ~8 text blocks during a coin swap (which happens
-// mid-scroll) repaints them every frame -> scroll jank on phones. Phones get opacity/translate only.
-const B = (px: number) => (lowEnd ? {} : { filter: `blur(${px}px)` });
+// Session #52 (user: swap felt slow): no filter:blur at all (repaints every text block each frame),
+// fast exit (0.16s, no stagger) and a quick staggered enter, so the new coin's text is fully in
+// ~0.6s after the swap instead of ~1.2s (AnimatePresence mode="wait" waits for the exit first).
 const line = {
-  hidden: { opacity: 0, y: 22, ...B(6) },
-  show: (i: number) => ({ opacity: 1, y: 0, ...B(0), transition: { duration: 0.6, delay: 0.12 + i * 0.06, ease } }),
-  exit: (i: number) => ({ opacity: 0, y: -18, ...B(6), transition: { duration: 0.32, delay: i * 0.025, ease } }),
+  hidden: { opacity: 0, y: 16 },
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.36, delay: 0.02 + i * 0.035, ease } }),
+  exit: { opacity: 0, y: -12, transition: { duration: 0.16, ease } },
 };
 
 export function CoinDetails({ data }: { data: Record<string, Market> }) {
