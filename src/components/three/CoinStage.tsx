@@ -1,4 +1,5 @@
 // coinAnchor + the 6 coins. Handles scroll-driven swaps (reversible) and Y-only drag rotation.
+import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -7,7 +8,7 @@ import { live, reducedMotion, stillMode, store, useStore } from '../../store';
 import { Coin } from './Coin';
 import { ANCHOR, COIN_FLOAT } from './layout';
 
-const DURATION = 0.9;
+const DURATION = 0.55; // Session #51: faster swap (was 0.9s, felt slow)
 const FINE_POINTER = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // power3.inOut
 
@@ -25,10 +26,13 @@ export function CoinStage() {
   const loaded = useStore((s) => s.loaded);
   const activeNow = useStore((s) => s.active);
   const [upTo, setUpTo] = useState(0);
+  // Session #51: start downloading every coin GLB as soon as the intro is ready (in parallel), so a
+  // coin is never fetched/decoded in the middle of a scroll swap.
+  useEffect(() => { if (loaded) COINS.forEach((c) => useGLTF.preload(c.glb)); }, [loaded]);
   useEffect(() => {
     if (!loaded || upTo >= COINS.length - 1) return;
     const idle = (window as any).requestIdleCallback as ((cb: () => void, o?: any) => number) | undefined;
-    const id = idle ? idle(() => setUpTo((n) => n + 1), { timeout: 600 }) : window.setTimeout(() => setUpTo((n) => n + 1), 250);
+    const id = idle ? idle(() => setUpTo((n) => n + 1), { timeout: 200 }) : window.setTimeout(() => setUpTo((n) => n + 1), 120);
     return () => { idle ? (window as any).cancelIdleCallback(id) : clearTimeout(id); };
   }, [loaded, upTo]);
   const mounted = (i: number) => i <= upTo || i === activeNow || stillMode;

@@ -119,27 +119,39 @@ function FrameloopControl() {
     let raf = 0, last = 0;
     const onScroll = () => { live.scrollAt = performance.now(); };
     window.addEventListener('scroll', onScroll, { passive: true });
+    // Session #51: mark the swap start from the store (not from inside useFrame). Before, swapAt was only
+    // set in CoinStage's useFrame, which never ran while the phone render was frozen during a finger
+    // scroll -> the swap animation only played after the finger stopped ("atke atke" stutter).
+    let lastActive = store.get().active;
+    const unsub = store.subscribe(() => {
+      const a = store.get().active;
+      if (a !== lastActive) { lastActive = a; live.swapAt = performance.now(); }
+    });
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
       // Session #45 "scroll-pause": while the finger is scrolling and no coin swap is animating,
       // drop to ~15fps so the GPU leaves headroom for the browser's own scroll compositing.
       // Session #48: phones render NOTHING while the finger scrolls (the stage is sticky, so the
       // last frame stays on screen). Only a coin-swap animation keeps rendering at 30fps.
-      const scrolling = t - live.scrollAt < 220 && t - live.swapAt > 1100;
+      const swapping = t - live.swapAt < SWAP_MS;
+      const scrolling = t - live.scrollAt < 220 && !swapping;
       if (scrolling && PHONE) return;
-      const fps = scrolling ? SCROLL_FPS : MOBILE_FPS;
+      // swaps render at the full display rate so the coin change is smooth, not 30fps steps
+      const fps = swapping ? 120 : scrolling ? SCROLL_FPS : MOBILE_FPS;
       if (document.hidden || t - last < 1000 / fps - 4) return;
       last = t;
       advance(t / 1000);
     };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); };
+    return () => { cancelAnimationFrame(raf); unsub(); window.removeEventListener('scroll', onScroll); };
   }, [hidden, setFrameloop, advance]);
   return null;
 }
 
 const MOBILE_FPS = 30;
 const SCROLL_FPS = 15;
+/** keep rendering at full rate this long after a coin swap starts (swap anim = 0.55s) */
+const SWAP_MS = 750;
 const DEVICE_DPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 const PHONE = typeof window !== 'undefined' && isMobileStage(window.innerWidth);
 /** Phones: sharp DPR (was 1.25 -> looked like 480p on 3x screens); affordable because the canvas is cropped. */
