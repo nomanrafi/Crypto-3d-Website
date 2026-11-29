@@ -5,7 +5,7 @@
 > (repo root: package.json, src/, public/, ...). Never build website code inside this folder.
 
 ## ⚡ QUICK STATE  (read this first; update at EVERY checkpoint)
-- Overall: DONE
+- Overall: IN PROGRESS (Session #37: new interactive lower sections)
 - Current: Mobile QA done. Session #17 fixed broken sticky showcase (body overflow-x hidden→clip, src/styles/globals.css line 35). preview/12-mobile-coin0.png: hand top, panel below, no overlap.
 - Last action: Session #13: npm install + build OK; wrote README.md (run/build/deploy); verified base './' and reduced-motion handling in code.
 - NEXT ACTION: None required. Optional: tablet (768–1100px) screenshot QA.
@@ -140,3 +140,13 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - Session #34: navbar "Get started" button gets the same rule — `.nav:not(.nav--scrolled) .nav__right .btn--primary` = #7c3aed + purple glow at top; per-coin --accent after scroll (0.6s transition). Other .btn--primary buttons unchanged.
 - Session #35: logo mark bg, hero stack (Layers) `.round-btn`, and "$76 Billion" (`.stat:first-child .stat__value`) are purple at top. Mechanism: Navbar.tsx toggles `html.at-top` (scrollY <= 24); rules at the end of globals.css. After scroll they follow per-coin --accent.
 - Session #36: user switched the "at top" colour from purple to Bitcoin orange/yellow: all at-top rules (nav pill, Get started, logo mark, stack round-btn) now #F7931A + glow rgb(247 147 26/0.7); "$76 Billion" text #F9A825.
+
+## Session #37 (2026-11-29)
+- User request (chat, Bangla): "nicher section a aro kichu reactive interactive feature section add koro" = add more reactive/interactive feature sections in the lower part of the page (after the showcase).
+- Plan (new files in src/components/ui/, wired in src/App.tsx inside `.after`, styles appended to src/styles/globals.css under "Session #37"):
+  - [ ] 37.1 Ticker.tsx — infinite live-price marquee (pause on hover, click → scrollToCoin)
+  - [ ] 37.2 Converter.tsx — crypto/USD converter (amount, from/to, swap button, % chips)
+  - [ ] 37.3 EarnCalculator.tsx — staking rewards calculator (coin chips, amount slider, duration, SVG growth chart w/ hover tooltip)
+  - [ ] 37.4 PortfolioBuilder.tsx — allocation sliders + animated donut + blended 7d performance
+  - [ ] 37.5 FAQ.tsx — accordion
+  - [ ] 37.6 build + screenshot + README note
