@@ -158,3 +158,7 @@ See README.md: `npm install && npm run dev`; `npm run build` → dist/ (base './
 - Session #42b (stopped by usage policy) had auto-pushed: 30fps mobile render cap, no Lenis on touch, no backdrop-filter on touch, theme vars only on change, hand_mobile.glb (61k tris, 1K tex) created but NOT wired.
 - #43 DONE: HAND_GLB uses hand_mobile.glb when lowEnd (src/data/coins.ts); coin clearcoat off on lowEnd; Navbar scroll handler only acts on flip; mobile CSS: cursor-glow hidden, lighter bubble shadows, `.after > * { content-visibility:auto }`, no glow box-shadows. Build OK.
 - NEXT: check bundle size (index 548KB) / lazy-load lower sections; mobile screenshot QA.
+
+## Session #45 (2026-11-29) — resume mobile perf + sharpness
+- User (chat, Bangla): mobile still very slow on scroll, wants fast load + sharp (not blurry "480p") rendering. Session #44 stopped by usage policy while "adding lazy coins, scroll-pause and sharper DPR" (its cropped canvas/DPR2/MSAA commit 09f8f15 was pushed).
+- Plan: 45.1 lazy-load coins (BTC first, others in background) · 45.2 no filter:blur framer animations on lowEnd · 45.3 sharper mobile textures/DPR · 45.4 build + perf probe.
